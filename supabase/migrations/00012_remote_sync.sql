@@ -1,0 +1,3 @@
+-- 00012_remote_sync.sql
+-- Placeholder para sincronizar historial de migraciones con el remoto.
+-- El contenido real fue aplicado directamente desde el dashboard de Supabase.
