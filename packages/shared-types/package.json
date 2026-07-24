@@ -1,0 +1,14 @@
+{
+  "name": "@krece/shared-types",
+  "private": true,
+  "types": "./api.d.ts",
+  "exports": {
+    ".": "./api.d.ts"
+  },
+  "scripts": {
+    "codegen": "openapi-typescript ../../apps/api/openapi.json -o api.d.ts"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.6.0"
+  }
+}

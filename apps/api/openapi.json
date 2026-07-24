@@ -1,0 +1,1098 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Krece API",
+    "description": "SaaS de gesti\u00f3n financiera para PYMEs peruanas",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/chat": {
+      "post": {
+        "tags": [
+          "chat"
+        ],
+        "summary": "Chat",
+        "operationId": "chat_api_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ingest/sync": {
+      "post": {
+        "tags": [
+          "ingest"
+        ],
+        "summary": "Sync Sire",
+        "operationId": "sync_sire_api_ingest_sync_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SireSyncRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SireSyncResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ingest/comprobantes": {
+      "get": {
+        "tags": [
+          "ingest"
+        ],
+        "summary": "List Comprobantes",
+        "operationId": "list_comprobantes_api_ingest_comprobantes_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ComprobanteOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Comprobantes Api Ingest Comprobantes Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ingest/upload-bank-statement": {
+      "post": {
+        "tags": [
+          "ingest"
+        ],
+        "summary": "Upload Bank Statement",
+        "operationId": "upload_bank_statement_api_ingest_upload_bank_statement_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadBankStatementResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reconcile/run": {
+      "post": {
+        "tags": [
+          "reconcile"
+        ],
+        "summary": "Run Reconciliation",
+        "operationId": "run_reconciliation_api_reconcile_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReconcileRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReconcileRunResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reconcile/suggestions": {
+      "get": {
+        "tags": [
+          "reconcile"
+        ],
+        "summary": "List Suggestions",
+        "operationId": "list_suggestions_api_reconcile_suggestions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SuggestionOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Suggestions Api Reconcile Suggestions Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reconcile/approve": {
+      "post": {
+        "tags": [
+          "reconcile"
+        ],
+        "summary": "Approve Match",
+        "operationId": "approve_match_api_reconcile_approve_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReconcileActionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReconcileActionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reconcile/reject": {
+      "post": {
+        "tags": [
+          "reconcile"
+        ],
+        "summary": "Reject Match",
+        "operationId": "reject_match_api_reconcile_reject_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReconcileActionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReconcileActionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/approvals/pending": {
+      "get": {
+        "tags": [
+          "approvals"
+        ],
+        "summary": "List Pending",
+        "operationId": "list_pending_api_approvals_pending_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ApprovalOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Pending Api Approvals Pending Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/approvals/{id}/approve": {
+      "post": {
+        "tags": [
+          "approvals"
+        ],
+        "summary": "Approve",
+        "operationId": "approve_api_approvals__id__approve_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalActionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/approvals/{id}/reject": {
+      "post": {
+        "tags": [
+          "approvals"
+        ],
+        "summary": "Reject",
+        "operationId": "reject_api_approvals__id__reject_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalActionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/finance/cashflow": {
+      "get": {
+        "tags": [
+          "finance"
+        ],
+        "summary": "Get Cashflow",
+        "description": "Calculate dynamic projected vs. actual cash flow and dynamic alerts.",
+        "operationId": "get_cashflow_api_finance_cashflow_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CashflowResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/finance/aging": {
+      "get": {
+        "tags": [
+          "finance"
+        ],
+        "summary": "Get Aging",
+        "description": "Calculate dynamic accounts receivable aging (morosidad) by client invoices.",
+        "operationId": "get_aging_api_finance_aging_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgingResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reports/export": {
+      "post": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Export Report",
+        "description": "Enqueue export report job.",
+        "operationId": "export_report_api_reports_export_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reports/{job_id}": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Get Report Status",
+        "description": "Retrieve status and download url of export job.",
+        "operationId": "get_report_status_api_reports__job_id__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reports/download/{job_id}": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Download Report",
+        "description": "Serve local temporary report file in DEV_MODE.",
+        "operationId": "download_report_api_reports_download__job_id__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "summary": "Me",
+        "description": "Return the authenticated user's tenant context.",
+        "operationId": "me_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AgingBucket": {
+        "properties": {
+          "range": {
+            "type": "string",
+            "title": "Range"
+          },
+          "total": {
+            "type": "number",
+            "title": "Total"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "range",
+          "total",
+          "count"
+        ],
+        "title": "AgingBucket"
+      },
+      "AgingResponse": {
+        "properties": {
+          "buckets": {
+            "items": {
+              "$ref": "#/components/schemas/AgingBucket"
+            },
+            "type": "array",
+            "title": "Buckets"
+          }
+        },
+        "type": "object",
+        "required": [
+          "buckets"
+        ],
+        "title": "AgingResponse"
+      },
+      "ApprovalActionResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "ApprovalActionResponse"
+      },
+      "ApprovalOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "comprobante_id": {
+            "type": "string",
+            "title": "Comprobante Id"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "suggested_at": {
+            "type": "string",
+            "title": "Suggested At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "comprobante_id",
+          "score",
+          "suggested_at"
+        ],
+        "title": "ApprovalOut"
+      },
+      "CashflowAlert": {
+        "properties": {
+          "alert_type": {
+            "type": "string",
+            "title": "Alert Type"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "deficit": {
+            "type": "number",
+            "title": "Deficit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "alert_type",
+          "severity",
+          "message",
+          "date",
+          "deficit"
+        ],
+        "title": "CashflowAlert"
+      },
+      "CashflowEntry": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "projected": {
+            "type": "number",
+            "title": "Projected"
+          },
+          "actual": {
+            "type": "number",
+            "title": "Actual"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "projected",
+          "actual",
+          "category"
+        ],
+        "title": "CashflowEntry"
+      },
+      "CashflowResponse": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/CashflowEntry"
+            },
+            "type": "array",
+            "title": "Entries"
+          },
+          "alerts": {
+            "items": {
+              "$ref": "#/components/schemas/CashflowAlert"
+            },
+            "type": "array",
+            "title": "Alerts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entries",
+          "alerts"
+        ],
+        "title": "CashflowResponse"
+      },
+      "ChatRequest": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "conversation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "ChatRequest"
+      },
+      "ComprobanteOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "origen": {
+            "type": "string",
+            "title": "Origen"
+          },
+          "tipo_cp": {
+            "type": "string",
+            "title": "Tipo Cp"
+          },
+          "serie": {
+            "type": "string",
+            "title": "Serie"
+          },
+          "numero": {
+            "type": "string",
+            "title": "Numero"
+          },
+          "fecha_emision": {
+            "type": "string",
+            "title": "Fecha Emision"
+          },
+          "total": {
+            "type": "number",
+            "title": "Total"
+          },
+          "estado_krece": {
+            "type": "string",
+            "title": "Estado Krece"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "origen",
+          "tipo_cp",
+          "serie",
+          "numero",
+          "fecha_emision",
+          "total",
+          "estado_krece"
+        ],
+        "title": "ComprobanteOut"
+      },
+      "ExportRequest": {
+        "properties": {
+          "report_type": {
+            "type": "string",
+            "title": "Report Type"
+          },
+          "format": {
+            "type": "string",
+            "title": "Format"
+          },
+          "filters": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Filters"
+          }
+        },
+        "type": "object",
+        "required": [
+          "report_type",
+          "format",
+          "filters"
+        ],
+        "title": "ExportRequest"
+      },
+      "ExportResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "status"
+        ],
+        "title": "ExportResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ReconcileActionRequest": {
+        "properties": {
+          "reconciliation_id": {
+            "type": "string",
+            "title": "Reconciliation Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reconciliation_id"
+        ],
+        "title": "ReconcileActionRequest"
+      },
+      "ReconcileActionResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "ReconcileActionResponse"
+      },
+      "ReconcileRunRequest": {
+        "properties": {
+          "periodo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Periodo"
+          }
+        },
+        "type": "object",
+        "title": "ReconcileRunRequest"
+      },
+      "ReconcileRunResponse": {
+        "properties": {
+          "matches_found": {
+            "type": "integer",
+            "title": "Matches Found"
+          }
+        },
+        "type": "object",
+        "required": [
+          "matches_found"
+        ],
+        "title": "ReconcileRunResponse"
+      },
+      "ReportStatusResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "download_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Download Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "status",
+          "download_url"
+        ],
+        "title": "ReportStatusResponse"
+      },
+      "SireSyncRequest": {
+        "properties": {
+          "periodo": {
+            "type": "string",
+            "title": "Periodo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "periodo"
+        ],
+        "title": "SireSyncRequest"
+      },
+      "SireSyncResponse": {
+        "properties": {
+          "comprobantes_imported": {
+            "type": "integer",
+            "title": "Comprobantes Imported"
+          },
+          "periodo": {
+            "type": "string",
+            "title": "Periodo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "comprobantes_imported",
+          "periodo"
+        ],
+        "title": "SireSyncResponse"
+      },
+      "SuggestionOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "comprobante_id": {
+            "type": "string",
+            "title": "Comprobante Id"
+          },
+          "bank_movement_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Bank Movement Ids"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "estado": {
+            "type": "string",
+            "title": "Estado"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "comprobante_id",
+          "bank_movement_ids",
+          "score",
+          "estado"
+        ],
+        "title": "SuggestionOut"
+      },
+      "UploadBankStatementResponse": {
+        "properties": {
+          "movements_imported": {
+            "type": "integer",
+            "title": "Movements Imported"
+          }
+        },
+        "type": "object",
+        "required": [
+          "movements_imported"
+        ],
+        "title": "UploadBankStatementResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
