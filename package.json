@@ -1,0 +1,15 @@
+{
+  "name": "krece",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "codegen": "cd apps/api && .venv\\Scripts\\python scripts/export_openapi.py && cd ../.. && npx openapi-typescript apps/api/openapi.json -o packages/shared-types/api.d.ts"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0"
+  },
+  "packageManager": "pnpm@10.12.3"
+}
