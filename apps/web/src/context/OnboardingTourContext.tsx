@@ -4,7 +4,7 @@ import { createContext, useContext, useCallback, useEffect } from "react";
 import { driver } from "driver.js";
 import "driver.js/dist/driver.css";
 
-const TOUR_KEY = "krece-onboarding-seen";
+const TOUR_KEY = "crece-onboarding-seen";
 
 type OnboardingTourContextType = {
   startOnboardingTour: () => void;

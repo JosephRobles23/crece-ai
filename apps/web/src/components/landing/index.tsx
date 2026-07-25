@@ -6,15 +6,15 @@ function Logo({ size = "lg" }: { size?: "sm" | "lg" }) {
 
   return (
     <div className="flex items-center" style={{ gap: 10 }}>
-      <svg width={dim} height={dim} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="48" height="48" rx="16" fill="#1DA85A"/>
-        <rect x="9" y="11" width="30" height="6" rx="3" fill="white"/>
-        <rect x="21" y="17" width="6" height="20" rx="3" fill="white"/>
-        <path d="M37 8 L38.5 12 L42 13.5 L38.5 15 L37 19 L35.5 15 L32 13.5 L35.5 12 Z" fill="#FF5733"/>
-        <path d="M40 20 L40.8 22 L43 22.8 L40.8 23.6 L40 25.6 L39.2 23.6 L37 22.8 L39.2 22 Z" fill="#FF5733" opacity="0.6"/>
-      </svg>
+      <img
+        src="/logo.png"
+        alt="Crece Logo"
+        width={dim}
+        height={dim}
+        className="object-contain"
+      />
       <span style={{ fontFamily: '"Plus Jakarta Sans", sans-serif', fontWeight: 800, fontSize: nameSize, color: '#1DA85A' }}>
-        Tesor<span style={{ color: '#FF5733' }}>ito</span>
+        Cre<span style={{ color: '#FF5733' }}>ce</span>
       </span>
     </div>
   );
@@ -57,81 +57,81 @@ const plans: {
   cta: { label: string; href: string; style: "primary" | "outline"; external?: boolean };
   whatsapp: boolean;
 }[] = [
-  {
-    name: "Semilla",
-    subtitle: "El Informal",
-    price: "S/ 0",
-    period: "/mes",
-    tagline: "Ordena tu plata y aprende las reglas del juego financiero sin costo.",
-    highlight: false,
-    badge: null,
-    features: [
-      { text: "Dashboard: ingresos vs egresos simplificado", included: true },
-      { text: "Captura: fotos de boletas y registro manual", included: true },
-      { text: "Flujo de caja: visibilidad de liquidez", included: true },
-      { text: "Aprendizaje: guías para sacar tu RUC 10", included: true },
-      { text: "Asistente IA básico (consultas simples)", included: true },
-      {
-        text: "Integraciones SUNAT y banco",
-        included: false,
-        nudge: "Necesitas RUC · Ve a Aprendizaje para obtenerlo gratis",
-      },
-      {
-        text: "Comprobantes electrónicos (RVIE / RCE)",
-        included: false,
-        nudge: "Disponible con RUC activo",
-      },
-    ],
-    cta: { label: "Empezar gratis", href: "/login", style: "outline" },
-    whatsapp: false,
-  },
-  {
-    name: "Crecimiento",
-    subtitle: "El Independiente (RUC 10)",
-    price: "S/ 49",
-    priceFrom: true,
-    period: "/mes",
-    tagline: "Automatiza tu relación con SUNAT y deja de perder fines de semana cuadrando cuentas.",
-    highlight: true,
-    badge: "Más popular",
-    features: [
-      { text: "Todo lo del plan Semilla", included: true },
-      { text: "Integraciones: SIRE SUNAT + extractos bancarios", included: true },
-      { text: "Comprobantes electrónicos (RVIE / RCE)", included: true },
-      { text: "Conciliación automática con IA", included: true },
-      { text: "Aprobaciones (human-in-the-loop)", included: true },
-      { text: "Asistente IA estándar (IGV, SUNAT, caja)", included: true },
-      {
-        text: "Reportes ejecutivos en Excel y PDF",
-        included: false,
-        nudge: "Disponible en Plan Empresarial",
-      },
-    ],
-    cta: { label: "Comenzar ahora", href: "/login", style: "primary" },
-    whatsapp: true,
-  },
-  {
-    name: "Empresarial",
-    subtitle: "PYME Establecida (RUC 20)",
-    price: "S/ 129",
-    priceFrom: true,
-    period: "/mes",
-    tagline: "Visibilidad total, reportes automáticos y control para todo tu equipo.",
-    highlight: false,
-    badge: null,
-    features: [
-      { text: "Acceso completo a todos los módulos", included: true },
-      { text: "Reportes: Flujo de caja y morosidad en Excel", included: true },
-      { text: "Multi-usuario (dueño + asistente + contador)", included: true },
-      { text: "Asistente IA Pro: análisis financiero avanzado", included: true },
-      { text: "Proyecciones y escenarios de quiebre de caja", included: true },
-      { text: "Soporte prioritario por WhatsApp", included: true },
-      { text: "Capacitación personalizada para tu equipo", included: true },
-    ],
-    cta: { label: "Consultar con asesor", href: WHATSAPP_URL, style: "outline", external: true },
-    whatsapp: false,
-  },
-];
+    {
+      name: "Semilla",
+      subtitle: "El Informal",
+      price: "S/ 0",
+      period: "/mes",
+      tagline: "Ordena tu plata y aprende las reglas del juego financiero sin costo.",
+      highlight: false,
+      badge: null,
+      features: [
+        { text: "Dashboard: ingresos vs egresos simplificado", included: true },
+        { text: "Captura: fotos de boletas y registro manual", included: true },
+        { text: "Flujo de caja: visibilidad de liquidez", included: true },
+        { text: "Aprendizaje: guías para sacar tu RUC 10", included: true },
+        { text: "Asistente IA básico (consultas simples)", included: true },
+        {
+          text: "Integraciones SUNAT y banco",
+          included: false,
+          nudge: "Necesitas RUC · Ve a Aprendizaje para obtenerlo gratis",
+        },
+        {
+          text: "Comprobantes electrónicos (RVIE / RCE)",
+          included: false,
+          nudge: "Disponible con RUC activo",
+        },
+      ],
+      cta: { label: "Empezar gratis", href: "/login", style: "outline" },
+      whatsapp: false,
+    },
+    {
+      name: "Crecimiento",
+      subtitle: "El Independiente (RUC 10)",
+      price: "S/ 49",
+      priceFrom: true,
+      period: "/mes",
+      tagline: "Automatiza tu relación con SUNAT y deja de perder fines de semana cuadrando cuentas.",
+      highlight: true,
+      badge: "Más popular",
+      features: [
+        { text: "Todo lo del plan Semilla", included: true },
+        { text: "Integraciones: SIRE SUNAT + extractos bancarios", included: true },
+        { text: "Comprobantes electrónicos (RVIE / RCE)", included: true },
+        { text: "Conciliación automática con IA", included: true },
+        { text: "Aprobaciones (human-in-the-loop)", included: true },
+        { text: "Asistente IA estándar (IGV, SUNAT, caja)", included: true },
+        {
+          text: "Reportes ejecutivos en Excel y PDF",
+          included: false,
+          nudge: "Disponible en Plan Empresarial",
+        },
+      ],
+      cta: { label: "Comenzar ahora", href: "/login", style: "primary" },
+      whatsapp: true,
+    },
+    {
+      name: "Empresarial",
+      subtitle: "PYME Establecida (RUC 20)",
+      price: "S/ 129",
+      priceFrom: true,
+      period: "/mes",
+      tagline: "Visibilidad total, reportes automáticos y control para todo tu equipo.",
+      highlight: false,
+      badge: null,
+      features: [
+        { text: "Acceso completo a todos los módulos", included: true },
+        { text: "Reportes: Flujo de caja y morosidad en Excel", included: true },
+        { text: "Multi-usuario (dueño + asistente + contador)", included: true },
+        { text: "Asistente IA Pro: análisis financiero avanzado", included: true },
+        { text: "Proyecciones y escenarios de quiebre de caja", included: true },
+        { text: "Soporte prioritario por WhatsApp", included: true },
+        { text: "Capacitación personalizada para tu equipo", included: true },
+      ],
+      cta: { label: "Consultar con asesor", href: WHATSAPP_URL, style: "outline", external: true },
+      whatsapp: false,
+    },
+  ];
 
 const features = [
   {
@@ -352,11 +352,10 @@ export function LandingPage() {
             {plans.map((plan) => (
               <div
                 key={plan.name}
-                className={`relative flex flex-col rounded-[20px] border-2 p-6 transition-all ${
-                  plan.highlight
-                    ? "border-[var(--olive)] shadow-lg shadow-[var(--olive)]/10"
-                    : "border-[var(--muted)] hover:border-[var(--olive-light)]"
-                }`}
+                className={`relative flex flex-col rounded-[20px] border-2 p-6 transition-all ${plan.highlight
+                  ? "border-[var(--olive)] shadow-lg shadow-[var(--olive)]/10"
+                  : "border-[var(--muted)] hover:border-[var(--olive-light)]"
+                  }`}
                 style={{ background: plan.highlight ? "var(--ivory)" : "white" }}
               >
                 {plan.badge && (
@@ -407,11 +406,10 @@ export function LandingPage() {
                       <div className="flex items-start gap-2.5">
                         {feat.included ? <CheckIcon /> : <LockIcon />}
                         <span
-                          className={`text-sm leading-snug ${
-                            feat.included
-                              ? "text-[var(--olive)]"
-                              : "text-[var(--olive-light)]"
-                          }`}
+                          className={`text-sm leading-snug ${feat.included
+                            ? "text-[var(--olive)]"
+                            : "text-[var(--olive-light)]"
+                            }`}
                         >
                           {feat.text}
                         </span>
@@ -431,11 +429,10 @@ export function LandingPage() {
                     href={plan.cta.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-[12px] text-sm font-semibold transition-colors ${
-                      plan.cta.style === "primary"
-                        ? "bg-[var(--olive)] text-[var(--lime)] hover:bg-[var(--olive-mid)]"
-                        : "border-2 border-[var(--olive)] text-[var(--olive)] hover:bg-[var(--olive)] hover:text-[var(--ivory)]"
-                    }`}
+                    className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-[12px] text-sm font-semibold transition-colors ${plan.cta.style === "primary"
+                      ? "bg-[var(--olive)] text-[var(--lime)] hover:bg-[var(--olive-mid)]"
+                      : "border-2 border-[var(--olive)] text-[var(--olive)] hover:bg-[var(--olive)] hover:text-[var(--ivory)]"
+                      }`}
                   >
                     <WhatsAppIcon />
                     {plan.cta.label}
@@ -443,11 +440,10 @@ export function LandingPage() {
                 ) : (
                   <Link
                     href={plan.cta.href}
-                    className={`inline-flex h-11 w-full items-center justify-center rounded-[12px] text-sm font-semibold transition-colors ${
-                      plan.cta.style === "primary"
-                        ? "bg-[var(--olive)] text-[var(--lime)] hover:bg-[var(--olive-mid)]"
-                        : "border-2 border-[var(--olive)] text-[var(--olive)] hover:bg-[var(--olive)] hover:text-[var(--ivory)]"
-                    }`}
+                    className={`inline-flex h-11 w-full items-center justify-center rounded-[12px] text-sm font-semibold transition-colors ${plan.cta.style === "primary"
+                      ? "bg-[var(--olive)] text-[var(--lime)] hover:bg-[var(--olive-mid)]"
+                      : "border-2 border-[var(--olive)] text-[var(--olive)] hover:bg-[var(--olive)] hover:text-[var(--ivory)]"
+                      }`}
                   >
                     {plan.cta.label}
                   </Link>
@@ -529,8 +525,8 @@ export function LandingPage() {
         title="Hablar con Matthew Zegarra - Asesor"
       >
         <svg width={28} height={28} viewBox="0 0 24 24" fill="white">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-          <path d="M12.004 2C6.477 2 2 6.477 2 12c0 1.989.583 3.842 1.585 5.395L2 22l4.77-1.55A9.959 9.959 0 0 0 12.004 22C17.531 22 22 17.523 22 12S17.531 2 12.004 2zm0 18.214a8.213 8.213 0 0 1-4.19-1.148l-.3-.178-3.112 1.011.987-3.02-.196-.31A8.214 8.214 0 1 1 12.004 20.214z"/>
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+          <path d="M12.004 2C6.477 2 2 6.477 2 12c0 1.989.583 3.842 1.585 5.395L2 22l4.77-1.55A9.959 9.959 0 0 0 12.004 22C17.531 22 22 17.523 22 12S17.531 2 12.004 2zm0 18.214a8.213 8.213 0 0 1-4.19-1.148l-.3-.178-3.112 1.011.987-3.02-.196-.31A8.214 8.214 0 1 1 12.004 20.214z" />
         </svg>
       </a>
     </div>

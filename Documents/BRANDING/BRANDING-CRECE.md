@@ -98,7 +98,7 @@ Usa esta skill cada vez que generes contenido visual, componentes UI, slides, la
 ### Wordmark
 ```html
 <span style="font-family:'Plus Jakarta Sans'; font-weight:800; color:#1DA85A;">
-  Tesor<span style="color:#FF5733">ito</span>
+  Cre<span style="color:#FF5733">ce</span>
 </span>
 ```
 

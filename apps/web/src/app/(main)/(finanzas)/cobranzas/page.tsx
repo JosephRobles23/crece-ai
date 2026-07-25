@@ -33,16 +33,16 @@ const mockClientes: ClienteDeudor[] = [
     id: "cl1", nombre: "CIA MINERA PODEROSA SA", ruc: "20137025354", email: "",
     ejecutivo: "Matthew Zegarra",
     comprobantes: [
-      { id: "p1",  serie: "F001", numero: "001366", fechaEmision: "2026-06-05", fechaVencimiento: "2026-06-20", importe: 65623.91,  moneda: "PEN", diasVencido: 7 },
-      { id: "p2",  serie: "F001", numero: "001365", fechaEmision: "2026-06-03", fechaVencimiento: "2026-06-18", importe: 204037.31, moneda: "PEN", diasVencido: 9 },
-      { id: "p3",  serie: "F001", numero: "001362", fechaEmision: "2026-06-03", fechaVencimiento: "2026-06-18", importe: 204037.31, moneda: "PEN", diasVencido: 9 },
-      { id: "p4",  serie: "F001", numero: "001363", fechaEmision: "2026-06-03", fechaVencimiento: "2026-06-18", importe: 121416.15, moneda: "PEN", diasVencido: 9 },
-      { id: "p5",  serie: "F001", numero: "001364", fechaEmision: "2026-06-03", fechaVencimiento: "2026-06-18", importe: 43461.62,  moneda: "PEN", diasVencido: 9 },
-      { id: "p6",  serie: "F001", numero: "001360", fechaEmision: "2026-05-28", fechaVencimiento: "2026-06-12", importe: 10293.76,  moneda: "PEN", diasVencido: 15 },
-      { id: "p7",  serie: "F001", numero: "001355", fechaEmision: "2026-05-26", fechaVencimiento: "2026-06-25", importe: 36541.30,  moneda: "PEN", diasVencido: 2 },
-      { id: "p8",  serie: "F001", numero: "001356", fechaEmision: "2026-05-26", fechaVencimiento: "2026-06-25", importe: 14761.80,  moneda: "PEN", diasVencido: 2 },
-      { id: "p9",  serie: "F001", numero: "001357", fechaEmision: "2026-05-26", fechaVencimiento: "2026-06-25", importe: 22457.76,  moneda: "PEN", diasVencido: 2 },
-      { id: "p10", serie: "F001", numero: "001358", fechaEmision: "2026-05-26", fechaVencimiento: "2026-06-10", importe: 26304.94,  moneda: "PEN", diasVencido: 17 },
+      { id: "p1", serie: "F001", numero: "001366", fechaEmision: "2026-06-05", fechaVencimiento: "2026-06-20", importe: 65623.91, moneda: "PEN", diasVencido: 7 },
+      { id: "p2", serie: "F001", numero: "001365", fechaEmision: "2026-06-03", fechaVencimiento: "2026-06-18", importe: 204037.31, moneda: "PEN", diasVencido: 9 },
+      { id: "p3", serie: "F001", numero: "001362", fechaEmision: "2026-06-03", fechaVencimiento: "2026-06-18", importe: 204037.31, moneda: "PEN", diasVencido: 9 },
+      { id: "p4", serie: "F001", numero: "001363", fechaEmision: "2026-06-03", fechaVencimiento: "2026-06-18", importe: 121416.15, moneda: "PEN", diasVencido: 9 },
+      { id: "p5", serie: "F001", numero: "001364", fechaEmision: "2026-06-03", fechaVencimiento: "2026-06-18", importe: 43461.62, moneda: "PEN", diasVencido: 9 },
+      { id: "p6", serie: "F001", numero: "001360", fechaEmision: "2026-05-28", fechaVencimiento: "2026-06-12", importe: 10293.76, moneda: "PEN", diasVencido: 15 },
+      { id: "p7", serie: "F001", numero: "001355", fechaEmision: "2026-05-26", fechaVencimiento: "2026-06-25", importe: 36541.30, moneda: "PEN", diasVencido: 2 },
+      { id: "p8", serie: "F001", numero: "001356", fechaEmision: "2026-05-26", fechaVencimiento: "2026-06-25", importe: 14761.80, moneda: "PEN", diasVencido: 2 },
+      { id: "p9", serie: "F001", numero: "001357", fechaEmision: "2026-05-26", fechaVencimiento: "2026-06-25", importe: 22457.76, moneda: "PEN", diasVencido: 2 },
+      { id: "p10", serie: "F001", numero: "001358", fechaEmision: "2026-05-26", fechaVencimiento: "2026-06-10", importe: 26304.94, moneda: "PEN", diasVencido: 17 },
     ],
   },
   {
@@ -63,8 +63,8 @@ const mockClientes: ClienteDeudor[] = [
     id: "cl4", nombre: "CONSTRUCTORA ANDINA EIRL", ruc: "20514444444", email: "",
     ejecutivo: "Matthew Zegarra",
     comprobantes: [
-      { id: "s1", serie: "F001", numero: "001246", fechaEmision: "2026-05-15", fechaVencimiento: "2026-06-14", importe: 3200.00,  moneda: "PEN", diasVencido: 13 },
-      { id: "s2", serie: "F001", numero: "001247", fechaEmision: "2026-06-01", fechaVencimiento: "2026-06-15", importe: 1800.00,  moneda: "PEN", diasVencido: 12 },
+      { id: "s1", serie: "F001", numero: "001246", fechaEmision: "2026-05-15", fechaVencimiento: "2026-06-14", importe: 3200.00, moneda: "PEN", diasVencido: 13 },
+      { id: "s2", serie: "F001", numero: "001247", fechaEmision: "2026-06-01", fechaVencimiento: "2026-06-15", importe: 1800.00, moneda: "PEN", diasVencido: 12 },
     ],
   },
 ];
@@ -91,7 +91,7 @@ function EmailPreview({
       <div className="border-b border-[var(--border)] divide-y divide-[var(--border)]">
         <div className="px-5 py-3">
           <p className="text-[10px] text-[var(--olive-light)] font-semibold uppercase tracking-wide mb-1">De</p>
-          <p className="text-sm text-[var(--olive-mid)]">{emailDe || "notificaciones@krece.pe"}</p>
+          <p className="text-sm text-[var(--olive-mid)]">{emailDe || "notificaciones@crece.pe"}</p>
         </div>
         <div className="px-5 py-3">
           <p className="text-[10px] text-[var(--olive-light)] font-semibold uppercase tracking-wide mb-1">Enviar a</p>
@@ -140,9 +140,9 @@ function EmailPreview({
           <div className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)] overflow-hidden">
             {[
               { label: "Número de comprobante", value: `${comprobantes[0].serie}-${comprobantes[0].numero}` },
-              { label: "Fecha de emisión",      value: fmtD(comprobantes[0].fechaEmision) },
-              { label: "Fecha de vencimiento",  value: fmtD(comprobantes[0].fechaVencimiento) },
-              { label: "Monto",                 value: fmtM(comprobantes[0].importe, comprobantes[0].moneda), bold: true },
+              { label: "Fecha de emisión", value: fmtD(comprobantes[0].fechaEmision) },
+              { label: "Fecha de vencimiento", value: fmtD(comprobantes[0].fechaVencimiento) },
+              { label: "Monto", value: fmtM(comprobantes[0].importe, comprobantes[0].moneda), bold: true },
             ].map((r) => (
               <div key={r.label} className="flex items-center justify-between px-4 py-3">
                 <span className={`text-sm ${r.bold ? "font-semibold text-[var(--olive)]" : "text-[var(--olive-mid)]"}`}>{r.label}</span>
@@ -158,7 +158,7 @@ function EmailPreview({
 
         <div className="pt-3 border-t border-[var(--border)]">
           <span className="text-sm font-bold text-[var(--olive)]">
-            Tesor<span className="text-[#FF5733]">ito</span>
+            Cre<span className="text-[#FF5733]">ce</span>
           </span>
           <p className="text-[10px] text-[var(--olive-light)] mt-0.5">Plataforma financiera para PYMEs peruanas</p>
         </div>
@@ -174,7 +174,7 @@ function ModalNotificar({
   cliente: ClienteDeudor; empresa: string; emailDe: string;
   onClose: () => void; onEnviado: () => void;
 }) {
-  const [emailPara, setEmailPara]   = useState(cliente.email || "");
+  const [emailPara, setEmailPara] = useState(cliente.email || "");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(
     new Set(cliente.comprobantes.map((c) => c.id))
   );
@@ -362,17 +362,13 @@ function ModalNotificar({
   );
 }
 
-/* ─── ClienteRow (fila expandible en vista "Por empresa") ─────────────── */
+/* ─── ClienteRow (fila expandible) ───────────────────────────────────── */
 function ClienteRow({
-  cliente, expanded, onToggle, onNotificar, recordatoriosEnviados,
+  cliente, expanded, onToggle, onNotificar,
 }: {
   cliente: ClienteDeudor; expanded: boolean;
   onToggle: () => void; onNotificar: () => void;
-  recordatoriosEnviados: number;
 }) {
-  const totalPEN = cliente.comprobantes.filter((c) => c.moneda === "PEN").reduce((a, c) => a + c.importe, 0);
-  const totalUSD = cliente.comprobantes.filter((c) => c.moneda === "USD").reduce((a, c) => a + c.importe, 0);
-
   return (
     <div className="border-b border-[var(--border)] last:border-b-0">
       {/* Header row */}
@@ -380,13 +376,6 @@ function ClienteRow({
         <div className="flex-1 min-w-0">
           <p className="font-bold text-[var(--olive)] text-sm">{cliente.nombre}</p>
           <p className="text-xs text-[var(--olive-light)] mt-0.5">RUC: {cliente.ruc}</p>
-        </div>
-        <div className="text-right shrink-0">
-          <p className="text-xs text-[var(--olive-mid)] font-medium">
-            Comprobantes vencidos: <span className="font-bold text-[var(--olive)]">{cliente.comprobantes.length}</span>
-          </p>
-          {totalPEN > 0 && <p className="text-xs text-[var(--olive)] font-semibold">S/ {totalPEN.toLocaleString("es-PE", { minimumFractionDigits: 2 })}</p>}
-          {totalUSD > 0 && <p className="text-xs text-[var(--olive)] font-semibold">US$ {totalUSD.toLocaleString("es-PE", { minimumFractionDigits: 2 })}</p>}
         </div>
         <button
           onClick={(e) => { e.stopPropagation(); onNotificar(); }}
@@ -448,23 +437,13 @@ function ClienteRow({
 export default function CobranzasPage() {
   const { profile } = useAuth();
   const empresa = (profile as { razonSocial?: string } | null)?.razonSocial || "Crece";
-  const emailDe = process.env.NEXT_PUBLIC_SMTP_FROM_DISPLAY || "notificaciones@krece.pe";
+  const emailDe = process.env.NEXT_PUBLIC_SMTP_FROM_DISPLAY || "notificaciones@crece.pe";
 
-  const [vista, setVista] = useState<"empresa" | "comprobante">("empresa");
   const [expanded, setExpanded] = useState<string | null>(null);
   const [modalCliente, setModalCliente] = useState<ClienteDeudor | null>(null);
   const [enviados, setEnviados] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
-
-  /* Date filters */
-  const [emisionDesde,  setEmisionDesde]  = useState("");
-  const [emisionHasta,  setEmisionHasta]  = useState("");
-  const [vencDesde,     setVencDesde]     = useState("");
-  const [vencHasta,     setVencHasta]     = useState("");
-
-  /* Dropdown filters */
-  const [filtroCliente,   setFiltroCliente]   = useState("");
-  const [filtroEjecutivo, setFiltroEjecutivo] = useState("");
+  const [filtroCliente, setFiltroCliente] = useState("");
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -473,25 +452,16 @@ export default function CobranzasPage() {
 
   /* KPIs */
   const allComp = mockClientes.flatMap((c) => c.comprobantes);
-  const montoS  = allComp.filter((c) => c.moneda === "PEN").reduce((a, c) => a + c.importe, 0);
-  const montoD  = allComp.filter((c) => c.moneda === "USD").reduce((a, c) => a + c.importe, 0);
+  const montoS = allComp.filter((c) => c.moneda === "PEN").reduce((a, c) => a + c.importe, 0);
+  const montoD = allComp.filter((c) => c.moneda === "USD").reduce((a, c) => a + c.importe, 0);
   const pendientes = mockClientes.reduce((a, c) => a + c.comprobantes.length, 0);
 
-  /* Filtered clients */
   const clientes = useMemo(() =>
     mockClientes.filter((c) => {
       if (filtroCliente && !c.nombre.toLowerCase().includes(filtroCliente.toLowerCase())) return false;
-      if (filtroEjecutivo && c.ejecutivo !== filtroEjecutivo) return false;
       return true;
     }),
-  [filtroCliente, filtroEjecutivo]);
-
-  /* Flat comprobantes for "Por comprobante" view */
-  const todosComp = useMemo(() =>
-    clientes.flatMap((c) => c.comprobantes.map((p) => ({ ...p, clienteNombre: c.nombre, clienteRuc: c.ruc }))),
-  [clientes]);
-
-  const ejecutivos = [...new Set(mockClientes.map((c) => c.ejecutivo).filter(Boolean))];
+    [filtroCliente]);
 
   return (
     <div className="space-y-5 max-w-7xl mx-auto pb-10">
@@ -523,51 +493,6 @@ export default function CobranzasPage() {
         </span>
       </div>
 
-      {/* View toggle */}
-      <div className="flex gap-1 bg-[var(--ivory)] rounded-xl border border-[var(--border)] p-1 w-fit">
-        {([
-          { key: "empresa",      label: "Por empresa",      icon: "▦" },
-          { key: "comprobante",  label: "Por comprobante",  icon: "≡" },
-        ] as { key: "empresa" | "comprobante"; label: string; icon: string }[]).map((v) => (
-          <button
-            key={v.key}
-            onClick={() => setVista(v.key)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition ${
-              vista === v.key ? "bg-[var(--olive)] text-[var(--ivory)] shadow" : "text-[var(--olive-mid)] hover:text-[var(--olive)]"
-            }`}
-          >
-            <span>{v.icon}</span> {v.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Date filters */}
-      <div className="flex flex-wrap items-center gap-2">
-        {[
-          { label: "Emisión desde",    val: emisionDesde,  set: setEmisionDesde },
-          { label: "Emisión hasta",    val: emisionHasta,  set: setEmisionHasta },
-          null,
-          { label: "Vencimiento desde", val: vencDesde,   set: setVencDesde },
-          { label: "Vencimiento hasta", val: vencHasta,    set: setVencHasta },
-        ].map((f, i) =>
-          f === null ? (
-            <span key={i} className="text-[var(--olive-light)] text-sm">→</span>
-          ) : (
-            <div key={f.label} className="relative">
-              <label className="absolute -top-2.5 left-3 text-[10px] text-[var(--olive-light)] font-semibold bg-white px-1">
-                {f.label}
-              </label>
-              <input
-                type="date"
-                value={f.val}
-                onChange={(e) => f.set(e.target.value)}
-                className="border border-[var(--muted)] rounded-xl px-3 py-2 text-sm text-[var(--olive)] focus:outline-none focus:border-[var(--olive)] min-w-[160px]"
-              />
-            </div>
-          )
-        )}
-      </div>
-
       {/* KPIs */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <Card className="p-4">
@@ -592,7 +517,7 @@ export default function CobranzasPage() {
         </Card>
       </div>
 
-      {/* Dropdown filters */}
+      {/* Cliente filter */}
       <div className="flex gap-3">
         <select
           value={filtroCliente}
@@ -602,74 +527,24 @@ export default function CobranzasPage() {
           <option value="">Cliente</option>
           {mockClientes.map((c) => <option key={c.id} value={c.nombre}>{c.nombre}</option>)}
         </select>
-        <select
-          value={filtroEjecutivo}
-          onChange={(e) => setFiltroEjecutivo(e.target.value)}
-          className="border border-[var(--muted)] rounded-xl px-3 py-2 text-sm text-[var(--olive-mid)] focus:outline-none min-w-[160px]"
-        >
-          <option value="">Ejecutivo</option>
-          {ejecutivos.map((e) => <option key={e} value={e}>{e}</option>)}
-        </select>
       </div>
 
       {/* Content */}
-      {vista === "empresa" ? (
-        <Card className="p-0 overflow-hidden">
-          {clientes.length === 0 ? (
-            <p className="px-5 py-12 text-center text-sm text-[var(--olive-light)]">No hay clientes con deuda vencida.</p>
-          ) : (
-            clientes.map((c) => (
-              <ClienteRow
-                key={c.id}
-                cliente={c}
-                expanded={expanded === c.id}
-                onToggle={() => setExpanded(expanded === c.id ? null : c.id)}
-                onNotificar={() => setModalCliente(c)}
-                recordatoriosEnviados={enviados}
-              />
-            ))
-          )}
-        </Card>
-      ) : (
-        <Card className="p-0 overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-[var(--ivory)] border-b border-[var(--border)]">
-                <tr>
-                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-[var(--olive-light)]">Cliente</th>
-                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-[var(--olive-light)]">Serie-Número</th>
-                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-[var(--olive-light)]">Emisión</th>
-                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-[var(--olive-light)]">Vencimiento</th>
-                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-[var(--olive-light)]">Aging</th>
-                  <th className="px-4 py-3 text-right text-xs font-bold uppercase tracking-wide text-[var(--olive-light)]">Monto</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--border)]">
-                {todosComp.length === 0 ? (
-                  <tr><td colSpan={6} className="px-4 py-12 text-center text-sm text-[var(--olive-light)]">No hay comprobantes.</td></tr>
-                ) : (
-                  todosComp.map((c) => (
-                    <tr key={c.id} className="hover:bg-[var(--ivory)] transition-colors">
-                      <td className="px-4 py-3">
-                        <p className="font-semibold text-[var(--olive)]">{c.clienteNombre}</p>
-                        <p className="text-xs text-[var(--olive-light)]">{c.clienteRuc}</p>
-                      </td>
-                      <td className="px-4 py-3 font-semibold text-[var(--olive)]">{c.serie}-{c.numero}</td>
-                      <td className="px-4 py-3 text-[var(--olive-mid)]">{fmtD(c.fechaEmision)}</td>
-                      <td className="px-4 py-3 text-[var(--olive-mid)]">{fmtD(c.fechaVencimiento)}</td>
-                      <td className="px-4 py-3 font-bold text-red-500">+{c.diasVencido} días</td>
-                      <td className="px-4 py-3 font-bold text-[var(--olive)] text-right">{fmtM(c.importe, c.moneda)}</td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-          <div className="border-t border-[var(--border)] px-4 py-2 text-xs text-[var(--olive-light)]">
-            {todosComp.length} comprobante{todosComp.length !== 1 ? "s" : ""}
-          </div>
-        </Card>
-      )}
+      <Card className="p-0 overflow-hidden">
+        {clientes.length === 0 ? (
+          <p className="px-5 py-12 text-center text-sm text-[var(--olive-light)]">No hay clientes con deuda vencida.</p>
+        ) : (
+          clientes.map((c) => (
+            <ClienteRow
+              key={c.id}
+              cliente={c}
+              expanded={expanded === c.id}
+              onToggle={() => setExpanded(expanded === c.id ? null : c.id)}
+              onNotificar={() => setModalCliente(c)}
+            />
+          ))
+        )}
+      </Card>
     </div>
   );
 }

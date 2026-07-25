@@ -114,15 +114,15 @@ export default function LoginPage() {
     <main className="flex min-h-screen flex-col items-center justify-center bg-ivory px-4">
       <div className="mb-8 flex flex-col items-center gap-3">
         <div className="flex items-center" style={{ gap: 10 }}>
-          <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="48" height="48" rx="16" fill="#1DA85A"/>
-            <rect x="9" y="11" width="30" height="6" rx="3" fill="white"/>
-            <rect x="21" y="17" width="6" height="20" rx="3" fill="white"/>
-            <path d="M37 8 L38.5 12 L42 13.5 L38.5 15 L37 19 L35.5 15 L32 13.5 L35.5 12 Z" fill="#FF5733"/>
-            <path d="M40 20 L40.8 22 L43 22.8 L40.8 23.6 L40 25.6 L39.2 23.6 L37 22.8 L39.2 22 Z" fill="#FF5733" opacity="0.6"/>
-          </svg>
+          <img
+            src="/logo.png"
+            alt="Crece Logo"
+            width={40}
+            height={40}
+            className="object-contain"
+          />
           <span style={{ fontFamily: '"Plus Jakarta Sans", sans-serif', fontWeight: 800, fontSize: 24, color: '#1DA85A' }}>
-            Tesor<span style={{ color: '#FF5733' }}>ito</span>
+            Cre<span style={{ color: '#FF5733' }}>ce</span>
           </span>
         </div>
         <p className="text-[var(--olive-mid)]" style={{ fontSize: 13.5 }}>
