@@ -82,9 +82,9 @@ export function TopBar({ onMenuClick }: { onMenuClick?: () => void }) {
       {/* Spacer for mobile */}
       <div className="flex-1 md:hidden" />
 
-      {/* Ask Krece button */}
+      {/* Ask Crece button */}
       <Link
-        id="onboarding-ask-krece"
+        id="onboarding-ask-crece"
         href="/asistente"
         className="inline-flex shrink-0 items-center bg-[var(--olive)] text-[var(--ivory)] transition-opacity hover:opacity-90"
         style={{ gap: 8, borderRadius: 12, padding: "8px 16px", fontSize: 13.5, fontWeight: 600 }}
@@ -92,7 +92,7 @@ export function TopBar({ onMenuClick }: { onMenuClick?: () => void }) {
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <path d="M21 11.5a8.38 8.38 0 0 1-9 8.4L3 21l1.1-4.5A8.38 8.38 0 1 1 21 11.5Z" />
         </svg>
-        <span className="hidden sm:inline">Preguntar a Krece</span>
+        <span className="hidden sm:inline">Preguntar a Crece</span>
       </Link>
     </div>
   );

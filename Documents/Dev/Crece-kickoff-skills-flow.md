@@ -1,8 +1,8 @@
-# Krece — Kickoff con Skills Agénticas (ejemplo de flujo)
+# Crece — Kickoff con Skills Agénticas (ejemplo de flujo)
 
-> Ejemplo práctico de cómo arrancar el proyecto Krece usando las 12 skills, considerando 3 devs y que **Dev 1 lidera Sprint 0** (esqueleto del monorepo + issues iniciales).
+> Ejemplo práctico de cómo arrancar el proyecto Crece usando las 12 skills, considerando 3 devs y que **Dev 1 lidera Sprint 0** (esqueleto del monorepo + issues iniciales).
 >
-> **Prerrequisitos:** Leer `Krece_Arquitectura_MVP.md`, `Krece-reparto-dev.md`, `BRANDING-SKILL.md`.
+> **Prerrequisitos:** Leer `Crece_Arquitectura_MVP.md`, `Crece-reparto-dev.md`, `BRANDING-SKILL.md`.
 
 ---
 
@@ -55,7 +55,7 @@ Dev 1 es quien ejecuta la mayoría de skills en este sprint. Dev 2 y Dev 3 parti
 #### Paso 1 — Mapear las decisiones abiertas de la fundación
 
 ```
-Dev 1 > /decision-mapping "Esqueleto del monorepo Krece: estructura,
+Dev 1 > /decision-mapping "Esqueleto del monorepo Crece: estructura,
          auth, design system, contratos iniciales"
 ```
 
@@ -127,7 +127,7 @@ Dev 1 > /grill-with-docs
 >
 > **Dev 1:** "Shadcn como base con theme custom."
 >
-> **Agente:** "Actualizo CONTEXT.md con: 'Design System Galo: sistema de componentes basado en Shadcn/ui con theme Krece (serif para títulos, clay como acento primario, ivory como fondo). Vive en packages/ui.'"
+> **Agente:** "Actualizo CONTEXT.md con: 'Design System Galo: sistema de componentes basado en Shadcn/ui con theme Crece (serif para títulos, clay como acento primario, ivory como fondo). Vive en packages/ui.'"
 
 Mientras tanto, `/domain-modeling` actualiza `CONTEXT.md`:
 
@@ -135,7 +135,7 @@ Mientras tanto, `/domain-modeling` actualiza `CONTEXT.md`:
 # Domain Glossary
 
 ## Tenant
-Una empresa cliente de Krece, identificada por RUC. Toda la data se aísla
+Una empresa cliente de Crece, identificada por RUC. Toda la data se aísla
 por tenant_id + RLS de Postgres. Un Company puede tener múltiples tenants.
 
 ## Comprobante
@@ -153,7 +153,7 @@ Borrador que SUNAT genera a partir de los CPEs del período. Para ventas
 depende de que el proveedor haya emitido correctamente.
 
 ## Design System Galo
-Sistema de componentes basado en Shadcn/ui con theme Krece (paleta
+Sistema de componentes basado en Shadcn/ui con theme Crece (paleta
 ivory/clay/oat/olive, serif para títulos, sans para body). Vive en packages/ui.
 
 ## Tool (agente)
@@ -169,7 +169,7 @@ Y un ADR:
 
 ## Context
 Necesitamos un design system que implemente la estética editorial del branding
-de Krece (serif, clay, ivory) pero sin construir todo desde cero.
+de Crece (serif, clay, ivory) pero sin construir todo desde cero.
 
 ## Decision
 Usar Shadcn/ui como base de componentes con un theme custom que aplique la
@@ -208,7 +208,7 @@ contratos) antes de poder trabajar en paralelo en sus dominios verticales.
 5. Como dev, quiero que el login con Supabase Auth funcione y el JWT incluya
    el tenant_id, para que RLS aísle mis datos.
 6. Como dev, quiero un design system en packages/ui con componentes base
-   (Button, Card, Badge, Layout, StatusChip) usando el branding Krece.
+   (Button, Card, Badge, Layout, StatusChip) usando el branding Crece.
 7. Como dev, quiero seed data (comprobantes SIRE, movimientos banco, clientes
    de ejemplo) para no trabajar con la DB vacía.
 ...
@@ -549,7 +549,7 @@ Marcadores ponytail:                        ← ~10-15 atajos rastreables
 
 ```
 1. Dev 1 abre Claude Code en el repo:
-   > /decision-mapping "Esqueleto del monorepo Krece"
+   > /decision-mapping "Esqueleto del monorepo Crece"
 
 2. Resuelve tickets del mapa con:
    > /grill-with-docs  (los 3 devs presentes para contratos)
@@ -573,4 +573,4 @@ Marcadores ponytail:                        ← ~10-15 atajos rastreables
 
 ---
 
-*Ejemplo de flujo de trabajo para Krece con 12 skills agénticas. Acompaña a `Skills_Agenticas_Krece.md` y `Krece-reparto-dev.md`.*
+*Ejemplo de flujo de trabajo para Crece con 12 skills agénticas. Acompaña a `Skills_Agenticas_Crece.md` y `Crece-reparto-dev.md`.*

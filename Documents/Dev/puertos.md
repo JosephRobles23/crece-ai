@@ -57,26 +57,26 @@ deactivate
 
 ## Logs del backend (observabilidad)
 
-Los logs se escriben en `apps/api/krece.log`. Para verlos en tiempo real, abrir una terminal **separada**:
+Los logs se escriben en `apps/api/crece.log`. Para verlos en tiempo real, abrir una terminal **separada**:
 
 ### PowerShell
 
 ```powershell
 # Desde la raíz del monorepo:
-Get-Content apps/api/krece.log -Tail 50 -Wait
+Get-Content apps/api/crece.log -Tail 50 -Wait
 
 # O desde apps/api:
-Get-Content krece.log -Tail 50 -Wait
+Get-Content crece.log -Tail 50 -Wait
 ```
 
 ### Git Bash
 
 ```bash
 # Desde la raíz del monorepo:
-tail -f apps/api/krece.log
+tail -f apps/api/crece.log
 
 # O desde apps/api:
-tail -f krece.log
+tail -f crece.log
 ```
 
 ### Browser
@@ -89,12 +89,12 @@ Para limpiar el archivo de logs:
 
 ```powershell
 # PowerShell (desde apps/api)
-Clear-Content krece.log
+Clear-Content crece.log
 ```
 
 ```bash
 # Git Bash (desde apps/api)
-> krece.log
+> crece.log
 ```
 
 ## Levantar manualmente

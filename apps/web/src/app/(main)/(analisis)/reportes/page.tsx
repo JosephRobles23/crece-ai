@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { api } from "@/lib/api-client";
-import { Card, Button, AlertCard } from "@krece/ui";
+import { Card, Button, AlertCard } from "@crece/ui";
 import { useAuth } from "@/lib/auth-context";
 
 type ReportType = "cashflow" | "aging";

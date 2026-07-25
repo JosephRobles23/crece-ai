@@ -3,7 +3,7 @@
 import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { api } from "@/lib/api-client";
-import { Card, AlertCard } from "@krece/ui";
+import { Card, AlertCard } from "@crece/ui";
 import { CashflowChart } from "@/components/cashflow-chart";
 import { useAuth } from "@/lib/auth-context";
 

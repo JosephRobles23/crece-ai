@@ -1,7 +1,7 @@
 # ADR-0002: Cálculo Dinámico al Vuelo para Flujo de Caja en MVP
 
 ## Context
-La arquitectura inicial de Krece definía una tabla `cash_flow_entries` para almacenar de forma persistente e incremental los movimientos de flujo de caja tanto históricos (reales) como futuros (proyectados). Sin embargo, con un equipo de 3 desarrolladores y con el objetivo de construir un MVP funcional rápidamente, sincronizar esta tabla en tiempo real ante cargas de estados de cuenta, conciliaciones, rechazos o cambios de estado de comprobantes añade una complejidad y sobrecarga de sincronización significativa, además del riesgo de inconsistencia de datos.
+La arquitectura inicial de Crece definía una tabla `cash_flow_entries` para almacenar de forma persistente e incremental los movimientos de flujo de caja tanto históricos (reales) como futuros (proyectados). Sin embargo, con un equipo de 3 desarrolladores y con el objetivo de construir un MVP funcional rápidamente, sincronizar esta tabla en tiempo real ante cargas de estados de cuenta, conciliaciones, rechazos o cambios de estado de comprobantes añade una complejidad y sobrecarga de sincronización significativa, además del riesgo de inconsistencia de datos.
 
 ## Decision
 Descartar el uso de la tabla `cash_flow_entries` para el MVP, aplicando el principio YAGNI (You Aren't Gonna Need It) del modo *Ponytail*. En su lugar, el backend de FastAPI calculará el flujo de caja dinámicamente ("al vuelo") realizando consultas directas sobre las tablas fuente de datos:

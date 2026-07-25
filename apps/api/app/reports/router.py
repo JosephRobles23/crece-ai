@@ -43,7 +43,7 @@ def cleanup_temp_reports():
         temp_dir = tempfile.gettempdir()
         now = time.time()
         for f in os.listdir(temp_dir):
-            if f.startswith("krece_report_") and f.endswith(".xlsx"):
+            if f.startswith("crece_report_") and f.endswith(".xlsx"):
                 path = os.path.join(temp_dir, f)
                 if now - os.path.getmtime(path) > 600:
                     try:
@@ -175,7 +175,7 @@ async def generate_excel_report_task(job_id: str, tenant: TenantContext, report_
         else:
             # Save locally in temp folder for DEV_MODE
             temp_dir = tempfile.gettempdir()
-            file_name = f"krece_report_{job_id}.xlsx"
+            file_name = f"crece_report_{job_id}.xlsx"
             file_path = os.path.join(temp_dir, file_name)
             wb.save(file_path)
 

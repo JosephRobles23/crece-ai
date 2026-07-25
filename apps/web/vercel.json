@@ -1,5 +1,5 @@
 {
   "framework": "nextjs",
   "installCommand": "pnpm install",
-  "buildCommand": "cd ../.. && pnpm turbo build --filter=@krece/web"
+  "buildCommand": "cd ../.. && pnpm turbo build --filter=@crece/web"
 }

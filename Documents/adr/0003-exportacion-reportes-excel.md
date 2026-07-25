@@ -1,10 +1,10 @@
 # ADR-0003: Exportación de Reportes en Formato Excel con openpyxl para el MVP
 
 ## Context
-Krece requiere una funcionalidad para exportar reportes financieros (tales como la antigüedad de la cartera/aging y proyecciones de flujo de caja). Las pequeñas empresas y sus contadores necesitan formatos legibles, editables y profesionales. Construir generadores de reportes PDF y Excel simultáneamente introduce duplicidad de lógica de formateo y mayor mantenimiento en una fase temprana del producto.
+Crece requiere una funcionalidad para exportar reportes financieros (tales como la antigüedad de la cartera/aging y proyecciones de flujo de caja). Las pequeñas empresas y sus contadores necesitan formatos legibles, editables y profesionales. Construir generadores de reportes PDF y Excel simultáneamente introduce duplicidad de lógica de formateo y mayor mantenimiento en una fase temprana del producto.
 
 ## Decision
-Soportar **únicamente el formato Excel (.xlsx)** para el MVP de Krece, utilizando la librería `openpyxl` directamente en el backend (sin motores de plantillas complejos). El diseño y ciclo de vida de las exportaciones se regirá bajo los siguientes lineamientos:
+Soportar **únicamente el formato Excel (.xlsx)** para el MVP de Crece, utilizando la librería `openpyxl` directamente en el backend (sin motores de plantillas complejos). El diseño y ciclo de vida de las exportaciones se regirá bajo los siguientes lineamientos:
 
 1. **Diseño y Formato Profesional:** Las hojas de cálculo no serán volcados crudos de datos. Se usará `openpyxl` para dar formato corporativo mínimo:
    - Cabeceras en negrita y con colores del Design System Galo (e.g. fondo olive y texto blanco/ivory).

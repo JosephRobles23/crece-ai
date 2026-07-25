@@ -1,7 +1,7 @@
 [project]
 name = "krece-api"
 version = "0.1.0"
-description = "Krece API — FastAPI backend"
+description = "Crece API — FastAPI backend"
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.115.0",

@@ -52,7 +52,7 @@
   - Clientes que pagan tarde, con intereses o en fecha: patrón predecible
   - Contratos con proveedores permiten anticipar próximos pagos
 
-### Validación del Mock-up “Krece”
+### Validación del Mock-up “Crece”
 
 - Concepto validado: agente de IA con acceso a base de datos del ERP consultable en lenguaje natural
 - Funcionalidad de antigüedad de cartera (aging) destacada como muy útil
@@ -61,22 +61,22 @@
 - WhatsApp como canal del agente: viable si los usuarios están identificados
   - Enviar foto de factura por WhatsApp para que el agente la escanee y actualice la base de datos
   - Wendy lo ve factible si el sistema parametriza bien los documentos recibidos
-- Para PYMEs con 5 a 10 facturas: Krece ya les conviene
+- Para PYMEs con 5 a 10 facturas: Crece ya les conviene
   - Gerentes de PYMEs no tienen reportes complejos; el agente les da visibilidad sin necesitar contador
 
 ### Formato SIRE Compartido por Wendy
 
 - Compartió en pantalla el encabezado TXT del SIRE (formato de compras)
 - Campos clave: RUC (11 dígitos), razón social, período, fecha de emisión, tipo de documento (01 = factura, 03 = boleta), serie, número, RUC del proveedor, valores en soles
-- Todos los sistemas están migrando a este formato; adoptarlo sería un diferenciador para Krece
+- Todos los sistemas están migrando a este formato; adoptarlo sería un diferenciador para Crece
   - Con este formato, cualquier empresa puede subir su data al SIRE sin sistema adicional
 - Wendy enviará el encabezado por correo a Joseph
 
 ### Próximos Pasos
 
 - **Enviar encabezado TXT del SIRE (formato de compras) a Joseph** (Wendy)
-  - Sin datos sensibles; sirve como referencia para estructurar la base de datos de Krece.
-- **Adoptar el formato SIRE como estructura base de Krece**
+  - Sin datos sensibles; sirve como referencia para estructurar la base de datos de Crece.
+- **Adoptar el formato SIRE como estructura base de Crece**
   - Wendy confirmó que todos los sistemas están migrando a este estándar; alinearse sería un diferenciador clave.
 - **Incorporar etiquetas "clientes" y "proveedores" en dashboards de morosidad**
   - Mejora la legibilidad para cualquier usuario sin conocimiento contable.

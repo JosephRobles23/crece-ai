@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import uuid
+from datetime import UTC, datetime, timedelta
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 
@@ -21,6 +22,8 @@ router = APIRouter(prefix="/api/captura", tags=["captura"])
 
 ALLOWED_MIME = {"image/jpeg", "image/png", "image/webp", "application/pdf"}
 MAX_FILE_SIZE = 10 * 1024 * 1024
+# A document still in PROCESSING after this long is considered abandoned.
+STUCK_AFTER_MINUTES = 15
 
 
 # ---------------------------------------------------------------------------
@@ -399,10 +402,16 @@ async def recover_stuck_documents() -> None:
     sb = _sb()
 
     def _find_stuck():
+        # Only documents that have been PROCESSING for a while are actually
+        # stuck. Without this window a cold start would grab documents another
+        # instance (or another Cloud Run service sharing this database) is
+        # processing right now, and re-run the vision model on them.
+        cutoff = datetime.now(UTC) - timedelta(minutes=STUCK_AFTER_MINUTES)
         return (
             sb.table("capture_documents")
             .select("id, tenant_id, storage_path")
             .eq("status", "PROCESSING")
+            .lt("created_at", cutoff.isoformat())
             .execute()
         )
 

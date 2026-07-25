@@ -1,7 +1,7 @@
 # ADR-0005: Generación Offline de Contratos API y Tipado Estático para Desarrollo Paralelo
 
 ## Context
-Para cumplir con el principio de "Contratos Primero" del proyecto Krece, el frontend en Next.js debe consumir de manera segura y tipada los endpoints de FastAPI en el backend. Sin embargo, depender de que la base de datos de Supabase o la API estén activas en producción para extraer el esquema OpenAPI genera bloqueos de desarrollo y hace que las pruebas locales y la integración continua (CI) sean lentas y vulnerables a caídas de red.
+Para cumplir con el principio de "Contratos Primero" del proyecto Crece, el frontend en Next.js debe consumir de manera segura y tipada los endpoints de FastAPI en el backend. Sin embargo, depender de que la base de datos de Supabase o la API estén activas en producción para extraer el esquema OpenAPI genera bloqueos de desarrollo y hace que las pruebas locales y la integración continua (CI) sean lentas y vulnerables a caídas de red.
 
 ## Decision
 Adoptar un flujo de **Generación Offline y Compilación Estática** para los contratos de la API y tipos TypeScript bajo las siguientes reglas:

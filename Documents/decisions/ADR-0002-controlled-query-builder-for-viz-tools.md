@@ -6,7 +6,7 @@
 
 ## Context
 
-Krece's chat agent needs to render dynamic visualizations (charts, tables, KPI cards) based on ad-hoc user questions. The original architecture rule was "no raw SQL from the agent" — the agent uses parameterized tools or views with RLS.
+Crece's chat agent needs to render dynamic visualizations (charts, tables, KPI cards) based on ad-hoc user questions. The original architecture rule was "no raw SQL from the agent" — the agent uses parameterized tools or views with RLS.
 
 To deliver a conversational BI experience ("WOW factor"), the viz tools need to query data flexibly — not limited to pre-programmed functions or views. The user should be able to ask analytical questions the developer never anticipated.
 

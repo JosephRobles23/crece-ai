@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Krece · Documentación de Módulos</title>
+<title>Crece · Documentación de Módulos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
@@ -136,7 +136,7 @@ tr:last-child td{border-bottom:none}
 <div class="wrap">
 <!-- ===================== SIDEBAR ===================== -->
 <aside class="side">
-  <div class="brand"><span class="dot">🐓</span>Krece</div>
+  <div class="brand"><span class="dot">🐓</span>Crece</div>
   <div class="tag">Documentación de módulos · v1</div>
 
   <div class="navgroup">Principal</div>
@@ -168,8 +168,8 @@ tr:last-child td{border-bottom:none}
   <section class="hero">
     <div class="blob"></div><div class="blob2"></div>
     <span class="pill">Plataforma SaaS · MYPE y PYME · Perú</span>
-    <h1>Krece por dentro</h1>
-    <p>Documentación funcional de los módulos de Krece: qué hace cada uno, por qué existe y qué valor entrega a la empresa. Cada módulo incluye un <b>widget interactivo</b> que simula la experiencia real del producto.</p>
+    <h1>Crece por dentro</h1>
+    <p>Documentación funcional de los módulos de Crece: qué hace cada uno, por qué existe y qué valor entrega a la empresa. Cada módulo incluye un <b>widget interactivo</b> que simula la experiencia real del producto.</p>
     <div class="kpis">
       <div class="k"><b>11</b><span>módulos documentados</span></div>
       <div class="k"><b>1</b><span>asistente orquestador</span></div>
@@ -178,7 +178,7 @@ tr:last-child td{border-bottom:none}
     </div>
   </section>
 
-  <p class="lead">Krece reemplaza al "contador-en-Excel" con automatización y un asistente de IA conversacional dentro de la misma plataforma. Está pensado para la realidad peruana: formato SIRE de SUNAT, detracciones del Banco de la Nación, y la PYME chica que necesita visibilidad financiera sin depender de un contador. La documentación está organizada por los mismos grupos de navegación del producto.</p>
+  <p class="lead">Crece reemplaza al "contador-en-Excel" con automatización y un asistente de IA conversacional dentro de la misma plataforma. Está pensado para la realidad peruana: formato SIRE de SUNAT, detracciones del Banco de la Nación, y la PYME chica que necesita visibilidad financiera sin depender de un contador. La documentación está organizada por los mismos grupos de navegación del producto.</p>
 
   <!-- ===================== INICIO ===================== -->
   <section class="module" id="m-inicio">
@@ -213,7 +213,7 @@ tr:last-child td{border-bottom:none}
         <div class="legend"><span><i style="background:var(--gray)"></i>Proyectado</span><span><i style="background:var(--lime)"></i>Real</span></div>
       </div>
       <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
-        <div class="flag"><span class="x">⚠️</span><div><b>Te quedarías sin saldo el 12 jul.</b> El flujo proyectado cae bajo cero. Krece sugiere acelerar 2 cobranzas vencidas.</div></div>
+        <div class="flag"><span class="x">⚠️</span><div><b>Te quedarías sin saldo el 12 jul.</b> El flujo proyectado cae bajo cero. Crece sugiere acelerar 2 cobranzas vencidas.</div></div>
         <div class="wbar" style="display:flex;align-items:center;gap:10px;font-size:13px"><span class="dotlite" style="background:var(--red)"></span><b>Cobro anómalo detectado:</b> Inversiones Galo SAC abonó 3× su monto habitual. <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="alert('Abriría el detalle del movimiento para revisión.')">Revisar</button></div>
       </div>
     </div>
@@ -240,7 +240,7 @@ tr:last-child td{border-bottom:none}
     <div class="crumb">Principal</div>
     <div class="mhead">
       <div class="mi">💬</div>
-      <div><h2>Asistente Krece</h2><div class="mkz">El orquestador conversacional, corazón del producto</div></div>
+      <div><h2>Asistente Crece</h2><div class="mkz">El orquestador conversacional, corazón del producto</div></div>
     </div>
     <div class="why">
       <div class="c"><h4>Qué es</h4><p>Un asistente de IA dentro de la plataforma (no WhatsApp) que entiende lenguaje natural, consulta los datos del negocio por detrás y responde con tarjetas ricas y acciones, no solo texto.</p></div>
@@ -252,7 +252,7 @@ tr:last-child td{border-bottom:none}
       <span class="wlabel">Widget interactivo · prueba el chat</span>
       <div class="wbar" style="background:var(--light)">
         <div class="chat" id="chat">
-          <div class="bub a">¡Hola! Soy Krece 🐓 Pregúntame por tu flujo de caja, cobranzas o pídeme un reporte.</div>
+          <div class="bub a">¡Hola! Soy Crece 🐓 Pregúntame por tu flujo de caja, cobranzas o pídeme un reporte.</div>
         </div>
         <div class="chips" id="qchips">
           <span class="qchip" onclick="ask('flujo')">¿Cómo va mi flujo esta semana?</span>
@@ -275,7 +275,7 @@ tr:last-child td{border-bottom:none}
     window.ask=function(k){
       var a=ans[k];if(!a)return;
       add(a.u,'bub u');
-      var t=add('<span class="typing">Krece está consultando tus datos…</span>','typing');
+      var t=add('<span class="typing">Crece está consultando tus datos…</span>','typing');
       setTimeout(function(){t.remove();add(a.card,'richcard');},700);
     };
   })();
@@ -289,7 +289,7 @@ tr:last-child td{border-bottom:none}
       <div><h2>Captura de compras</h2><div class="mkz">Foto del comprobante → OCR → clasificación contable automática</div></div>
     </div>
     <div class="why">
-      <div class="c"><h4>Qué es</h4><p>Una bandeja donde subes una foto o PDF de un comprobante de compra (o lo envías por el chat) y Krece extrae los datos con OCR y lo clasifica solo a la cuenta contable correcta.</p></div>
+      <div class="c"><h4>Qué es</h4><p>Una bandeja donde subes una foto o PDF de un comprobante de compra (o lo envías por el chat) y Crece extrae los datos con OCR y lo clasifica solo a la cuenta contable correcta.</p></div>
       <div class="c"><h4>Por qué existe</h4><p>Las ventas ya viajan solas por SUNAT; el dolor real son las compras: el documento llega tarde y el período se cierra. La captura ágil evita gastos no registrados.</p></div>
       <div class="c"><h4>Valor</h4><p>Nadie registra a mano. Reconoce, clasifica y archiva — incluso avisa si el período ya cerró para registrarlo en el siguiente.</p></div>
     </div>
@@ -304,7 +304,7 @@ tr:last-child td{border-bottom:none}
         </div>
       </div>
     </div>
-    <p class="subnote"><b>Aviso de cierre de período:</b> si la fecha del documento cae en un mes ya declarado, Krece muestra un badge "⚠ Período cerrado — registrar en el siguiente período" (caso viáticos presentados tarde).</p>
+    <p class="subnote"><b>Aviso de cierre de período:</b> si la fecha del documento cae en un mes ya declarado, Crece muestra un badge "⚠ Período cerrado — registrar en el siguiente período" (caso viáticos presentados tarde).</p>
   </section>
   <script>
   (function(){
@@ -329,7 +329,7 @@ tr:last-child td{border-bottom:none}
       render(0,false);
       var iv=setInterval(function(){i++;if(i>=3){clearInterval(iv);render(3,true);}else{render(i,false);}},650);
     };
-    window.capDone=function(){box.innerHTML='<div class="ok-flag">✅ Registrado y enviado a la <b>Bandeja de aprobaciones</b>. Trazabilidad: <i>Sugerido por Krece IA · pendiente de aprobación</i>.</div>';};
+    window.capDone=function(){box.innerHTML='<div class="ok-flag">✅ Registrado y enviado a la <b>Bandeja de aprobaciones</b>. Trazabilidad: <i>Sugerido por Crece IA · pendiente de aprobación</i>.</div>';};
   })();
   </script>
 
@@ -453,7 +453,7 @@ tr:last-child td{border-bottom:none}
       +'<div style="flex:1;min-width:200px"><div class="muted" style="font-size:11px;margin-bottom:6px">Reglas que aportaron al score</div>'
       +rule('Monto (±tolerancia)',95)+rule('Contraparte / RUC en glosa',88)+rule('Fecha en ventana de crédito',80)+rule('Referencia en detalle',60)
       +'<div style="margin-top:8px;font-weight:700;font-size:13px">Score ponderado: 92%</div></div></div>'
-      +'<div style="margin-top:12px"><button class="btn btn-primary btn-sm" onclick="this.closest(\'.wbar\').innerHTML=\'<div class=&quot;ok-flag&quot;>✅ Conciliación confirmada. Trazabilidad: Sugerido por Krece IA · Aprobado por Rosa Mendoza · hoy.</div>\'">Confirmar conciliación</button> <button class="btn btn-ghost btn-sm">Rechazar</button></div></div>';
+      +'<div style="margin-top:12px"><button class="btn btn-primary btn-sm" onclick="this.closest(\'.wbar\').innerHTML=\'<div class=&quot;ok-flag&quot;>✅ Conciliación confirmada. Trazabilidad: Sugerido por Crece IA · Aprobado por Rosa Mendoza · hoy.</div>\'">Confirmar conciliación</button> <button class="btn btn-ghost btn-sm">Rechazar</button></div></div>';
     };
     function rule(name,pct){return '<div style="font-size:12px;margin-bottom:6px">'+name+'<div class="scorebar"><i style="width:'+pct+'%"></i></div></div>';}
   })();
@@ -521,7 +521,7 @@ tr:last-child td{border-bottom:none}
           <text x="680" y="272" font-size="11" fill="#9aa18c" text-anchor="middle">19 jul</text>
         </svg>
       </div>
-      <div class="flag" style="margin-top:12px"><span class="x">⚠️</span><div><b>Umbral en riesgo:</b> con el escenario real, el saldo cruza bajo el mínimo el 12 jul. <button class="btn btn-ghost btn-sm" style="margin-left:6px" onclick="alert('Krece propondría: adelantar cobranza de Galo SAC y diferir pago a proveedor no crítico.')">Pedir plan a Krece</button></div></div>
+      <div class="flag" style="margin-top:12px"><span class="x">⚠️</span><div><b>Umbral en riesgo:</b> con el escenario real, el saldo cruza bajo el mínimo el 12 jul. <button class="btn btn-ghost btn-sm" style="margin-left:6px" onclick="alert('Crece propondría: adelantar cobranza de Galo SAC y diferir pago a proveedor no crítico.')">Pedir plan a Crece</button></div></div>
     </div>
   </section>
   <script>
@@ -654,7 +654,7 @@ tr:last-child td{border-bottom:none}
     function render(){
       document.getElementById('apCnt').textContent=n+' pendientes';
       document.getElementById('apList').innerHTML=items.map(function(it,i){
-        return '<div class="wbar" style="margin-bottom:8px"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1"><span class="chip c-pend" style="margin-bottom:4px">'+it.t+'</span><div style="font-size:13px;margin-top:5px">'+it.d+'</div><div class="muted" style="font-size:11px;margin-top:3px">🤖 Sugerido por Krece IA · '+it.m+'</div></div>'
+        return '<div class="wbar" style="margin-bottom:8px"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1"><span class="chip c-pend" style="margin-bottom:4px">'+it.t+'</span><div style="font-size:13px;margin-top:5px">'+it.d+'</div><div class="muted" style="font-size:11px;margin-top:3px">🤖 Sugerido por Crece IA · '+it.m+'</div></div>'
         +'<div style="display:flex;flex-direction:column;gap:5px"><button class="btn btn-primary btn-sm" onclick="apAct('+i+',1)">Aprobar</button><button class="btn btn-ghost btn-sm" onclick="apAct('+i+',0)">Rechazar</button></div></div></div>';
       }).join('');
     }
@@ -678,7 +678,7 @@ tr:last-child td{border-bottom:none}
     <div class="why">
       <div class="c"><h4>Qué es</h4><p>Centro de conexiones: Excel/TXT formato SIRE, Siigo y Syscom, SUNAT (SIRE vía Clave SOL), estado de cuenta bancario, y SAP/Odoo como avanzado.</p></div>
       <div class="c"><h4>Por qué existe</h4><p>SAP está fuera del presupuesto de la mayoría de PYMEs; usan Excel y sistemas amigables. Las integraciones se ordenan por lo que realmente usan.</p></div>
-      <div class="c"><h4>Valor</h4><p>Krece se adapta al stack que ya tiene la empresa, sin forzar una migración. Onboarding por subida de Excel o conexión directa.</p></div>
+      <div class="c"><h4>Valor</h4><p>Crece se adapta al stack que ya tiene la empresa, sin forzar una migración. Onboarding por subida de Excel o conexión directa.</p></div>
     </div>
 
     <div class="widget">
@@ -718,7 +718,7 @@ tr:last-child td{border-bottom:none}
     </div>
     <div class="why">
       <div class="c"><h4>Qué es</h4><p>Ajustes del tenant: razón social, RUC, régimen tributario, moneda, y gestión del equipo con invitaciones y roles.</p></div>
-      <div class="c"><h4>Por qué existe</h4><p>Krece es multi-tenant: cada empresa tiene su espacio aislado y su propia parametrización (umbral de UIT, reglas de conciliación, áreas).</p></div>
+      <div class="c"><h4>Por qué existe</h4><p>Crece es multi-tenant: cada empresa tiene su espacio aislado y su propia parametrización (umbral de UIT, reglas de conciliación, áreas).</p></div>
       <div class="c"><h4>Valor</h4><p>Una consultora o grupo puede gestionar varias empresas desde una cuenta, cambiando de empresa sin perder el aislamiento de datos.</p></div>
     </div>
 
@@ -752,7 +752,7 @@ tr:last-child td{border-bottom:none}
   })();
   </script>
 
-  <p class="footer">Krece &middot; Documentación funcional de módulos &middot; Generado para el equipo de producto. Los datos mostrados son de muestra.</p>
+  <p class="footer">Crece &middot; Documentación funcional de módulos &middot; Generado para el equipo de producto. Los datos mostrados son de muestra.</p>
 </main>
 </div>
 </body>

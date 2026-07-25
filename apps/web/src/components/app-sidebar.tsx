@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sidebar } from "@krece/ui";
+import { Sidebar } from "@crece/ui";
 import { useAuth } from "@/lib/auth-context";
 
 type NavItem = {

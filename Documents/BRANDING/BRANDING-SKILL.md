@@ -1,4 +1,4 @@
-# Krece HTML Document Branding Skill
+# Crece HTML Document Branding Skill
 
 Skill para generar documentos HTML internos con el sistema de diseno inspirado en [thariqs/html-effectiveness](https://thariqs.github.io/html-effectiveness/). Todos los HTMLs futuros en la carpeta `html/` deben seguir este sistema.
 
@@ -10,7 +10,7 @@ Cuando se pida crear un documento HTML, usar el siguiente prompt como base:
 
 ```
 Genera un documento HTML autocontenido (un solo archivo .html, sin dependencias externas)
-siguiendo el sistema de diseno Krece Docs. El documento debe:
+siguiendo el sistema de diseno Crece Docs. El documento debe:
 
 1. Usar las CSS custom properties definidas en la paleta de colores
 2. Layout de dos columnas: sidebar sticky con navegacion + main content
@@ -318,7 +318,7 @@ document.querySelectorAll("[data-tabs]").forEach(box => {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Titulo — Krece</title>
+<title>Titulo — Crece</title>
 <style>
   /* Copiar las CSS custom properties y estilos base de este skill */
 </style>
@@ -357,4 +357,4 @@ document.querySelectorAll("[data-tabs]").forEach(box => {
 
 ## Referencia visual
 
-Basado en: [The unreasonable effectiveness of HTML](https://thariqs.github.io/html-effectiveness/) por Thariq Shihipar. Adaptado para documentacion interna de Krece.
+Basado en: [The unreasonable effectiveness of HTML](https://thariqs.github.io/html-effectiveness/) por Thariq Shihipar. Adaptado para documentacion interna de Crece.

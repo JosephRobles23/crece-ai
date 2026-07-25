@@ -1,5 +1,5 @@
 {
-  "name": "@krece/shared-types",
+  "name": "@crece/shared-types",
   "private": true,
   "types": "./api.d.ts",
   "exports": {

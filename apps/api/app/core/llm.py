@@ -1,4 +1,4 @@
-"""Thin async LLM client for OpenRouter — the only LLM gateway in Krece."""
+"""Thin async LLM client for OpenRouter — the only LLM gateway in Crece."""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ def _get_client() -> httpx.AsyncClient:
             headers={
                 "Authorization": f"Bearer {settings.openrouter_api_key}",
                 "HTTP-Referer": "https://krece.app",
-                "X-Title": "Krece",
+                "X-Title": "Crece",
             },
         )
     return _client

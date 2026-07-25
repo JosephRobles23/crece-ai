@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
-import { Card } from "@krece/ui";
+import { Card } from "@crece/ui";
 import type { Movimiento, TipoMovimiento, EstadoConciliacion, SugerenciaConciliacion, AdicionalConciliacion } from "@/types/conciliacion";
 import { mockIngresos, mockEgresos, mockComprobantes, kpisIngresos, kpisEgresos } from "@/lib/mock/conciliacion";
 import { PanelConciliacion } from "@/components/conciliacion/PanelConciliacion";

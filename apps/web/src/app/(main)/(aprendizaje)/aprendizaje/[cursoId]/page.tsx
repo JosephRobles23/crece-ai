@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { Card, Badge } from "@krece/ui";
+import { Card, Badge } from "@crece/ui";
 import { LearningProvider, useLearning } from "@/context/LearningContext";
 import { COURSES } from "@/data/learning-mock-data";
 

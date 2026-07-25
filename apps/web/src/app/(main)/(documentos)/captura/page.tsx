@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Button, Card } from "@krece/ui";
+import { Button, Card } from "@crece/ui";
 import { useAuth } from "@/lib/auth-context";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -404,7 +404,7 @@ export default function CapturaPage() {
           </h1>
           <p className="text-[13.5px] text-[var(--olive-light)]">
             Las ventas viajan solas por SUNAT. El dolor son las compras: sube el
-            documento y Krece lo procesa y clasifica.
+            documento y Crece lo procesa y clasifica.
           </p>
         </div>
       </div>
@@ -435,7 +435,7 @@ export default function CapturaPage() {
             Arrastra una foto o PDF de tu comprobante
           </div>
           <div className="mt-0.5 text-[13px] text-[var(--olive-light)]">
-            Krece lee los datos por ti (OCR) y sugiere la cuenta contable.
+            Crece lee los datos por ti (OCR) y sugiere la cuenta contable.
             También puedes{" "}
             <strong className="text-[#637051]">enviarlo por el chat</strong>.
           </div>

@@ -1,4 +1,4 @@
-# Skills Agénticas para Krece
+# Skills Agénticas para Crece
 
 > Sistema de 12 skills para desarrollo agéntico, adaptadas de [Matt Pocock](https://github.com/mattpocock/skills) + [Ponytail](https://github.com/DietrichGebert/ponytail). Configuradas para 3 providers: **Claude Code**, **Cursor** y **Antigravity**.
 >
@@ -91,7 +91,7 @@ Las skills se dividen en dos tipos según cómo se activan:
 ## 3. Estructura de archivos por provider
 
 ```
-krece-hack/
+crece-hack/
 ├── .claude/skills/                        ← Claude Code
 │   ├── grilling/SKILL.md                    model-invoked
 │   ├── domain-modeling/SKILL.md             model-invoked
@@ -194,7 +194,7 @@ Las 12 skills forman un pipeline de 8 fases. Cada fase produce artefactos que al
 
 ```
                     ┌─────────────────────────────────────────┐
-                    │     PIPELINE AGÉNTICO DE KRECE       │
+                    │     PIPELINE AGÉNTICO DE CRECE       │
                     └─────────────────────────────────────────┘
 
   FASE 1                FASE 2                FASE 3              FASE 4
@@ -241,7 +241,7 @@ Las 12 skills forman un pipeline de 8 fases. Cada fase produce artefactos que al
 Type: Research
 ### Question
 Necesitamos saber si el campo detraccion_pct viene en la respuesta de SUNAT
-o si Krece debe calcularlo a partir del tipo de bien/servicio.
+o si Crece debe calcularlo a partir del tipo de bien/servicio.
 ### Answer
 (se llena al resolver el ticket)
 ```
@@ -352,7 +352,7 @@ Walkthrough del pipeline completo aplicado al módulo más complejo del MVP.
 ### Paso 1 — Decision Mapping
 
 ```
-> /decision-mapping "Motor de conciliación bidireccional para Krece"
+> /decision-mapping "Motor de conciliación bidireccional para Crece"
 ```
 
 Produce:
@@ -451,7 +451,7 @@ Lean already. Ship.
 Después de adoptar las 12 skills, el repositorio acumula estos artefactos:
 
 ```
-krece-hack/
+crece-hack/
 ├── CONTEXT.md                              ← Glosario de dominio (/domain-modeling)
 ├── docs/
 │   ├── adr/                                ← Decisiones arquitectónicas
@@ -462,8 +462,8 @@ krece-hack/
 │   │   ├── decision-map-conciliacion.md
 │   │   └── decision-map-agente-ia.md
 │   ├── architecture/
-│   │   └── Krece_Arquitectura_MVP.md
-│   └── Skills_Agenticas_Krece.md        ← Este documento
+│   │   └── Crece_Arquitectura_MVP.md
+│   └── Skills_Agenticas_Crece.md        ← Este documento
 │
 ├── .claude/skills/    (12 SKILL.md)        ← Claude Code
 ├── .cursor/rules/     (12 .mdc)            ← Cursor
@@ -553,4 +553,4 @@ Las skills `/to-prd` y `/to-issues` publican directamente en Linear via MCP. Lab
 
 ---
 
-*12 skills adaptadas de [mattpocock/skills](https://github.com/mattpocock/skills) y [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) para el proyecto Krece. Configuradas para Claude Code, Cursor y Antigravity.*
+*12 skills adaptadas de [mattpocock/skills](https://github.com/mattpocock/skills) y [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) para el proyecto Crece. Configuradas para Claude Code, Cursor y Antigravity.*

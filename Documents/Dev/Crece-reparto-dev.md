@@ -1,6 +1,6 @@
-# Krece — Reparto de responsabilidades (4 devs)
+# Crece — Reparto de responsabilidades (4 devs)
 
-> Guía de división de trabajo para desarrollar Krece entre **4 desarrolladores** sobre un **monorepo**, minimizando conflictos de merge. El principio rector: **dividir por dominios verticales** (cada dev dueño de su slice front-to-back) con **fronteras de carpeta claras** y **contratos acordados temprano** — no dividir por capas. Dev 4 (Arianna) es perfil frontend/UI/UX y opera transversalmente en la capa visual.
+> Guía de división de trabajo para desarrollar Crece entre **4 desarrolladores** sobre un **monorepo**, minimizando conflictos de merge. El principio rector: **dividir por dominios verticales** (cada dev dueño de su slice front-to-back) con **fronteras de carpeta claras** y **contratos acordados temprano** — no dividir por capas. Dev 4 (Arianna) es perfil frontend/UI/UX y opera transversalmente en la capa visual.
 
 **Stack:** Python · FastAPI · Cloud Run · LangGraph · OpenRouter · Next.js · Turborepo · Vercel · Supabase (Postgres + pgvector)
 
@@ -20,7 +20,7 @@ Asunción: Dev 1–3 son razonablemente **full-stack**. Dev 4 (Arianna) es **fro
 ## 2. Estructura del monorepo
 
 ```
-krece/
+crece/
 ├─ apps/
 │  ├─ web/                 # Next.js (frontend)
 │  │  └─ app/(routes)/     # cada dev dueño de sus rutas
@@ -192,4 +192,4 @@ Arianna opera **transversalmente** sobre la capa visual. Reglas de integración:
 
 ---
 
-*Documento de reparto de trabajo para el desarrollo de Krece. Acompaña a `Krece_Arquitectura_MVP.md`.*
+*Documento de reparto de trabajo para el desarrollo de Crece. Acompaña a `Crece_Arquitectura_MVP.md`.*

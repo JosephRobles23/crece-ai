@@ -1,8 +1,8 @@
-# Krece — Development Directives
+# Crece — Development Directives
 
 Multi-tenant SaaS for Peruvian SMEs. Reads SUNAT invoices (API SIRE), reconciles against bank statements, projects cash flow. Chat-based AI agent inside the web app.
 
-Full architecture: `Documents/architecture/Krece_Arquitectura_MVP.md`
+Full architecture: `Documents/architecture/Crece_Arquitectura_MVP.md`
 Foundation decisions: `Documents/decisions/decision-map-fundacion.md`
 Domain glossary: `CONTEXT.md`
 
@@ -19,7 +19,7 @@ NEVER set `estado_krece = 'CONCILIADO'` without explicit human confirmation. The
 Other AI-suggested fields (classification, area routing, sustentation) MAY use automatic defaults with user override.
 
 ### Read-only SUNAT (MVP)
-Krece reads proposals from the SIRE API (RVIE sales, RCE purchases) and validates CPE status. It MUST NOT emit comprobantes. No digital certificate, no OSE integration, no write endpoints to SUNAT.
+Crece reads proposals from the SIRE API (RVIE sales, RCE purchases) and validates CPE status. It MUST NOT emit comprobantes. No digital certificate, no OSE integration, no write endpoints to SUNAT.
 
 ### Comprobante state machine
 Valid transitions: NO_VALIDADO -> SUSTENTADO -> PENDIENTE -> SUGERIDO -> CONCILIADO. Also: PENDIENTE -> VENCIDO -> SUGERIDO, NO_VALIDADO -> ANOMALIA. Do not invent new states or skip transitions.
@@ -30,7 +30,7 @@ Valid transitions: NO_VALIDADO -> SUSTENTADO -> PENDIENTE -> SUGERIDO -> CONCILI
 ```
 apps/api/       Python + FastAPI (single pyproject.toml, Ruff, Cloud Run)
 apps/web/       Next.js App Router (route groups: (asistente)/, (documentos)/, (analisis)/)
-packages/ui/    Design System Galo (Shadcn/ui + Krece theme)
+packages/ui/    Design System Galo (Shadcn/ui + Crece theme)
 packages/config/ Shared eslint/tsconfig/tailwind for frontend
 supabase/       Migrations (Supabase CLI, append-only)
 ```

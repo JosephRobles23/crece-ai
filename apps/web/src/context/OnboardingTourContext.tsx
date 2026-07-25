@@ -32,7 +32,7 @@ export function OnboardingTourProvider({
       overlayColor: "rgba(15, 23, 42, 0.65)",
       stagePadding: 8,
       stageRadius: 12,
-      popoverClass: "krece-tour krece-tour--onboarding",
+      popoverClass: "crece-tour crece-tour--onboarding",
       nextBtnText: "Siguiente",
       prevBtnText: "Anterior",
       doneBtnText: "¡Listo, entendido!",
@@ -40,7 +40,7 @@ export function OnboardingTourProvider({
       steps: [
         {
           popover: {
-            title: "Bienvenido a Krece",
+            title: "Bienvenido a Crece",
             description:
               "Le vamos a mostrar las secciones principales de la plataforma. Es un recorrido corto y puede repetirlo cuando quiera.",
           },
@@ -50,7 +50,7 @@ export function OnboardingTourProvider({
           popover: {
             title: "Este es su menú principal",
             description:
-              "Desde aquí puede ir a cualquier sección de Krece. Siempre está visible a la izquierda de su pantalla.",
+              "Desde aquí puede ir a cualquier sección de Crece. Siempre está visible a la izquierda de su pantalla.",
             side: "right" as const,
             align: "center" as const,
           },
@@ -80,7 +80,7 @@ export function OnboardingTourProvider({
           popover: {
             title: "Captura — Suba sus documentos",
             description:
-              "Tome una foto o suba un archivo de sus facturas y boletas. Krece los lee automáticamente por usted.",
+              "Tome una foto o suba un archivo de sus facturas y boletas. Crece los lee automáticamente por usted.",
             side: "right" as const,
             align: "start" as const,
           },
@@ -146,7 +146,7 @@ export function OnboardingTourProvider({
           },
         },
         {
-          element: "#onboarding-ask-krece",
+          element: "#onboarding-ask-crece",
           popover: {
             title: "Siempre puede preguntar",
             description:

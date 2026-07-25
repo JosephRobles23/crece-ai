@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Card, Button, AlertCard } from "@krece/ui";
+import { Card, Button, AlertCard } from "@crece/ui";
 import { useAuth } from "@/lib/auth-context";
 import type { Session } from "@supabase/supabase-js";
 

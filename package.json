@@ -1,5 +1,5 @@
 {
-  "name": "krece",
+  "name": "crece",
   "private": true,
   "scripts": {
     "build": "turbo run build",

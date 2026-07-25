@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { useAuth } from "@/lib/auth-context";
-import { Card } from "@krece/ui";
+import { Card } from "@crece/ui";
 
 /* ─── Types ─────────────────────────────────────────────────────────── */
 type Moneda = "PEN" | "USD";
@@ -447,7 +447,7 @@ function ClienteRow({
 /* ─── Page ───────────────────────────────────────────────────────────── */
 export default function CobranzasPage() {
   const { profile } = useAuth();
-  const empresa = (profile as { razonSocial?: string } | null)?.razonSocial || "Krece";
+  const empresa = (profile as { razonSocial?: string } | null)?.razonSocial || "Crece";
   const emailDe = process.env.NEXT_PUBLIC_SMTP_FROM_DISPLAY || "notificaciones@krece.pe";
 
   const [vista, setVista] = useState<"empresa" | "comprobante">("empresa");

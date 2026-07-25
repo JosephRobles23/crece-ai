@@ -113,6 +113,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = async () => {
+    // Drop the offline mirror BEFORE clearing state, while the tenant is still
+    // known. Crece is multi-tenant and shared devices are common in a PYME:
+    // leaving one company's comprobantes in IndexedDB for the next person to
+    // sign in would be a cross-tenant leak. Dynamically imported so `idb` only
+    // loads when someone actually signs out.
+    const leavingTenantId = profile?.tenantId;
+    try {
+      const { wipeAllTenantDBs } = await import("./offline");
+      await wipeAllTenantDBs();
+    } catch (e) {
+      console.error("[signOut] no se pudo borrar el cache offline", e, {
+        leavingTenantId,
+      });
+    }
+
     const sb = getSupabase();
     await sb.auth.signOut();
     setSession(null);

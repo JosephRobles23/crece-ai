@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from app.core.config import settings
+from app.core.feature_flags import get_tenant_flags, resolve_ocr_models
 from app.core.llm import LLMError, chat_completion
 
 logger = logging.getLogger(__name__)
@@ -154,7 +155,7 @@ async def extract_from_image(
     document_id = str(uuid.uuid4())
 
     # 1. Run LLM vision extraction
-    extraction = await _run_vision_llm(image_bytes, mime_type)
+    extraction = await _run_vision_llm(image_bytes, mime_type, tenant_id)
 
     # 2. Cross-check against SIRE comprobantes in DB
     comprobante_id, estado_previo = await _find_sire_match(
@@ -240,8 +241,20 @@ async def confirm_sustentado(
 # ---------------------------------------------------------------------------
 
 
-async def _run_vision_llm(image_bytes: bytes, mime_type: str) -> OcrExtraction:
-    """Call OpenRouter vision model and parse structured JSON output."""
+async def _run_vision_llm(
+    image_bytes: bytes, mime_type: str, tenant_id: str
+) -> OcrExtraction:
+    """Call the OCR vision model via OpenRouter and parse structured JSON output.
+
+    OCR is server-only (browser on-device tiers are text-only), so the tenant
+    flag selects *which server model* runs: Gemma 4 grande by default
+    (``google/gemma-4-31b-it``), or OpenAI vision. Whichever model is not
+    selected is used as an automatic fallback when the primary call fails —
+    e.g. if OpenRouter does not expose ``image_url`` for the gemma model, or the
+    model refuses the image (grilling 2026-07-25, Q5). Both models are reached
+    through OpenRouter, honoring the "LLM calls only through OpenRouter"
+    invariant.
+    """
     b64 = base64.standard_b64encode(image_bytes).decode()
     data_url = f"data:{mime_type};base64,{b64}"
 
@@ -259,21 +272,38 @@ async def _run_vision_llm(image_bytes: bytes, mime_type: str) -> OcrExtraction:
         },
     ]
 
-    # Use vision-capable model via OpenRouter
-    vision_model = "openai/gpt-4o"
+    flags = get_tenant_flags(tenant_id)
+    primary_model, fallback_model = resolve_ocr_models(flags)
 
-    try:
-        response = await chat_completion(
-            messages=messages,
-            model=vision_model,
-            temperature=0.0,
-            max_tokens=1024,
-        )
-    except LLMError as exc:
-        raise OcrError(f"Error del modelo de visión: {exc}") from exc
+    # Try the selected model first, then the other one as automatic fallback.
+    models_to_try = [primary_model]
+    if fallback_model != primary_model:
+        models_to_try.append(fallback_model)
 
-    raw_content = response["choices"][0]["message"].get("content", "")
-    return _parse_llm_response(raw_content)
+    last_error: LLMError | None = None
+    for i, model in enumerate(models_to_try):
+        try:
+            response = await chat_completion(
+                messages=messages,
+                model=model,
+                temperature=0.0,
+                max_tokens=1024,
+            )
+        except LLMError as exc:
+            last_error = exc
+            logger.warning("OCR vision model %s failed: %s", model, exc)
+            continue
+
+        if i > 0:
+            logger.warning(
+                "OCR primary model %s failed; served with fallback %s",
+                primary_model,
+                model,
+            )
+        raw_content = response["choices"][0]["message"].get("content", "")
+        return _parse_llm_response(raw_content)
+
+    raise OcrError(f"Error del modelo de visión: {last_error}")
 
 
 def _parse_llm_response(raw: str) -> OcrExtraction:

@@ -1,5 +1,5 @@
 {
-  "name": "@krece/config",
+  "name": "@crece/config",
   "private": true,
   "exports": {
     "./tailwind": "./tailwind.config.ts",

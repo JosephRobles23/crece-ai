@@ -1,7 +1,7 @@
-# Decision Map: Esqueleto del Monorepo Krece
+# Decision Map: Esqueleto del Monorepo Crece
 
 > Bootstrap del monorepo, auth, design system y contratos iniciales.
-> Fuentes: `Krece_Arquitectura_MVP.md`, `Krece-reparto-dev.md`, `Mockup_Web_Krece.html`, `BRANDING-SKILL.md`, `informe-see-sire-api-sunat.html`
+> Fuentes: `Crece_Arquitectura_MVP.md`, `Crece-reparto-dev.md`, `Mockup_Web_Crece.html`, `BRANDING-SKILL.md`, `informe-see-sire-api-sunat.html`
 
 ---
 
@@ -72,7 +72,7 @@ El BRANDING-SKILL define una estética editorial (clay/oat/ivory). El mockup del
 #### Logo
 - Fuente: `Caveat, cursive` (handwritten)
 - "T" en cuadrado redondeado (`rx=48`): fondo `--lime`, letra `--olive`
-- Nombre "Krece" al lado en `Caveat` o sans-serif según contexto
+- Nombre "Crece" al lado en `Caveat` o sans-serif según contexto
 
 El BRANDING-SKILL (clay/oat/ivory) se reserva para documentación interna (`Documents/html/`). No mezclar.
 
@@ -87,7 +87,7 @@ Type: Discuss
 ¿Shadcn/ui con theme custom, componentes totalmente custom, o una librería diferente?
 
 ### Answer
-**Shadcn/ui como base con theme Krece.** Shadcn es headless — los estilos se overridean completamente. Se aplica la paleta exacta del ticket #2 (olive/lime/ivory + semánticos) y las fuentes `Fraunces` (serif, H1 only) + `IBM Plex Sans` (todo lo demás). Border radius 12-16px para cards, 999px para badges. ADR-0001 creado.
+**Shadcn/ui como base con theme Crece.** Shadcn es headless — los estilos se overridean completamente. Se aplica la paleta exacta del ticket #2 (olive/lime/ivory + semánticos) y las fuentes `Fraunces` (serif, H1 only) + `IBM Plex Sans` (todo lo demás). Border radius 12-16px para cards, 999px para badges. ADR-0001 creado.
 
 ---
 

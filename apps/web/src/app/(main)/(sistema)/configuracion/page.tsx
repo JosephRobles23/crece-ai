@@ -1,9 +1,22 @@
 "use client";
 
-import { useState } from "react";
-import { Card, Button, AlertCard } from "@krece/ui";
+import { useEffect, useState } from "react";
+import { Card, Button, AlertCard } from "@crece/ui";
 import { useAuth } from "@/lib/auth-context";
 import { getSupabase } from "@/lib/supabase";
+import { OnDeviceModelManager } from "@/components/ondevice-model-manager";
+import { OfflineDataManager } from "@/components/offline-data-manager";
+import {
+  COMPONENT_CATALOG,
+  DEFAULT_FLAGS,
+  canEditFlags,
+  readFeatureFlags,
+  writeFeatureFlags,
+  type ComponentKey,
+  type ComponentMeta,
+  type FeatureFlags,
+  type FlagValue,
+} from "@/lib/feature-flags";
 
 const ROLE_LABELS: Record<string, string> = {
   admin: "Administrador",
@@ -255,6 +268,212 @@ function AccountSection() {
   );
 }
 
+// ---------------------------------------------------------------------------
+// AI model feature flags (grilling 2026-07-25)
+// ---------------------------------------------------------------------------
+
+interface SegOption {
+  value: FlagValue;
+  label: string;
+  disabled?: boolean;
+  title?: string;
+}
+
+function Segmented({
+  options,
+  value,
+  disabled,
+  onChange,
+}: {
+  options: SegOption[];
+  value: FlagValue;
+  disabled?: boolean;
+  onChange: (v: FlagValue) => void;
+}) {
+  return (
+    <div className="inline-flex shrink-0 rounded-lg border border-[var(--muted)] bg-[var(--ivory)] p-0.5">
+      {options.map((opt) => {
+        const active = opt.value === value;
+        const isDisabled = disabled || opt.disabled;
+        const cls = [
+          "rounded-md px-3 py-1.5 text-xs font-semibold transition",
+          active
+            ? "bg-[var(--olive)] text-[var(--ivory)] shadow-sm"
+            : "text-[var(--olive-mid)] hover:text-[var(--olive)]",
+          isDisabled ? "cursor-not-allowed opacity-40 hover:text-[var(--olive-mid)]" : "",
+        ].join(" ");
+        return (
+          <button
+            key={opt.value}
+            type="button"
+            title={opt.title}
+            disabled={isDisabled}
+            onClick={() => !isDisabled && onChange(opt.value)}
+            className={cls}
+          >
+            {opt.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function optionsFor(meta: ComponentMeta): SegOption[] {
+  if (meta.kind === "ocr") {
+    return [
+      { value: "gemma", label: "Gemma-4-grande" },
+      { value: "openai", label: "OpenAI visión" },
+    ];
+  }
+  if (meta.kind === "server-only") {
+    return [
+      { value: "auto", label: "On-device", disabled: true, title: meta.note },
+      { value: "grande", label: "Servidor" },
+    ];
+  }
+  return [
+    { value: "auto", label: "Auto on-device" },
+    { value: "grande", label: "Grande (servidor)" },
+  ];
+}
+
+function ModelFlagsSection() {
+  const { user, profile } = useAuth();
+  const tenantId = profile?.tenantId ?? null;
+  const editable = canEditFlags(profile?.role);
+
+  const [flags, setFlags] = useState<FeatureFlags>(DEFAULT_FLAGS);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    if (!tenantId) {
+      setLoading(false);
+      return;
+    }
+    readFeatureFlags(tenantId).then((f) => {
+      if (active) {
+        setFlags(f);
+        setLoading(false);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [tenantId]);
+
+  const setComponentFlag = (key: ComponentKey, value: FlagValue) => {
+    setFlags((prev) => ({ ...prev, [key]: value }));
+    setSaved(false);
+  };
+
+  const handleSave = async () => {
+    if (!tenantId || !user) return;
+    setSaving(true);
+    setError(null);
+    setSaved(false);
+    try {
+      await writeFeatureFlags(tenantId, flags, user.id);
+      setSaved(true);
+      setTimeout(() => setSaved(false), 3000);
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : "Error al guardar los ajustes");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <Card className="space-y-4 p-6">
+      <div>
+        <h2 className="font-serif text-lg font-bold text-[var(--olive)]">
+          Modelos de IA por componente
+        </h2>
+        <p className="mt-1 text-xs leading-relaxed text-[var(--olive-light)]">
+          Elige, por componente, entre correr <strong>on-device</strong> (Gemma
+          E2B/E4B en el navegador) o en el <strong>servidor</strong> (Gemma-4
+          grande). El nivel E2B/E4B lo elige el dispositivo automáticamente
+          (E2B en móvil, E4B en desktop). Sin conexión, las consultas de solo
+          lectura responden localmente con datos en cache.
+        </p>
+      </div>
+
+      {!editable && (
+        <p className="rounded-lg bg-[var(--muted)]/30 p-2 text-xs text-[var(--olive-mid)]">
+          Solo administradores y gerentes pueden modificar estos ajustes.
+        </p>
+      )}
+
+      {loading ? (
+        <p className="py-4 text-sm text-[var(--olive-light)]">Cargando ajustes…</p>
+      ) : (
+        <div className="divide-y divide-[var(--muted)]/50">
+          {COMPONENT_CATALOG.map((meta) => (
+            <div
+              key={meta.key}
+              className="flex flex-col gap-2 py-3 md:flex-row md:items-center md:justify-between"
+            >
+              <div className="pr-4">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-semibold text-[var(--olive)]">
+                    {meta.label}
+                  </span>
+                  {!meta.onDeviceCapable && (
+                    <span
+                      title={meta.note}
+                      className="cursor-help rounded-full bg-[var(--muted)]/40 px-2 py-0.5 text-[10px] font-semibold text-[var(--olive-mid)]"
+                    >
+                      solo servidor
+                    </span>
+                  )}
+                </div>
+                <p className="mt-0.5 text-xs leading-relaxed text-[var(--olive-light)]">
+                  {meta.description}
+                </p>
+              </div>
+              <Segmented
+                options={optionsFor(meta)}
+                value={flags[meta.key]}
+                disabled={!editable}
+                onChange={(v) => setComponentFlag(meta.key, v)}
+              />
+            </div>
+          ))}
+        </div>
+      )}
+
+      {error && (
+        <p className="rounded-lg bg-[var(--terracotta-bg)] p-2 text-xs text-[var(--terracotta)]">
+          {error}
+        </p>
+      )}
+      {saved && (
+        <p className="rounded-lg bg-[var(--success-bg)] p-2 text-xs text-[var(--success)]">
+          Ajustes de modelos guardados correctamente
+        </p>
+      )}
+
+      {editable && (
+        <div className="flex justify-end">
+          <Button
+            type="button"
+            variant="primary"
+            disabled={saving || loading || !tenantId}
+            onClick={handleSave}
+            className="shadow-sm hover:shadow"
+          >
+            {saving ? "Guardando…" : "Guardar modelos"}
+          </Button>
+        </div>
+      )}
+    </Card>
+  );
+}
+
 export default function ConfiguracionPage() {
   const [uit, setUit] = useState("5350");
   const [itfTolerance, setItfTolerance] = useState("0.50");
@@ -467,6 +686,19 @@ export default function ConfiguracionPage() {
             </Button>
           </div>
         </form>
+      </div>
+
+      {/* AI Models / Feature Flags Section */}
+      <div>
+        <h2
+          className="mb-4 font-bold uppercase text-[var(--nav-label)]"
+          style={{ fontSize: 11, letterSpacing: "0.08em" }}
+        >
+          MODELOS DE IA
+        </h2>
+        <ModelFlagsSection />
+        <OnDeviceModelManager />
+        <OfflineDataManager />
       </div>
     </div>
   );

@@ -1,14 +1,30 @@
-import type { Metadata } from "next";
-import "@krece/ui/globals.css";
+import type { Metadata, Viewport } from "next";
+import "@crece/ui/globals.css";
 import { AuthProvider } from "@/lib/auth-context";
 
 export const metadata: Metadata = {
-  title: "Krece",
+  title: "Crece",
   description: "SaaS de gestión financiera para PYMEs peruanas",
   icons: {
     icon: "/favicon.png",
     apple: "/favicon.png",
   },
+  // iOS ignores the web manifest for standalone mode; these are what make an
+  // installed Crece open without Safari chrome.
+  appleWebApp: {
+    capable: true,
+    title: "Crece",
+    statusBarStyle: "default",
+  },
+};
+
+export const viewport: Viewport = {
+  // Design System Galo: olive.
+  themeColor: "#3F4633",
+  width: "device-width",
+  initialScale: 1,
+  // Keep pinch-zoom available — this is a data-dense accounting app.
+  maximumScale: 5,
 };
 
 export default function RootLayout({

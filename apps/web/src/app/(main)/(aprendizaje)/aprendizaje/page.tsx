@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { Card } from "@krece/ui";
+import { Card } from "@crece/ui";
 import { LearningProvider, useLearning } from "@/context/LearningContext";
 import {
   COURSES,
@@ -41,7 +41,7 @@ function AprendizajeContent() {
       overlayColor: "rgba(15, 23, 42, 0.65)",
       stagePadding: 8,
       stageRadius: 12,
-      popoverClass: "krece-tour",
+      popoverClass: "crece-tour",
       nextBtnText: "Siguiente",
       prevBtnText: "Anterior",
       doneBtnText: "¡Empezar!",

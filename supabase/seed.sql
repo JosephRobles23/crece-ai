@@ -33,8 +33,8 @@ values (
 -- NOTE: Profiles require auth.users rows.
 -- When Supabase Auth is running locally, create test users first:
 --
---   supabase auth admin create-user --email admin-a@demo.krece --password demo1234
---   supabase auth admin create-user --email admin-b@demo.krece --password demo1234
+--   supabase auth admin create-user --email admin-a@demo.crece --password demo1234
+--   supabase auth admin create-user --email admin-b@demo.crece --password demo1234
 --
 -- Then insert profiles linking those user IDs to the tenants above.
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useMemo } from "react";
 import { api } from "@/lib/api-client";
-import { Card, AlertCard, Button } from "@krece/ui";
+import { Card, AlertCard, Button } from "@crece/ui";
 import { useAuth } from "@/lib/auth-context";
 import { CashflowChart } from "@/components/cashflow-chart";
 

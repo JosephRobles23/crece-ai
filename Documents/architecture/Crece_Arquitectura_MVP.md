@@ -1,6 +1,6 @@
-# Krece — Arquitectura y Diseño del MVP
+# Crece — Arquitectura y Diseño del MVP
 
-> **Krece** es un SaaS multi-tenant para micro y pequeñas empresas peruanas (MYPE/PYME) que reemplaza al "contador-en-Excel" con automatización y un **agente de IA conversacional dentro de la plataforma** (sin WhatsApp). Lee los comprobantes de SUNAT vía la **API SIRE**, los concilia contra el estado de cuenta del banco, proyecta el flujo de caja y genera reportes — todo desde un chat en lenguaje natural.
+> **Crece** es un SaaS multi-tenant para micro y pequeñas empresas peruanas (MYPE/PYME) que reemplaza al "contador-en-Excel" con automatización y un **agente de IA conversacional dentro de la plataforma** (sin WhatsApp). Lee los comprobantes de SUNAT vía la **API SIRE**, los concilia contra el estado de cuenta del banco, proyecta el flujo de caja y genera reportes — todo desde un chat en lenguaje natural.
 
 **Versión:** MVP / Hackathon · **Fecha:** junio 2026
 **Stack:** Python · FastAPI · Cloud Run · LangGraph · OpenRouter · Next.js · Vercel · **Supabase (Postgres + pgvector)**
@@ -15,30 +15,31 @@
 4. [Arquitectura general](#4-arquitectura-general)
 5. [Stack tecnológico](#5-stack-tecnológico)
 6. [El agente: orquestador + subagentes](#6-el-agente-orquestador--subagentes)
-7. [Integración SUNAT (API SIRE)](#7-integración-sunat-api-sire)
-8. [Motor de conciliación](#8-motor-de-conciliación)
-9. [Flujos del producto — diagrama de secuencias (5 fases)](#9-flujos-del-producto--diagrama-de-secuencias-5-fases)
-10. [Modelo de datos (Supabase + pgvector)](#10-modelo-de-datos-supabase--pgvector)
-11. [Seguridad y multi-tenancy](#11-seguridad-y-multi-tenancy)
-12. [Jobs programados](#12-jobs-programados)
-13. [Feature WOW: reportes y dashboards embebidos](#13-feature-wow-reportes-y-dashboards-embebidos)
-14. [Roadmap por fases](#14-roadmap-por-fases)
-15. [Checklist de credenciales SUNAT](#15-checklist-de-credenciales-sunat)
-16. [Riesgos y mitigaciones](#16-riesgos-y-mitigaciones)
+7. [Gemma 4: router de modelos y ejecución on-device](#7-gemma-4-router-de-modelos-y-ejecución-on-device)
+8. [Integración SUNAT (API SIRE)](#8-integración-sunat-api-sire)
+9. [Motor de conciliación](#9-motor-de-conciliación)
+10. [Flujos del producto — diagrama de secuencias (5 fases)](#10-flujos-del-producto--diagrama-de-secuencias-5-fases)
+11. [Modelo de datos (Supabase + pgvector)](#11-modelo-de-datos-supabase--pgvector)
+12. [Seguridad y multi-tenancy](#12-seguridad-y-multi-tenancy)
+13. [Jobs programados](#13-jobs-programados)
+14. [Feature WOW: reportes y dashboards embebidos](#14-feature-wow-reportes-y-dashboards-embebidos)
+15. [Roadmap por fases](#15-roadmap-por-fases)
+16. [Checklist de credenciales SUNAT](#16-checklist-de-credenciales-sunat)
+17. [Riesgos y mitigaciones](#17-riesgos-y-mitigaciones)
 
 ---
 
 ## 1. Resumen ejecutivo
 
-Krece ataca el dolor más caro de la PYME peruana: **no saber si va a alcanzar la plata del mes** y **perder horas en tareas administrativas manuales** (registrar compras, conciliar banco vs SUNAT, armar reportes). 
+Crece ataca el dolor más caro de la PYME peruana: **no saber si va a alcanzar la plata del mes** y **perder horas en tareas administrativas manuales** (registrar compras, conciliar banco vs SUNAT, armar reportes). 
 
 El producto se apoya en tres pilares:
 
-1. **Estándar SIRE como columna vertebral.** El modelo de datos se construye sobre el formato del SIRE de SUNAT (RVIE ventas / RCE compras). Esto vuelve trivial la incorporación de datos y alinea a Krece con el estándar al que todo el ecosistema peruano está migrando.
+1. **Estándar SIRE como columna vertebral.** El modelo de datos se construye sobre el formato del SIRE de SUNAT (RVIE ventas / RCE compras). Esto vuelve trivial la incorporación de datos y alinea a Crece con el estándar al que todo el ecosistema peruano está migrando.
 2. **Agente conversacional in-app.** Un orquestador de IA responde en lenguaje natural, ejecuta consultas por detrás, concilia, proyecta caja y genera reportes — sin que el usuario aprenda a navegar menús.
 3. **"La IA propone, el humano aprueba".** Toda automatización (clasificación contable, conciliación) pasa por una confirmación humana con trazabilidad, porque en contabilidad la validación es obligatoria.
 
-**Alcance del MVP:** solo lectura de SUNAT (API SIRE en vivo, sin emisión) + conciliación bidireccional (ventas y compras) + flujo de caja + reportes. La emisión de comprobantes, el agregador bancario automático y el motor predictivo/what-if quedan como fases posteriores (ver [Roadmap](#14-roadmap-por-fases)).
+**Alcance del MVP:** solo lectura de SUNAT (API SIRE en vivo, sin emisión) + conciliación bidireccional (ventas y compras) + flujo de caja + reportes. La emisión de comprobantes, el agregador bancario automático y el motor predictivo/what-if quedan como fases posteriores (ver [Roadmap](#15-roadmap-por-fases)).
 
 ---
 
@@ -48,7 +49,7 @@ El producto se apoya en tres pilares:
 |-----------|---------------|---------|
 | **Web-first, sin WhatsApp** | El agente vive como panel de chat dentro del SaaS, con streaming por SSE. | Elimina toda la capa de webhook, buffer de consolidación y resolución por teléfono. Tenant resuelto por login. |
 | **SIRE como estándar de datos** | Las entidades se modelan sobre los campos del TXT SIRE. | Onboarding trivial, exportación nativa al SIRE, diferenciador validado por contadores. |
-| **Solo lectura (MVP)** | Krece lee, valida y concilia; no emite. | Sin certificado digital ni homologación: el 80% menos de fricción técnica. |
+| **Solo lectura (MVP)** | Crece lee, valida y concilia; no emite. | Sin certificado digital ni homologación: el 80% menos de fricción técnica. |
 | **IA propone, humano aprueba (siempre)** | El motor solo calcula un score; *toda* conciliación la confirma un humano, sin importar el %. Nada se concilia solo. | Confianza contable y auditabilidad. |
 | **Modelos desacoplados** | Todo LLM pasa por OpenRouter. | Probar/cambiar proveedor sin reescribir código. |
 | **Multi-tenant por diseño** | `tenant_id` en cada fila + RLS de Postgres. | Aislamiento total entre empresas. |
@@ -63,18 +64,18 @@ flowchart LR
   G["👤 Gerente / Dueño PYME<br/>(decide, aprueba, consulta)"]
   T["👷 Trabajador de campo<br/>(sube fotos de comprobantes)"]
   C["🧾 Contador / Admin<br/>(revisa, parametriza)"]
-  S(["Krece<br/>App Web + Agente IA"])
+  S(["Crece<br/>App Web + Agente IA"])
   G --> S
   T --> S
   C --> S
 ```
 
-| Rol | En Krece | Acceso |
+| Rol | En Crece | Acceso |
 |-----|-------------|--------|
 | **Gerente / Dueño PYME** | Usuario principal: consulta caja, aprueba sugerencias, pide reportes. | `ADMIN` del tenant |
 | **Trabajador de campo** | Captura comprobantes por foto desde el chat. | `BASIC` (captura) |
 | **Contador / Admin** | Parametriza reglas (UIT, pesos de conciliación, áreas), revisa. | `ADMIN` |
-| **Super Admin** | Operador de Krece; gestiona varias empresas (consultoras). | `SUPER_ADMIN` |
+| **Super Admin** | Operador de Crece; gestiona varias empresas (consultoras). | `SUPER_ADMIN` |
 
 ---
 
@@ -88,7 +89,7 @@ flowchart TB
   end
 
   subgraph FE["Frontend · Next.js + Turborepo · Vercel"]
-    UI["Chat Krece + Dashboards<br/>widgets embebidos"]
+    UI["Chat Crece + Dashboards<br/>widgets embebidos"]
   end
 
   subgraph BE["Backend · FastAPI · Cloud Run"]
@@ -112,7 +113,7 @@ flowchart TB
     AUTH["Auth (JWT)"]
   end
 
-  LLM["OpenRouter<br/>multi-modelo (GPT / Claude / Gemini / Antigravity)"]
+  LLM["OpenRouter<br/>Gemma 4 · 12b routing / 31b razonamiento<br/>fallback visión: GPT-4o"]
   SUNAT["API SUNAT · SIRE<br/>(propuestas RVIE / RCE)"]
   BANK["Estado de cuenta<br/>subida manual (PDF/Excel)"]
 
@@ -142,7 +143,7 @@ flowchart TB
 
 Traducción de los patrones de la arquitectura de referencia (Galo, en Java) al stack elegido (Python/GCP):
 
-| Capa | Galo (referencia) | **Krece** | Nota de adaptación |
+| Capa | Galo (referencia) | **Crece** | Nota de adaptación |
 |------|-------------------|--------------|--------------------|
 | Backend | Java 21 / Spring Boot | **Python / FastAPI** | Async nativo para SSE y llamadas a SUNAT |
 | Orquestación IA | LangChain4j | **LangGraph** | Supervisor + subagentes como grafo de estados |
@@ -208,11 +209,307 @@ flowchart TD
 
 ---
 
-## 7. Integración SUNAT (API SIRE)
+## 7. Gemma 4: router de modelos y ejecución on-device
 
-**Alcance MVP:** solo lectura. Krece **no emite** comprobantes (no requiere certificado digital ni homologación). Consume las *propuestas* RVIE/RCE y los servicios de validación.
+> Decisión de referencia: [ADR-0007](../adr/0007-router-modelos-feature-flags.md) — *Router de modelos y feature-flags* (aceptada 2026-07-25).
 
-### 7.1 Autenticación (OAuth2)
+Crece adopta la familia **Gemma 4** como su LLM único, ejecutándose en **dos planos** que comparten el mismo modelo lógico pero no la misma infraestructura:
+
+| Plano | Dónde corre | Cómo llega el modelo | Modelos concretos |
+|-------|-------------|----------------------|-------------------|
+| **Servidor ("grande")** | FastAPI en Cloud Run → OpenRouter | API REST OpenAI-compatible (`app/core/llm.py`) | `google/gemma-4-12b-it` (routing), `google/gemma-4-31b-it` (razonamiento y visión) |
+| **On-device** | Navegador del usuario, sobre **WebGPU** | pesos descargados una vez y cacheados en el dispositivo | Gemma 4 **E2B** (móvil), Gemma 4 **E4B** (desktop) |
+
+**Sobre el invariante "LLM calls only through OpenRouter".** Ese invariante gobierna el **plano de servidor**: toda llamada a un proveedor cloud pasa por OpenRouter. La inferencia on-device no es un proveedor —corre en el dispositivo del usuario, sin red y sin API key—, así que `@mediapipe/tasks-genai` y `@huggingface/transformers` no son "provider SDKs" y no violan la regla.
+
+**Lo que no es Gemma 4:** los *embeddings* de la memoria semántica (`text-embedding-3-small` de OpenAI, 1536d, llamado directo desde `app/agent/memory.py`) y el *fallback* de visión del OCR (`openai/gpt-4o`, vía OpenRouter).
+
+---
+
+### 7.1 Qué componente corre dónde
+
+La granularidad es **por componente**, y las opciones de cada uno están acotadas a lo que es físicamente posible. Catálogo en `apps/web/src/lib/feature-flags.ts` (`COMPONENT_CATALOG`) y su espejo en `apps/api/app/core/feature_flags.py`.
+
+| Componente (`ComponentKey`) | `kind` | Opciones de flag | ¿On-device? | Por qué |
+|---|---|---|---|---|
+| `supervisor` | `placement` | `auto` \| `grande` | Sí | Clasificar intención es texto puro |
+| `cashflow` | `placement` | `auto` \| `grande` | Sí | Análisis de **solo lectura**: el mejor candidato offline |
+| `conciliacion` | `placement` | `auto` \| `grande` | Sí, solo lecturas | `confirm_match` (→ `CONCILIADO`) **siempre** servidor + aprobación humana |
+| `ingesta` | `server-only` | `grande` (bloqueado en la UI) | No | Requiere red hacia SIRE y hacia los bancos |
+| `ocr` | `ocr` | `gemma` \| `openai` | No | Es **visión**; los dos tiers on-device son solo texto |
+
+**Defaults (`DEFAULT_FLAGS`):** `grande` en todo, `ocr: "gemma"`. On-device es **opt-in** por componente; la experiencia offline no depende del default sino de la regla de precedencia (§7.3).
+
+**Persistencia:** `tenant_settings.feature_flags` (JSONB, migración `00016_tenant_settings.sql`). Lectura por cualquier usuario del tenant; **escritura solo `admin` y `gerente`**, impuesta por RLS (`tenant_settings_insert` / `_update`, comparación `lower(role)`). Se edita en *Configuración → MODELOS DE IA*. El backend las lee con la service-role key para honrarlas en componentes de servidor.
+
+---
+
+### 7.2 Flujo completo
+
+```mermaid
+flowchart TB
+  subgraph APP["Componentes de producto · apps/web"]
+    direction LR
+    C1["supervisor<br/>routing del chat"]
+    C2["cashflow<br/>análisis solo lectura"]
+    C3["conciliacion<br/>razonamiento"]
+    C4["ingesta<br/>SIRE / bancos"]
+    C5["ocr<br/>visión sobre comprobantes"]
+  end
+
+  FLAGS[("tenant_settings.feature_flags<br/>JSONB · Supabase + RLS")]
+  CAP["detectCapability<br/>WebGPU · user-agent · límites de GPU"]
+  NET["navigator.onLine"]
+
+  ROUTER{"model-router.ts<br/>resolvePlacement / routeAndRun"}
+
+  C1 --> ROUTER
+  C2 --> ROUTER
+  C3 --> ROUTER
+  C4 -->|"server-only"| GATE
+  C5 -->|"server-only · visión"| GATE
+
+  FLAGS -->|"flags del tenant"| ROUTER
+  CAP --> ROUTER
+  NET --> ROUTER
+
+  ROUTER -->|"placement = ondevice"| E2B
+  ROUTER -->|"placement = ondevice"| E4B
+  ROUTER -->|"placement = server"| GATE
+
+  subgraph OD["Navegador · WebGPU — inferencia local, sin red"]
+    direction LR
+    E2B["Gemma 4 E2B · móvil<br/>LiteRT-LM<br/>@mediapipe/tasks-genai 0.10.29<br/>bundle .task / .litertlm"]
+    E4B["Gemma 4 E4B · desktop<br/>Transformers.js<br/>@huggingface/transformers v4<br/>ONNX q4f16"]
+    CACHE[("Cache API<br/>krece-ondevice-models-v1<br/>+ cache interno de Transformers.js")]
+    E2B --- CACHE
+    E4B --- CACHE
+  end
+
+  GATE["FastAPI · Cloud Run<br/>app/core/llm.py"]
+
+  subgraph SRV["Plano servidor — toda llamada cloud pasa por aquí"]
+    direction LR
+    OR{{"OpenRouter<br/>/api/v1/chat/completions"}}
+    M1["google/gemma-4-12b-it<br/>supervisor_model"]
+    M2["google/gemma-4-31b-it<br/>subagent_model"]
+    M3["google/gemma-4-31b-it<br/>ocr_model · visión"]
+    M4["openai/gpt-4o<br/>ocr_fallback_model"]
+    OR --> M1
+    OR --> M2
+    OR --> M3
+    M3 -.->|"si la primaria falla"| M4
+  end
+
+  GATE --> OR
+  E2B -.->|"error on-device + hay red"| GATE
+  E4B -.->|"error on-device + hay red"| GATE
+```
+
+---
+
+### 7.3 El árbol de decisión
+
+`resolvePlacement()` es una **función pura, sin I/O** (por eso es testeable en aislamiento): recibe el componente, las flags del tenant, la capacidad del dispositivo y el estado de red, y devuelve un `RouteDecision`. La regla que implementa es *"la realidad manda; la flag decide solo cuando hay elección"*.
+
+```mermaid
+flowchart TD
+  START["Petición de un componente"] --> META{"meta.kind"}
+
+  META -->|"server-only · ocr"| SO{"¿navigator.onLine?"}
+  SO -->|"no"| Q["placement = server<br/>unavailable = true<br/>banner: se encolará"]
+  SO -->|"sí"| SRV1["placement = server<br/>GRANDE_LABEL"]
+
+  META -->|"placement"| ON{"¿navigator.onLine?"}
+
+  ON -->|"no"| OFF{"onDeviceCapable<br/>y hay runnableTier?"}
+  OFF -->|"sí"| LOCAL["placement = ondevice<br/>offlineLocal = true<br/>banner: modo local sin conexión<br/>ignora la flag: grande necesita red"]
+  OFF -->|"no"| NA["unavailable = true<br/>banner: sin conexión y sin modelo local"]
+
+  ON -->|"sí"| FLAG{"flag del tenant"}
+  FLAG -->|"grande"| SRV2["placement = server"]
+  FLAG -->|"auto"| CAPQ{"¿runnableTier?<br/>hardware viable Y pesos configurados"}
+  CAPQ -->|"sí"| OD["placement = ondevice<br/>tier = E2B o E4B"]
+  CAPQ -->|"no"| SRV3["fallback a servidor<br/>sin pesos o sin capacidad"]
+```
+
+Las tres reglas, en orden de precedencia:
+
+1. **Componentes server-only y escrituras → siempre servidor.** Sin red no se degradan a local: quedan `unavailable` y se encolan. Aquí vive la garantía de confianza del producto: `confirm_match` (la transición a `CONCILIADO`) nunca puede resolverse en el dispositivo.
+2. **Offline + componente de solo lectura capaz + dispositivo capaz → on-device sobre cache**, *aunque la flag diga `grande`*. No es una violación de la flag: "grande" necesita red, y no la hay.
+3. **Online → decide la flag.** En `auto`, la **capacidad del dispositivo** elige el tier, con fallback a servidor.
+
+---
+
+### 7.4 Selección de tier: móvil vs. desktop
+
+El administrador **nunca elige E2B vs. E4B** — un mismo tenant tiene ambos tipos de dispositivo, así que la decisión es del navegador en tiempo de ejecución. `detectCapability()` sondea WebGPU y devuelve `supportedTiers` ordenado de mejor a peor.
+
+```mermaid
+flowchart TD
+  A["detectCapability"] --> B{"navigator.gpu presente?"}
+  B -->|"no"| Z["supportedTiers = vacío<br/>reason: WebGPU no disponible"]
+  B -->|"sí"| C["gpu.requestAdapter"]
+  C -->|"null"| Z2["supportedTiers = vacío<br/>reason: sin adaptador WebGPU"]
+  C -->|"adapter"| D["lee adapter.limits.maxStorageBufferBindingSize<br/>y adapter.features.has shader-f16"]
+
+  D --> E{"user-agent móvil?<br/>Android iPhone iPad iPod Mobile"}
+
+  E -->|"desktop"| F{"maxBuf >= 1 GB?"}
+  F -->|"sí"| G["supportedTiers = E4B, E2B"]
+  F -->|"no"| H
+
+  E -->|"móvil"| H{"maxBuf >= 512 MB?"}
+  H -->|"sí"| I["supportedTiers = E2B"]
+  H -->|"no"| J["supportedTiers = vacío"]
+
+  G --> K["pickRunnableTier:<br/>primer tier que además<br/>tenga pesos configurados"]
+  I --> K
+  K --> L{"¿alguno?"}
+  L -->|"sí"| M["ejecuta on-device en ese tier"]
+  L -->|"no"| N["cae a servidor (grande)"]
+```
+
+Detalles que importan:
+
+- **Los umbrales son heurísticos** (`E2B_MIN_STORAGE = 512 MB`, `E4B_MIN_STORAGE = 1 GB` sobre `maxStorageBufferBindingSize`) y aún **no están validados contra hardware real** — ver riesgos del ADR-0007.
+- **Desktop prefiere E4B pero puede caer a E2B**; móvil solo contempla E2B. Por eso `supportedTiers` es una lista ordenada y no un valor único.
+- `pickRunnableTier` exige **las dos condiciones a la vez**: hardware viable *y* pesos configurados (`isTierConfigured`, que solo comprueba que la env var correspondiente no esté vacía). Si no hay ningún tier configurado, `auto` cae a servidor y la app funciona igual — **on-device no configurado no rompe nada**.
+
+---
+
+### 7.5 Los dos motores on-device
+
+Ambos viven en `apps/web/src/lib/ondevice/` detrás de una interfaz común `OnDeviceEngine` (`tier`, `modelId`, `isReady`, `load`, `generate`, `dispose`), con **un singleton por tier** en el registry de `ondevice/index.ts` (cargar pesos es caro; el motor se reutiliza entre peticiones).
+
+| | **E2B — LiteRT-LM** | **E4B — Transformers.js** |
+|---|---|---|
+| Paquete | `@mediapipe/tasks-genai@0.10.29` | `@huggingface/transformers@^4.2.0` |
+| Formato de pesos | bundle `.task` / `.litertlm` | ONNX, `q4f16` por defecto |
+| Origen de los pesos | `NEXT_PUBLIC_ONDEVICE_E2B_MODEL_URL` | `NEXT_PUBLIC_ONDEVICE_E4B_MODEL_ID` (repo HF) |
+| Runtime | WASM + delegado GPU | onnxruntime-web sobre WebGPU |
+| Cache de pesos | propio: `model-cache.ts` (Cache API) | interno: `env.useBrowserCache = true` |
+| Carga | `FilesetResolver.forGenAiTasks(wasmBase)` + `LlmInference.createFromOptions` | `pipeline("text-generation", id, { device: "webgpu", dtype })` |
+| Streaming | callback `(partial, done)` de `generateResponse` | `TextStreamer` con `skip_prompt` |
+| Cancelación | `llm.cancelProcessing()` | `InterruptableStoppingCriteria` |
+| Parámetros | `maxTokens 2048`, `topK 40`, `temperature 0.4` | `max_new_tokens 1024`, `top_k 40`, `temperature 0.3` |
+| Umbral de hardware | `maxStorageBufferBindingSize ≥ 512 MB` | `≥ 1 GB` **y** no móvil |
+| Fileset WASM | `/mediapipe-wasm` (copiado en `pre{dev,build}`) o CDN jsDelivr | n/a |
+
+**Invariantes compartidos por los dos motores:**
+
+- **Carga perezosa e idempotente:** las llamadas concurrentes comparten un único `loadPromise`, que se resetea a `null` si falla para permitir reintento.
+- **Una generación a la vez:** ambos runtimes decodifican de a uno, así que `generate()` se encola detrás de una cadena `busy`.
+- **Los `import` de los runtimes son dinámicos y guardados por `typeof window`**, y ambos paquetes están en `serverExternalPackages` de `next.config.ts`: el WASM/ONNX nunca entra en el bundle de servidor ni se evalúa durante SSR.
+- **Plantilla de prompt:** Gemma no tiene rol `system`. `formatGemmaPrompt()` (en `ondevice/types.ts`) pliega el system prompt dentro del primer turno de usuario usando marcadores `<start_of_turn>` / `<end_of_turn>`. E2B recibe ese string ya formateado; E4B pasa los mensajes al pipeline, que aplica su propio chat template.
+
+**Por qué E4B usa `pipeline("text-generation")` y no `Gemma4ForConditionalGeneration`** (documentado en la cabecera de `transformers-e4b.ts` para que nadie lo "corrija"): los repos ONNX de Gemma 4 son multimodales y publican cuatro sesiones (`embed_tokens`, `decoder_model_merged`, `vision_encoder`, `audio_encoder`). Transformers.js activa su rama `textOnly` en `resolveTypeConfig` solo cuando la clase resuelta termina en `ForCausalLM` mientras el checkpoint declara `ForConditionalGeneration`. `pipeline("text-generation")` resuelve a `Gemma4ForCausalLM` y dispara esa rama, descargando **solo las dos sesiones de texto**. Cargar la clase del model card haría `modelName === nativeArch`, `textOnly` quedaría en `false` y se bajarían los encoders de visión y audio para nada — el camino on-device de Crece es de solo texto por diseño, porque el OCR es de servidor.
+
+#### Secuencia de carga y generación
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant UI as Componente React
+    participant RT as model-router.ts
+    participant REG as ondevice/index.ts
+    participant E2 as LiteRtE2BEngine
+    participant MC as model-cache.ts
+    participant MP as mediapipe/tasks-genai
+    participant E4 as TransformersE4BEngine
+    participant HF as huggingface/transformers
+    participant GPU as WebGPU
+
+    UI->>RT: routeAndRun(component, flags, messages, runOnServer)
+    RT->>RT: detectCapability + isOnline
+    RT->>RT: resolvePlacement → RouteDecision
+
+    alt placement = ondevice
+        RT->>REG: generateOnDevice(tier, messages)
+        REG->>REG: getEngine(tier) — singleton por tier
+
+        alt tier = E2B (móvil)
+            REG->>E2: load()
+            E2->>MP: import dinámico + FilesetResolver.forGenAiTasks(wasmBase)
+            E2->>MC: openModelStream(E2B_MODEL_URL)
+            alt pesos ya en cache
+                MC-->>E2: hit.body.getReader() — cero red
+            else primera vez
+                MC->>MC: fetch + body.tee, una rama al cache y otra al consumidor
+                MC-->>E2: reader con contador de bytes para el progreso
+            end
+            E2->>MP: LlmInference.createFromOptions(modelAssetBuffer = reader)
+            MP->>GPU: inicializa sesión de inferencia
+            E2->>E2: formatGemmaPrompt(messages)
+            E2->>MP: generateResponse(prompt, callback parcial)
+            MP-->>E2: tokens en streaming
+        else tier = E4B (desktop)
+            REG->>E4: load()
+            E4->>HF: import dinámico, env.useBrowserCache = true
+            E4->>HF: pipeline(text-generation, modelId, device webgpu, dtype q4f16)
+            HF->>GPU: descarga embed_tokens + decoder_model_merged y crea sesión
+            E4->>HF: generator(messages, TextStreamer, InterruptableStoppingCriteria)
+            HF-->>E4: tokens en streaming
+        end
+
+        REG-->>RT: texto generado
+        RT-->>UI: RoutedRunResult, fellBackToServer = false
+    else placement = server
+        RT->>UI: runOnServer(messages) → POST /api/chat (SSE)
+    end
+```
+
+---
+
+### 7.6 Cache de pesos y modo offline
+
+El cache es **lo que hace posible el offline**: la primera carga descarga los pesos y los guarda; las siguientes —incluso sin red— los leen del dispositivo.
+
+- `openModelStream()` (`model-cache.ts`) **descarga por streaming, no por buffering**: un E2B cuantizado ronda 1–2 GB y materializarlo como un único `Uint8Array` reventaría la memoria en móviles. En un *cache miss* hace `response.body.tee()` — una rama alimenta `cache.put`, la otra al consumidor— y envuelve el stream con un `TransformStream` que cuenta bytes para reportar progreso real contra el `content-length`.
+- Un `cache.put` fallido (cuota excedida) **no es fatal**: la carga continúa, simplemente no habrá offline la próxima vez.
+- La UI operativa es `OnDeviceModelManager` (`apps/web/src/components/ondevice-model-manager.tsx`), en *Configuración → MODELOS DE IA*: muestra capacidad detectada, uso/cuota de almacenamiento, y permite **descargar** (`preloadEngine`) o **borrar** (`evictModel`) los pesos por tier. Existe porque el router solo puede responder localmente si el modelo ya está en cache, y el cache solo se puede llenar estando online.
+- El **service worker (Serwist)** trata los pesos de modelo como `NetworkOnly` — detectados por URL, host de Hugging Face o extensión (`.task`, `.litertlm`, `.onnx`, `.bin`, `.gguf`)— precisamente para **no cachearlos dos veces** y duplicar varios GB. En cambio `/mediapipe-wasm/` sí va `CacheFirst`: son los ~79 MB del fileset WASM que permiten arrancar el motor sin red.
+
+---
+
+### 7.7 Fallback y grados de degradación
+
+`routeAndRun()` es **el único lugar donde vive la regla de fallback**, para que cada consumidor no la reimplemente.
+
+| Situación | Resultado |
+|---|---|
+| On-device falla (sin pesos, OOM de GPU, error de carga) **y hay red** | Responde el servidor; se marca `fellBackToServer = true` con `fallbackReason` |
+| On-device falla **sin red** | El error se propaga: no hay a dónde caer |
+| Flag `auto` pero ningún tier con pesos configurados | Servidor, con `reason` distinguiendo "sin pesos" de "sin capacidad" |
+| Componente server-only sin red | `unavailable = true`; la acción se encola |
+| OCR: la llamada al modelo primario falla | Reintento automático con el otro modelo (`resolve_ocr_models` invierte primario/fallback según la flag) |
+
+El fallback del OCR merece una nota: **ambos modelos van por OpenRouter**, y el no elegido es siempre el de respaldo. Existe porque no está verificado que OpenRouter exponga `image_url` para `google/gemma-4-31b-it`; `openai/gpt-4o` es la red de seguridad. En el backend, sin embargo, el `except` solo captura `LLMError` — un fallo de parseo o de red distinto no dispara el fallback.
+
+---
+
+### 7.8 Estado de implementación
+
+**Completo en código,** con typecheck y build limpios: la capa de decisión (`model-router.ts`), los dos motores (`ondevice/`), el catálogo y la persistencia de flags (`feature-flags.ts`), la UI (`configuracion/page.tsx` + `ondevice-model-manager.tsx`) y el backend (`core/config.py`, `core/feature_flags.py`, `ingest/ocr.py` con fallback). La migración `00016_tenant_settings.sql` está aplicada.
+
+**Pendiente de operación, no de código:**
+
+- **Publicar los pesos y apuntar las env vars** (`NEXT_PUBLIC_ONDEVICE_E2B_MODEL_URL`, `NEXT_PUBLIC_ONDEVICE_E4B_MODEL_ID`). No se distribuyen con la app: ~1–3 GB no caben en el repo. Mientras estén vacías, `isTierConfigured` devuelve `false` y todo cae a servidor.
+- **Self-hostear el fileset WASM de MediaPipe** si se quiere PWA offline de verdad: el default es el CDN de jsDelivr, inalcanzable sin red. El script `apps/web/scripts/copy-mediapipe-wasm.mjs` ya lo copia a `public/mediapipe-wasm/` en `predev` / `prebuild`.
+- **Data-plane sobre IndexedDB** que sirva las consultas de solo lectura offline. Hoy el modo local puede *razonar* sin red, pero aún no hay una capa de datos cacheados sobre la que razonar.
+
+**Pendiente de cableado:** la ruta `/asistente` habla hoy directamente con `POST /api/chat` vía `DefaultChatTransport`, sin consultar el router ni las flags — es decir, **el chat siempre corre en servidor**. `routeAndRun()` / `decideForComponent()` / `resolvePlacement()` están implementados y testeables pero **todavía sin consumidor**; el único importador de `model-router.ts` es `OnDeviceModelManager`, que solo usa `detectCapability`. Es el último enganche que falta entre el diseño y el runtime.
+
+**Sin verificar:** `transformers-e4b.ts` no se ha probado contra pesos reales en un navegador; los umbrales de memoria E2B/E4B no se han validado en hardware; y falta confirmar en runtime que `google/gemma-4-31b-it` acepte `image_url` en OpenRouter.
+
+**Sin traza:** esta iteración no registra el *placement* elegido (ADR-0007, Q7), así que depurar "¿por qué esto corrió local?" es manual.
+
+---
+## 8. Integración SUNAT (API SIRE)
+
+**Alcance MVP:** solo lectura. Crece **no emite** comprobantes (no requiere certificado digital ni homologación). Consume las *propuestas* RVIE/RCE y los servicios de validación.
+
+### 8.1 Autenticación (OAuth2)
 
 ```mermaid
 sequenceDiagram
@@ -229,9 +526,9 @@ sequenceDiagram
     SIRE-->>BE: Lista de CPE (compras + proveedor)
 ```
 
-### 7.2 Endpoints usados (lectura)
+### 8.2 Endpoints usados (lectura)
 
-| Método | Endpoint | Uso en Krece |
+| Método | Endpoint | Uso en Crece |
 |--------|----------|-----------------|
 | `GET` | `…/sire/rvie/{periodo}/propuesta` | Trae **ventas** del período → comprobantes emitidos |
 | `GET` | `…/sire/rce/{periodo}/propuesta` | Trae **compras** del período (proveedor, montos, IGV) |
@@ -241,7 +538,7 @@ sequenceDiagram
 
 > **Las credenciales SOL se almacenan cifradas por tenant** (Cloud KMS / Supabase Vault). El token se cachea en backend; nunca llega al frontend.
 
-### 7.3 Dos feeds, una conciliación
+### 8.3 Dos feeds, una conciliación
 
 SUNAT **no tiene datos bancarios**. La conciliación cruza dos fuentes independientes:
 
@@ -252,13 +549,13 @@ flowchart LR
   REC --> EST["Estados:<br/>Conciliado / Sugerido / Pendiente / Vencido"]
 ```
 
-El lado SUNAT es **automático** (API SIRE). El lado banco entra por **subida manual** de PDF/Excel (un agregador tipo Belvo/Prometeo queda como roadmap). La clasificación contable que SUNAT **no** automatiza (cuenta contable, detracción, crédito fiscal) la resuelve la IA de Krece.
+El lado SUNAT es **automático** (API SIRE). El lado banco entra por **subida manual** de PDF/Excel (un agregador tipo Belvo/Prometeo queda como roadmap). La clasificación contable que SUNAT **no** automatiza (cuenta contable, detracción, crédito fiscal) la resuelve la IA de Crece.
 
 ---
 
-## 8. Motor de conciliación
+## 9. Motor de conciliación
 
-### 8.1 Lógica de matching ponderado
+### 9.1 Lógica de matching ponderado
 
 ```mermaid
 flowchart TD
@@ -281,12 +578,12 @@ flowchart TD
   H -->|"Rechaza"| PE
 ```
 
-- **Validación 100% humana (regla de oro):** el score es **solo un indicador de confianza (%)**. Krece **nunca** marca un comprobante como *Conciliado* por su cuenta. **Todo** match — incluso uno del 98% — entra como *Sugerido* y pasa por la **Bandeja de aprobaciones**, donde un humano confirma o rechaza. La conciliación siempre termina en una persona.
+- **Validación 100% humana (regla de oro):** el score es **solo un indicador de confianza (%)**. Crece **nunca** marca un comprobante como *Conciliado* por su cuenta. **Todo** match — incluso uno del 98% — entra como *Sugerido* y pasa por la **Bandeja de aprobaciones**, donde un humano confirma o rechaza. La conciliación siempre termina en una persona.
 - **Tolerancia** de ±S/ 0.50 absorbe redondeos / ITF.
 - **Subset-sum (≤ 3 movimientos)** cubre el caso peruano de **detracciones**: una factura = pago neto al banco comercial + depósito de detracción al Banco de la Nación.
 - Los **pesos son parametrizables por tenant** (el "promedio ponderado de reglas").
 
-### 8.2 Estados del comprobante
+### 9.2 Estados del comprobante
 
 ```mermaid
 stateDiagram-v2
@@ -294,7 +591,7 @@ stateDiagram-v2
     NoValidado --> Sustentado: Sube foto/PDF + match con SUNAT
     NoValidado --> Anomalia: estadoCp=anulado / proveedor NO HABIDO
     Sustentado --> Pendiente: A la espera de cobro/pago
-    Pendiente --> Sugerido: Krece propone match + score (%)
+    Pendiente --> Sugerido: Crece propone match + score (%)
     Sugerido --> Conciliado: Humano confirma (obligatorio)
     Sugerido --> Pendiente: Humano rechaza
     Pendiente --> Vencido: fecha de vencimiento pasada
@@ -305,7 +602,7 @@ stateDiagram-v2
 
 ---
 
-## 9. Flujos del producto — diagrama de secuencias (5 fases)
+## 10. Flujos del producto — diagrama de secuencias (5 fases)
 
 Recreación del flujo extremo a extremo. Las Fases 1–3 son **MVP**; las Fases 4–5 (predictivo y what-if) son **visión post-MVP**.
 
@@ -359,9 +656,9 @@ sequenceDiagram
 
 ---
 
-## 10. Modelo de datos (Supabase + pgvector)
+## 11. Modelo de datos (Supabase + pgvector)
 
-### 10.1 Diagrama entidad-relación
+### 11.1 Diagrama entidad-relación
 
 ```mermaid
 erDiagram
@@ -384,7 +681,7 @@ erDiagram
     COMPROBANTES ||--o{ DOCUMENTS : sustenta
 ```
 
-### 10.2 Tablas núcleo (DDL resumido)
+### 11.2 Tablas núcleo (DDL resumido)
 
 ```sql
 -- Extensiones (Supabase)
@@ -548,7 +845,7 @@ create index on memory_embeddings using ivfflat (embedding vector_cosine_ops) wi
 
 ---
 
-## 11. Seguridad y multi-tenancy
+## 12. Seguridad y multi-tenancy
 
 El aislamiento se garantiza con **Row Level Security (RLS) de Supabase**: cada fila lleva `tenant_id` y las políticas filtran por el tenant del usuario autenticado (claim en el JWT de Supabase Auth).
 
@@ -577,7 +874,7 @@ Controles adicionales:
 
 ---
 
-## 12. Jobs programados
+## 13. Jobs programados
 
 ```mermaid
 flowchart LR
@@ -602,7 +899,7 @@ flowchart LR
 
 ---
 
-## 13. Feature WOW: reportes y dashboards embebidos
+## 14. Feature WOW: reportes y dashboards embebidos
 
 Sin WhatsApp, el "WOW" es **nativo del SaaS**: el usuario pide algo en el chat y el subagente Reporting responde inline y/o abre un dashboard embebido.
 
@@ -625,7 +922,7 @@ El modelo generador del subagente Reporting es **intercambiable vía OpenRouter*
 
 ---
 
-## 14. Roadmap por fases
+## 15. Roadmap por fases
 
 ```mermaid
 flowchart LR
@@ -659,7 +956,7 @@ flowchart LR
 
 ---
 
-## 15. Checklist de credenciales SUNAT
+## 16. Checklist de credenciales SUNAT
 
 Para que la integración SIRE en vivo funcione el día de la demo:
 
@@ -674,7 +971,7 @@ Para que la integración SIRE en vivo funcione el día de la demo:
 
 ---
 
-## 16. Riesgos y mitigaciones
+## 17. Riesgos y mitigaciones
 
 | Riesgo | Impacto | Mitigación |
 |--------|---------|------------|
@@ -688,6 +985,6 @@ Para que la integración SIRE en vivo funcione el día de la demo:
 
 ---
 
-*Documento de arquitectura del MVP de Krece. Diagramas en Mermaid (render en GitHub, VS Code o cualquier visor con soporte Mermaid).*
+*Documento de arquitectura del MVP de Crece. Diagramas en Mermaid (render en GitHub, VS Code o cualquier visor con soporte Mermaid).*
 
 

@@ -176,7 +176,7 @@ export async function POST(req: NextRequest) {
       from: process.env.SMTP_FROM,
       to,
       subject: `Recordatorio de cobro — ${seriesLabel}`,
-      html: buildHtml(cliente, empresa || "Krece", comprobantes),
+      html: buildHtml(cliente, empresa || "Crece", comprobantes),
     });
 
     return NextResponse.json({ ok: true });

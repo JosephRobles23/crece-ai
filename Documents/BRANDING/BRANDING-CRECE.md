@@ -1,19 +1,19 @@
-# KRECE — BRANDING SKILL
+# CRECE — BRANDING SKILL
 ## Guía de Identidad Visual para Claude
 
-Usa esta skill cada vez que generes contenido visual, componentes UI, slides, landing, o cualquier material de Krece.
+Usa esta skill cada vez que generes contenido visual, componentes UI, slides, landing, o cualquier material de Crece.
 
 ---
 
 ## PRODUCTO
 
-**Krece** es un compañero financiero para PYMEs peruanas formales que aún gestionan su tesorería en Excel. El agente de IA les dice quién les depositó, qué facturas están vencidas, y cuándo se podrían quedar sin saldo — en lenguaje simple, sin necesitar contador.
+**Crece** es un compañero financiero para PYMEs peruanas formales que aún gestionan su tesorería en Excel. El agente de IA les dice quién les depositó, qué facturas están vencidas, y cuándo se podrían quedar sin saldo — en lenguaje simple, sin necesitar contador.
 
 **Visión:** Ser el puente hacia la formalización — mostrarle a una PYME informal cuánto está dejando sobre la mesa, para que la formalización sea una decisión que ella quiera tomar.
 
 **Usuario principal:** Rosa — dueña de una PYME peruana recién formalizada, RUC persona natural, NRUS, factura entre S/3,000 y S/6,000 al mes. No tiene contador. Su mayor miedo el último viernes del mes es no saber si le alcanza para pagar planilla.
 
-**Tagline:** *"Krece — donde tu plata se convierte en decisiones."*
+**Tagline:** *"Crece — donde tu plata se convierte en decisiones."*
 
 ---
 
@@ -193,7 +193,7 @@ background: #FFF2EE; color: #FF5733; border-radius: 99px; padding: 3px 10px;
 | Éxito | "Operación completada" | "¡Listo! Tu factura quedó registrada" |
 | CTA principal | "Submit" | "Ver mi plata" / "Empezar ahora" |
 
-### Ejemplos de mensajes del agente Krece
+### Ejemplos de mensajes del agente Crece
 - *"Esta semana cobraste S/3,200 más que la semana pasada. Vas bien 📈"*
 - *"Ojo — el viernes podrías quedarte sin saldo si no cobras a estos 2 clientes"*
 - *"Encontré un depósito sin identificar de S/1,850. ¿De quién crees que es?"*
@@ -241,7 +241,7 @@ background: #FFF2EE; color: #FF5733; border-radius: 99px; padding: 3px 10px;
 - No mezcles Plus Jakarta Sans y otra fuente display en el mismo componente
 - No uses más de 3 colores en un mismo componente
 - No cambies los colores semánticos (success/warning/danger)
-- No uses sombras muy pesadas — Krece es ligero y cercano, no corporativo
+- No uses sombras muy pesadas — Crece es ligero y cercano, no corporativo
 
 ---
 
@@ -251,7 +251,7 @@ background: #FFF2EE; color: #FF5733; border-radius: 99px; padding: 3px 10px;
 - **Dashboard** — saldo, movimientos, flujo de caja, alertas
 - **Conciliación** — cruzar facturas con movimientos bancarios, identificar ordenante
 - **Cobranzas** — facturas por cobrar, vencidas, recordatorios automáticos
-- **Agente Krece** — chat de IA para preguntas en lenguaje natural
+- **Agente Crece** — chat de IA para preguntas en lenguaje natural
 - **Flujo de caja** — predicción de cuándo se queda sin saldo
 
 ### Estados de comprobantes

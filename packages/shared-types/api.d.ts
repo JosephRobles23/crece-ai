@@ -416,7 +416,7 @@ export interface components {
             fecha_emision: string;
             /** Total */
             total: number;
-            /** Estado Krece */
+            /** Estado Crece */
             estado_krece: string;
         };
         /** ExportRequest */

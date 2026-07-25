@@ -60,6 +60,14 @@ jobs:
       contents: read
       id-token: write
 
+    env:
+      GCP_PROJECT: tesorito-500301
+      GCP_REGION: us-central1
+      SERVICE: crece-api
+      # Separate Artifact Registry repo from tesorito-api so the two services
+      # never overwrite each other's images.
+      IMAGE: us-central1-docker.pkg.dev/tesorito-500301/crece-api/crece-api
+
     steps:
       - uses: actions/checkout@v4
 
@@ -73,20 +81,24 @@ jobs:
         uses: google-github-actions/setup-gcloud@v2
 
       - name: Configure Docker for Artifact Registry
-        run: gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+        run: gcloud auth configure-docker "${GCP_REGION}-docker.pkg.dev" --quiet
 
       - name: Build and push Docker image
         working-directory: apps/api
         run: |
-          docker build -t us-central1-docker.pkg.dev/krece-500301/krece-api/krece-api:${{ github.sha }} .
-          docker tag us-central1-docker.pkg.dev/krece-500301/krece-api/krece-api:${{ github.sha }} us-central1-docker.pkg.dev/krece-500301/krece-api/krece-api:latest
-          docker push us-central1-docker.pkg.dev/krece-500301/krece-api/krece-api:${{ github.sha }}
-          docker push us-central1-docker.pkg.dev/krece-500301/krece-api/krece-api:latest
+          docker build -t "$IMAGE:${{ github.sha }}" -t "$IMAGE:latest" .
+          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:latest"
 
+      # Image only — env vars and secrets are configured once on the service and
+      # are preserved across deploys. Do NOT add --set-env-vars/--set-secrets
+      # here: those flags REPLACE the whole set, so a partial list would silently
+      # drop the rest (e.g. SUPABASE_JWT_SECRET) and break auth.
       - name: Deploy to Cloud Run
         run: |
-          gcloud run deploy krece-api \
-            --image us-central1-docker.pkg.dev/krece-500301/krece-api/krece-api:${{ github.sha }} \
-            --region us-central1 \
+          gcloud run deploy "$SERVICE" \
+            --image "$IMAGE:${{ github.sha }}" \
+            --project "$GCP_PROJECT" \
+            --region "$GCP_REGION" \
             --platform managed \
             --quiet

@@ -20,7 +20,7 @@ from app.captura.router import router as captura_router
 from app.reports.router import router as reports_router
 
 app = FastAPI(
-    title="Krece API",
+    title="Crece API",
     description="SaaS de gestión financiera para PYMEs peruanas",
     version="0.1.0",
 )
@@ -50,7 +50,7 @@ app.include_router(reports_router)
 
 @app.on_event("startup")
 async def _on_startup():
-    tlog("APP", f"KRECE API STARTED | log file: {_LOG_PATH}")
+    tlog("APP", f"CRECE API STARTED | log file: {_LOG_PATH}")
     from app.captura.router import recover_stuck_documents
     await recover_stuck_documents()
 
