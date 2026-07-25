@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --olive: #3F4633;
+    --olive-mid: #637051;
+    --olive-light: #8A9181;
+    --lime: #E7FE7B;
+    --ivory: #FBFAF7;
+    --terracotta: #A35543;
+    --terracotta-bg: #FBEEE9;
+    --gold: #8A7B1E;
+    --gold-bg: #FFFCD4;
+    --success: #5E7A3E;
+    --success-bg: #EEF3EC;
+    --muted: #D7E0D8;
+    --muted-light: #C3CBB6;
+    --border: #ECEAE3;
+    --nav-label: #B3B8A8;
+
+    --background: #FBFAF7;
+    --foreground: #3F4633;
+    --card: #FFFFFF;
+    --card-foreground: #3F4633;
+    --popover: #FFFFFF;
+    --popover-foreground: #3F4633;
+    --primary: #3F4633;
+    --primary-foreground: #FBFAF7;
+    --secondary: #E7FE7B;
+    --secondary-foreground: #3F4633;
+    --muted-foreground: #8A9181;
+    --accent: #E7FE7B;
+    --accent-foreground: #3F4633;
+    --destructive: #A35543;
+    --destructive-foreground: #FBFAF7;
+    --input: #ECEAE3;
+    --ring: #637051;
+    --radius: 0.75rem;
+  }
+
+  body {
+    background-color: var(--ivory);
+    color: var(--olive);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+  }
+
+  h1 {
+    font-family: "Fraunces", ui-serif, Georgia, serif;
+  }
+}
+
+@keyframes dotPulse {
+  0%, 80%, 100% { opacity: 0.25; transform: scale(0.75); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmerSlide {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Driver.js tour — Krece branding */
+.driver-popover.krece-tour {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  border-radius: 16px;
+  padding: 20px 24px;
+  max-width: 340px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+}
+
+.driver-popover.krece-tour .driver-popover-title {
+  font-family: "Plus Jakarta Sans", "IBM Plex Sans", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: #3F4633;
+}
+
+.driver-popover.krece-tour .driver-popover-description {
+  font-size: 13px;
+  color: #637051;
+  line-height: 1.5;
+}
+
+.driver-popover.krece-tour .driver-popover-progress-text {
+  font-size: 11px;
+  color: #8A9181;
+}
+
+.driver-popover.krece-tour .driver-popover-prev-btn {
+  border: 1px solid #ECEAE3;
+  color: #637051;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+}
+
+.driver-popover.krece-tour .driver-popover-next-btn,
+.driver-popover.krece-tour .driver-popover-close-btn-text {
+  background: #1DA85A;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 16px;
+  text-shadow: none;
+}
+
+.driver-popover.krece-tour .driver-popover-next-btn:hover,
+.driver-popover.krece-tour .driver-popover-close-btn-text:hover {
+  background: #178a49;
+}
+
+.driver-popover.krece-tour .driver-popover-arrow-side-left .driver-popover-arrow,
+.driver-popover.krece-tour .driver-popover-arrow-side-right .driver-popover-arrow,
+.driver-popover.krece-tour .driver-popover-arrow-side-top .driver-popover-arrow,
+.driver-popover.krece-tour .driver-popover-arrow-side-bottom .driver-popover-arrow {
+  border-color: #fff;
+}
+
+/* Platform onboarding tour — larger text/buttons for accessibility */
+.driver-popover.krece-tour.krece-tour--onboarding {
+  max-width: 400px;
+  padding: 24px 28px;
+}
+
+.driver-popover.krece-tour.krece-tour--onboarding .driver-popover-title {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.driver-popover.krece-tour.krece-tour--onboarding .driver-popover-description {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.driver-popover.krece-tour.krece-tour--onboarding .driver-popover-progress-text {
+  font-size: 13px;
+}
+
+.driver-popover.krece-tour.krece-tour--onboarding .driver-popover-prev-btn {
+  font-size: 15px;
+  padding: 8px 18px;
+}
+
+.driver-popover.krece-tour.krece-tour--onboarding .driver-popover-next-btn,
+.driver-popover.krece-tour.krece-tour--onboarding .driver-popover-close-btn-text {
+  font-size: 15px;
+  padding: 8px 20px;
+}
