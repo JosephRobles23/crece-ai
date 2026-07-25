@@ -417,7 +417,7 @@ export interface components {
             /** Total */
             total: number;
             /** Estado Crece */
-            estado_krece: string;
+            estado_tesorito: string;
         };
         /** ExportRequest */
         ExportRequest: {

@@ -40,7 +40,7 @@ class ComprobanteOut(BaseModel):
     razon_social_contraparte: str | None
     total: float | None
     moneda: str
-    estado_krece: str
+    estado_tesorito: str
     periodo: str | None
 
 
@@ -265,12 +265,12 @@ async def list_comprobantes(
                 .select(
                     "id, origen, tipo_cp, serie, numero, fecha_emision, fecha_vcto, "
                     "ruc_contraparte, razon_social_contraparte, total, moneda, "
-                    "estado_krece, periodo"
+                    "estado_tesorito, periodo"
                 )
                 .eq("tenant_id", tenant.tenant_id)
             )
             if estado:
-                q = q.eq("estado_krece", estado)
+                q = q.eq("estado_tesorito", estado)
             if periodo:
                 q = q.eq("periodo", periodo)
             if origen:

@@ -8,7 +8,7 @@
 -- ============================================================
 -- 1. Comprobantes RVIE — Ventas Junio 2026 (nuevas facturas)
 -- ============================================================
-insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, estado_sunat, estado_krece) values
+insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, estado_sunat, estado_tesorito) values
   ('a1060001-0000-4000-b000-000000000001','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000001','VENTA','202606','01','F001','00001295','2026-06-03','2026-07-03','20601847523','Constructora Santa Rosa S.A.C.',       2118.64, 381.36, 2500.00,'PEN','1','PENDIENTE'),
   ('a1060001-0000-4000-b000-000000000002','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000002','VENTA','202606','01','F001','00001296','2026-06-06','2026-08-05','20100289231','Inmobiliaria Los Portales S.A.',         1525.42, 274.58, 1800.00,'PEN','1','PENDIENTE'),
   ('a1060001-0000-4000-b000-000000000003','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000004','VENTA','202606','01','F001','00001297','2026-06-09','2026-07-09','20517382914','Promotora Inmobiliaria del Sur E.I.R.L.', 1016.95, 183.05, 1200.00,'PEN','1','PENDIENTE'),

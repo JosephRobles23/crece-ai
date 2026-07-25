@@ -127,7 +127,7 @@ no digas "no tengo acceso" si puedes consultar la tabla correspondiente.
 **Esquema de tablas (usa EXACTAMENTE estos nombres de columnas):**
 - comprobantes: id, origen (VENTA|COMPRA), periodo (YYYYMM), tipo_cp, serie, numero, \
 fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, \
-total, moneda (PEN|USD), estado_krece (NO_VALIDADO|SUSTENTADO|PENDIENTE|SUGERIDO|CONCILIADO|VENCIDO|ANOMALIA), \
+total, moneda (PEN|USD), estado_tesorito (NO_VALIDADO|SUSTENTADO|PENDIENTE|SUGERIDO|CONCILIADO|VENCIDO|ANOMALIA), \
 estado_sunat, clasif_bienes_serv, detraccion_pct, created_at.
 - bank_movements: id, banco, fecha, glosa, nro_operacion, monto, direccion (INGRESO|EGRESO), area, conciliado, created_at.
 - contactables: id, tipo (CLIENTE|PROVEEDOR), ruc, razon_social, estado_sunat, condicion_sunat, pago_score, pago_dias_promedio.

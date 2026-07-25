@@ -35,7 +35,7 @@ def test_export_report_aging_lifecycle():
             "origen": "VENTA",
             "fecha_vcto": today_str,
             "total": 1000.0,
-            "estado_krece": "PENDIENTE"
+            "estado_tesorito": "PENDIENTE"
         }
       ]
 

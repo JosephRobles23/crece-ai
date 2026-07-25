@@ -32,12 +32,12 @@ def test_seed_has_detraccion_case():
 
 
 def test_seed_has_vencido():
-    """At least one comprobante should have estado_krece='VENCIDO'."""
+    """At least one comprobante should have estado_tesorito='VENCIDO'."""
     pass
 
 
 def test_seed_has_anomalia():
-    """At least one comprobante should have estado_krece='ANOMALIA'."""
+    """At least one comprobante should have estado_tesorito='ANOMALIA'."""
     pass
 
 

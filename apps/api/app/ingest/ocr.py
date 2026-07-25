@@ -193,7 +193,7 @@ async def confirm_sustentado(
 ) -> dict:
     """Transition comprobante from NO_VALIDADO → SUSTENTADO after human confirmation.
 
-    This is the only path that changes estado_krece — never automatic.
+    This is the only path that changes estado_tesorito — never automatic.
     """
     def _update():
         from supabase import create_client
@@ -201,7 +201,7 @@ async def confirm_sustentado(
         # Verify ownership
         cp = (
             sb.table("comprobantes")
-            .select("id, estado_krece")
+            .select("id, estado_tesorito")
             .eq("id", comprobante_id)
             .eq("tenant_id", tenant_id)
             .single()
@@ -210,7 +210,7 @@ async def confirm_sustentado(
         if not cp.data:
             raise OcrError("Comprobante no encontrado")
 
-        current_state = cp.data["estado_krece"]
+        current_state = cp.data["estado_tesorito"]
         if current_state not in ("NO_VALIDADO", "PENDIENTE"):
             raise OcrError(
                 f"Solo se puede sustenta un comprobante en estado NO_VALIDADO o PENDIENTE. "
@@ -218,7 +218,7 @@ async def confirm_sustentado(
             )
 
         sb.table("comprobantes").update(
-            {"estado_krece": "SUSTENTADO"}
+            {"estado_tesorito": "SUSTENTADO"}
         ).eq("id", comprobante_id).eq("tenant_id", tenant_id).execute()
 
         # Link document → comprobante
@@ -383,7 +383,7 @@ async def _find_sire_match(
 ) -> tuple[str | None, str | None]:
     """Look up a comprobante in the DB matching extracted serie+numero (and optionally ruc).
 
-    Returns (comprobante_id, estado_krece) or (None, None).
+    Returns (comprobante_id, estado_tesorito) or (None, None).
     """
     if not serie or not numero:
         return None, None
@@ -393,7 +393,7 @@ async def _find_sire_match(
         sb = create_client(settings.supabase_url, settings.supabase_service_role_key)
         q = (
             sb.table("comprobantes")
-            .select("id, estado_krece")
+            .select("id, estado_tesorito")
             .eq("tenant_id", tenant_id)
             .eq("serie", serie)
         )
@@ -408,12 +408,12 @@ async def _find_sire_match(
         result = q.limit(1).execute()
         if result.data:
             row = result.data[0]
-            return row["id"], row["estado_krece"]
+            return row["id"], row["estado_tesorito"]
         # Fallback: try by ruc_contraparte if ruc_emisor provided
         if ruc_emisor:
             r2 = (
                 sb.table("comprobantes")
-                .select("id, estado_krece")
+                .select("id, estado_tesorito")
                 .eq("tenant_id", tenant_id)
                 .eq("ruc_contraparte", ruc_emisor)
                 .in_("numero", [numero, padded, unpadded])
@@ -422,7 +422,7 @@ async def _find_sire_match(
             )
             if r2.data:
                 row = r2.data[0]
-                return row["id"], row["estado_krece"]
+                return row["id"], row["estado_tesorito"]
         return None, None
 
     try:

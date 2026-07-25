@@ -68,7 +68,7 @@ insert into comprobantes (
   tipo_cp, serie, numero, fecha_emision, fecha_vcto,
   ruc_contraparte, razon_social_contraparte,
   base_imponible, igv, total, moneda, tipo_cambio,
-  clasif_bienes_serv, detraccion_pct, estado_sunat, estado_krece
+  clasif_bienes_serv, detraccion_pct, estado_sunat, estado_tesorito
 ) values
   -- 1. F001-00001, ABC Construcciones, total=5000.00
   ('d0000000-0000-0000-0000-000000000001', 'a1111111-1111-1111-1111-111111111111',
@@ -241,7 +241,7 @@ insert into comprobantes (
   tipo_cp, serie, numero, fecha_emision, fecha_vcto,
   ruc_contraparte, razon_social_contraparte,
   base_imponible, igv, total, moneda, tipo_cambio,
-  clasif_bienes_serv, detraccion_pct, estado_sunat, estado_krece
+  clasif_bienes_serv, detraccion_pct, estado_sunat, estado_tesorito
 ) values
   -- 1. F002-00301, Aceros del Peru, total=8000.00
   ('d0000000-0000-0000-0000-000000000101', 'a1111111-1111-1111-1111-111111111111',

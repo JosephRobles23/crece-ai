@@ -338,7 +338,7 @@ async def _match_or_create_comprobante(
             comp_id = matches[0]["id"]
             def _update_sire():
                 sb.table("comprobantes").update({
-                    "estado_krece": "SUSTENTADO",
+                    "estado_tesorito": "SUSTENTADO",
                 }).eq("id", comp_id).eq("tenant_id", tenant_id).execute()
             await asyncio.to_thread(_update_sire)
             return comp_id, "sire_match"
@@ -369,7 +369,7 @@ async def _create_comprobante(sb, tenant_id: str, ocr: dict) -> str:
         "igv": ocr.get("igv"),
         "total": ocr.get("total"),
         "moneda": ocr.get("moneda", "PEN"),
-        "estado_krece": "NO_VALIDADO",
+        "estado_tesorito": "NO_VALIDADO",
     }
 
     def _insert():

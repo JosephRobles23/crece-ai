@@ -39,12 +39,12 @@ create table comprobantes (
   clasif_bienes_serv text,
   detraccion_pct numeric(5,2),
   estado_sunat text,                 -- 1=aceptado, 2=anulado
-  estado_krece text default 'NO_VALIDADO',
+  estado_tesorito text default 'NO_VALIDADO',
   created_at timestamptz default now()
 );
 
-create index on comprobantes (tenant_id, estado_krece);
-create index on comprobantes (tenant_id, fecha_vcto) where estado_krece <> 'CONCILIADO';
+create index on comprobantes (tenant_id, estado_tesorito);
+create index on comprobantes (tenant_id, fecha_vcto) where estado_tesorito <> 'CONCILIADO';
 
 -- Bank movements
 create table bank_movements (

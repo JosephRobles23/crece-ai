@@ -160,7 +160,7 @@ def fetch_comprobantes(tenant_id: str) -> list[dict]:
                 "fecha_emision": (today - datetime.timedelta(days=5)).isoformat(),
                 "fecha_vcto": (today + datetime.timedelta(days=5)).isoformat(),
                 "total": 5000.0,
-                "estado_krece": "PENDIENTE"
+                "estado_tesorito": "PENDIENTE"
             },
             {
                 "id": "comp-mock-2",
@@ -173,7 +173,7 @@ def fetch_comprobantes(tenant_id: str) -> list[dict]:
                 "fecha_emision": (today - datetime.timedelta(days=4)).isoformat(),
                 "fecha_vcto": (today + datetime.timedelta(days=10)).isoformat(),
                 "total": 7500.0,
-                "estado_krece": "SUGERIDO"
+                "estado_tesorito": "SUGERIDO"
             },
             # Ventas Overdue for diverse aging buckets in Demo
             {
@@ -187,7 +187,7 @@ def fetch_comprobantes(tenant_id: str) -> list[dict]:
                 "fecha_emision": (today - datetime.timedelta(days=50)).isoformat(),
                 "fecha_vcto": (today - datetime.timedelta(days=40)).isoformat(),
                 "total": 12500.0,
-                "estado_krece": "PENDIENTE"
+                "estado_tesorito": "PENDIENTE"
             },
             {
                 "id": "comp-mock-6",
@@ -200,7 +200,7 @@ def fetch_comprobantes(tenant_id: str) -> list[dict]:
                 "fecha_emision": (today - datetime.timedelta(days=80)).isoformat(),
                 "fecha_vcto": (today - datetime.timedelta(days=70)).isoformat(),
                 "total": 8900.0,
-                "estado_krece": "PENDIENTE"
+                "estado_tesorito": "PENDIENTE"
             },
             {
                 "id": "comp-mock-7",
@@ -213,7 +213,7 @@ def fetch_comprobantes(tenant_id: str) -> list[dict]:
                 "fecha_emision": (today - datetime.timedelta(days=120)).isoformat(),
                 "fecha_vcto": (today - datetime.timedelta(days=110)).isoformat(),
                 "total": 15000.0,
-                "estado_krece": "PENDIENTE"
+                "estado_tesorito": "PENDIENTE"
             },
             # Compras (Outflows)
             {
@@ -227,7 +227,7 @@ def fetch_comprobantes(tenant_id: str) -> list[dict]:
                 "fecha_emision": (today - datetime.timedelta(days=2)).isoformat(),
                 "fecha_vcto": (today + datetime.timedelta(days=12)).isoformat(),
                 "total": 6000.0,
-                "estado_krece": "PENDIENTE"
+                "estado_tesorito": "PENDIENTE"
             },
             {
                 "id": "comp-mock-4",
@@ -240,7 +240,7 @@ def fetch_comprobantes(tenant_id: str) -> list[dict]:
                 "fecha_emision": today.isoformat(),
                 "fecha_vcto": (today + datetime.timedelta(days=20)).isoformat(),
                 "total": 22000.0,  # Hará que la caja caiga por debajo de cero!
-                "estado_krece": "PENDIENTE"
+                "estado_tesorito": "PENDIENTE"
             }
         ]
     return []
@@ -301,7 +301,7 @@ def compute_cashflow_alerts(
         events.append((dt, sign * monto))
 
     for cp in comprobantes:
-        if cp["estado_krece"] not in ("PENDIENTE", "SUGERIDO"):
+        if cp["estado_tesorito"] not in ("PENDIENTE", "SUGERIDO"):
             continue
         dt_str = cp["fecha_vcto"] or cp["fecha_emision"]
         if not dt_str:
@@ -381,7 +381,7 @@ async def get_cashflow(
         
     # Process future pending comprobantes (Projected)
     for cp in comprobantes:
-        if cp["estado_krece"] not in ("PENDIENTE", "SUGERIDO"):
+        if cp["estado_tesorito"] not in ("PENDIENTE", "SUGERIDO"):
             continue
             
         dt_str = cp["fecha_vcto"] or cp["fecha_emision"]
@@ -445,7 +445,7 @@ async def get_aging(
             continue
             
         # Strictly pending or suggested collections
-        if cp["estado_krece"] not in ("PENDIENTE", "SUGERIDO"):
+        if cp["estado_tesorito"] not in ("PENDIENTE", "SUGERIDO"):
             continue
             
         dt_str = cp["fecha_vcto"] or cp["fecha_emision"]

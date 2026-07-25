@@ -82,7 +82,7 @@ class SireClient:
             "tipo_cambio": item.get("tipCambio", 1.000),
             "detraccion_pct": item.get("porDetraccion"),
             "estado_sunat": item.get("estadoCp"),
-            "estado_krece": "NO_VALIDADO",
+            "estado_tesorito": "NO_VALIDADO",
         }
 
     def map_rce_to_comprobante(self, item: dict, tenant_id: str, periodo: str) -> dict:
@@ -104,7 +104,7 @@ class SireClient:
             "tipo_cambio": item.get("tipCambio", 1.000),
             "detraccion_pct": item.get("porDetraccion"),
             "estado_sunat": item.get("estadoCp"),
-            "estado_krece": "NO_VALIDADO",
+            "estado_tesorito": "NO_VALIDADO",
         }
 
     # ------------------------------------------------------------------

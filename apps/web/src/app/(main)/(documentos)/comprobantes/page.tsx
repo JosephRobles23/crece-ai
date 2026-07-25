@@ -18,7 +18,7 @@ interface Comprobante {
   razon_social_contraparte: string | null;
   total: number | null;
   moneda: string;
-  estado_krece: string;
+  estado_tesorito: string;
   periodo: string | null;
 }
 
@@ -176,7 +176,7 @@ export default function ComprobantesPage() {
                 </tr>
               ) : (
                 comprobantes.map((cp) => {
-                  const estado = ESTADO_STYLES[cp.estado_krece] ?? ESTADO_STYLES.NO_VALIDADO;
+                  const estado = ESTADO_STYLES[cp.estado_tesorito] ?? ESTADO_STYLES.NO_VALIDADO;
                   return (
                     <tr key={cp.id} className="border-b border-[var(--muted)] hover:bg-[var(--ivory)]">
                       <td className="px-4 py-3 font-mono font-semibold text-[var(--olive)]">

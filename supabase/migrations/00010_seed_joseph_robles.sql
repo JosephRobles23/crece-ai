@@ -59,7 +59,7 @@ insert into contactables (id, tenant_id, tipo, ruc, razon_social, estado_sunat, 
 -- ============================================================
 
 -- ENERO 2026: 10 facturas, total real S/ 15,345.40
-insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, estado_sunat, estado_krece) values
+insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, estado_sunat, estado_tesorito) values
   ('a1010001-0000-4000-b000-000000000001','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000001','VENTA','202601','01','F001','00001245','2026-01-05','2026-02-04','20601847523','Constructora Santa Rosa S.A.C.',       2542.37, 457.63, 3000.00,'PEN','1','CONCILIADO'),
   ('a1010001-0000-4000-b000-000000000002','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000002','VENTA','202601','01','F001','00001246','2026-01-08','2026-03-09','20100289231','Inmobiliaria Los Portales S.A.',          1271.19, 228.81, 1500.00,'PEN','1','CONCILIADO'),
   ('a1010001-0000-4000-b000-000000000003','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000003','VENTA','202601','01','F001','00001247','2026-01-10','2026-02-09','20451876392','Minera Volcán Compañía Minera S.A.A.',    1694.92, 305.08, 2000.00,'PEN','1','SUGERIDO'),
@@ -72,7 +72,7 @@ insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_c
   ('a1010001-0000-4000-b000-000000000010','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000001','VENTA','202601','01','F001','00001254','2026-01-28','2026-02-27','20601847523','Constructora Santa Rosa S.A.C.',          504.58,  90.82,  595.40,'PEN','1','PENDIENTE');
 
 -- FEBRERO 2026: 10 facturas + 2 NC, total neto real S/ 6,924.80
-insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, estado_sunat, estado_krece) values
+insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, estado_sunat, estado_tesorito) values
   ('a1020001-0000-4000-b000-000000000001','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000001','VENTA','202602','01','F001','00001255','2026-02-03','2026-03-05','20601847523','Constructora Santa Rosa S.A.C.',       1271.19, 228.81, 1500.00,'PEN','1','CONCILIADO'),
   ('a1020001-0000-4000-b000-000000000002','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000002','VENTA','202602','01','F001','00001256','2026-02-05','2026-04-06','20100289231','Inmobiliaria Los Portales S.A.',           847.46, 152.54, 1000.00,'PEN','1','SUGERIDO'),
   ('a1020001-0000-4000-b000-000000000003','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000004','VENTA','202602','01','F001','00001257','2026-02-07','2026-03-09','20517382914','Promotora Inmobiliaria del Sur E.I.R.L.',  720.34, 129.66,  850.00,'PEN','1','CONCILIADO'),
@@ -88,7 +88,7 @@ insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_c
   ('a1020001-0000-4000-b000-000000000012','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000003','VENTA','202602','07','F001','00000013','2026-02-22','2026-02-22','20451876392','Minera Volcán Compañía Minera S.A.A.',     -1008.47,-181.53,-1190.00,'PEN','1','CONCILIADO');
 
 -- MARZO 2026: 10 facturas, total real S/ 8,510.00
-insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, estado_sunat, estado_krece) values
+insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, estado_sunat, estado_tesorito) values
   ('a1030001-0000-4000-b000-000000000001','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000001','VENTA','202603','01','F001','00001265','2026-03-03','2026-04-02','20601847523','Constructora Santa Rosa S.A.C.',       1694.92, 305.08, 2000.00,'PEN','1','CONCILIADO'),
   ('a1030001-0000-4000-b000-000000000002','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000004','VENTA','202603','01','F001','00001266','2026-03-05','2026-04-04','20517382914','Promotora Inmobiliaria del Sur E.I.R.L.',  635.59, 114.41,  750.00,'PEN','1','CONCILIADO'),
   ('a1030001-0000-4000-b000-000000000003','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000003','VENTA','202603','01','F001','00001267','2026-03-07','2026-04-06','20451876392','Minera Volcán Compañía Minera S.A.A.',    1271.19, 228.81, 1500.00,'PEN','1','SUGERIDO'),
@@ -101,7 +101,7 @@ insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_c
   ('a1030001-0000-4000-b000-000000000010','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000001','VENTA','202603','01','F001','00001274','2026-03-28','2026-04-27','20601847523','Constructora Santa Rosa S.A.C.',          644.07, 115.93,  760.00,'PEN','1','PENDIENTE');
 
 -- ABRIL 2026: 10 facturas, total real S/ 5,471.20
-insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, estado_sunat, estado_krece) values
+insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, estado_sunat, estado_tesorito) values
   ('a1040001-0000-4000-b000-000000000001','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000001','VENTA','202604','01','F001','00001275','2026-04-02','2026-05-02','20601847523','Constructora Santa Rosa S.A.C.',        847.46, 152.54, 1000.00,'PEN','1','SUGERIDO'),
   ('a1040001-0000-4000-b000-000000000002','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000002','VENTA','202604','01','F001','00001276','2026-04-04','2026-06-03','20100289231','Inmobiliaria Los Portales S.A.',          635.59, 114.41,  750.00,'PEN','1','PENDIENTE'),
   ('a1040001-0000-4000-b000-000000000003','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000004','VENTA','202604','01','F001','00001277','2026-04-07','2026-05-07','20517382914','Promotora Inmobiliaria del Sur E.I.R.L.', 423.73,  76.27,  500.00,'PEN','1','CONCILIADO'),
@@ -114,7 +114,7 @@ insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_c
   ('a1040001-0000-4000-b000-000000000010','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000001','VENTA','202604','01','F001','00001284','2026-04-28','2026-05-28','20601847523','Constructora Santa Rosa S.A.C.',         653.56, 117.64,  771.20,'PEN','1','PENDIENTE');
 
 -- MAYO 2026: 10 facturas, total real S/ 13,051.40
-insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, estado_sunat, estado_krece) values
+insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, estado_sunat, estado_tesorito) values
   ('a1050001-0000-4000-b000-000000000001','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000001','VENTA','202605','01','F001','00001285','2026-05-02','2026-06-01','20601847523','Constructora Santa Rosa S.A.C.',       2542.37, 457.63, 3000.00,'PEN','1','SUGERIDO'),
   ('a1050001-0000-4000-b000-000000000002','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000002','VENTA','202605','01','F001','00001286','2026-05-05','2026-07-04','20100289231','Inmobiliaria Los Portales S.A.',         1694.92, 305.08, 2000.00,'PEN','1','PENDIENTE'),
   ('a1050001-0000-4000-b000-000000000003','3e1d0c0f-e566-46cb-96c9-65af539618f8','c1000001-0000-4000-a000-000000000004','VENTA','202605','01','F001','00001287','2026-05-07','2026-06-06','20517382914','Promotora Inmobiliaria del Sur E.I.R.L.', 1271.19, 228.81, 1500.00,'PEN','1','SUGERIDO'),
@@ -132,7 +132,7 @@ insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_c
 -- ============================================================
 
 -- ENERO compras
-insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, detraccion_pct, estado_sunat, estado_krece) values
+insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, detraccion_pct, estado_sunat, estado_tesorito) values
   ('a2010001-0000-4000-b000-000000000001','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000001','COMPRA','202601','01','F002','00087231','2026-01-06','2026-02-05','20370146994','Corporación Aceros Arequipa S.A.',      3389.83, 610.17, 4000.00,'PEN',12.00,'1','CONCILIADO'),
   ('a2010001-0000-4000-b000-000000000002','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000002','COMPRA','202601','01','F003','00045120','2026-01-08','2026-02-07','20419026809','Cementos Pacasmayo S.A.A.',              2118.64, 381.36, 2500.00,'PEN', 0.00,'1','CONCILIADO'),
   ('a2010001-0000-4000-b000-000000000003','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000003','COMPRA','202601','01','F004','00012340','2026-01-12','2026-02-11','20508341697','Ferretería Industrial Lima E.I.R.L.',    1694.92, 305.08, 2000.00,'PEN', 0.00,'1','CONCILIADO'),
@@ -141,7 +141,7 @@ insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_c
   ('a2010001-0000-4000-b000-000000000006','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000005','COMPRA','202601','14','R001','00234561','2026-01-25','2026-02-24','20112233445','Enel Distribución Perú S.A.A.',            274.77,  49.47,  328.41,'PEN', 0.00,'1','CONCILIADO');
 
 -- FEBRERO compras
-insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, detraccion_pct, estado_sunat, estado_krece) values
+insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, detraccion_pct, estado_sunat, estado_tesorito) values
   ('a2020001-0000-4000-b000-000000000001','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000002','COMPRA','202602','01','F003','00045121','2026-02-04','2026-03-06','20419026809','Cementos Pacasmayo S.A.A.',              1694.92, 305.08, 2000.00,'PEN', 0.00,'1','CONCILIADO'),
   ('a2020001-0000-4000-b000-000000000002','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000003','COMPRA','202602','01','F004','00012341','2026-02-07','2026-03-09','20508341697','Ferretería Industrial Lima E.I.R.L.',    1059.32, 190.68, 1250.00,'PEN', 0.00,'1','SUGERIDO'),
   ('a2020001-0000-4000-b000-000000000003','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000001','COMPRA','202602','01','F002','00087233','2026-02-10','2026-03-12','20370146994','Corporación Aceros Arequipa S.A.',       2542.37, 457.63, 3000.00,'PEN',12.00,'1','CONCILIADO'),
@@ -149,7 +149,7 @@ insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_c
   ('a2020001-0000-4000-b000-000000000005','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000005','COMPRA','202602','14','R001','00234562','2026-02-25','2026-03-27','20112233445','Enel Distribución Perú S.A.A.',            263.46,  47.43,  315.01,'PEN', 0.00,'1','CONCILIADO');
 
 -- MARZO compras
-insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, detraccion_pct, estado_sunat, estado_krece) values
+insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, detraccion_pct, estado_sunat, estado_tesorito) values
   ('a2030001-0000-4000-b000-000000000001','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000001','COMPRA','202603','01','F002','00087234','2026-03-03','2026-04-02','20370146994','Corporación Aceros Arequipa S.A.',       1906.78, 343.22, 2250.00,'PEN',12.00,'1','SUGERIDO'),
   ('a2030001-0000-4000-b000-000000000002','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000002','COMPRA','202603','01','F003','00045122','2026-03-06','2026-04-05','20419026809','Cementos Pacasmayo S.A.A.',              1271.19, 228.81, 1500.00,'PEN', 0.00,'1','CONCILIADO'),
   ('a2030001-0000-4000-b000-000000000003','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000003','COMPRA','202603','01','F004','00012342','2026-03-10','2026-04-09','20508341697','Ferretería Industrial Lima E.I.R.L.',    1483.05, 266.95, 1750.00,'PEN', 0.00,'1','PENDIENTE'),
@@ -158,7 +158,7 @@ insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_c
   ('a2030001-0000-4000-b000-000000000006','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000005','COMPRA','202603','14','R001','00234563','2026-03-25','2026-04-24','20112233445','Enel Distribución Perú S.A.A.',            263.34,  47.41,  306.15,'PEN', 0.00,'1','CONCILIADO');
 
 -- ABRIL compras
-insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, detraccion_pct, estado_sunat, estado_krece) values
+insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, detraccion_pct, estado_sunat, estado_tesorito) values
   ('a2040001-0000-4000-b000-000000000001','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000002','COMPRA','202604','01','F003','00045123','2026-04-02','2026-05-02','20419026809','Cementos Pacasmayo S.A.A.',              2118.64, 381.36, 2500.00,'PEN',12.00,'1','SUGERIDO'),
   ('a2040001-0000-4000-b000-000000000002','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000003','COMPRA','202604','01','F004','00012343','2026-04-07','2026-05-07','20508341697','Ferretería Industrial Lima E.I.R.L.',    1271.19, 228.81, 1500.00,'PEN', 0.00,'1','PENDIENTE'),
   ('a2040001-0000-4000-b000-000000000003','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000001','COMPRA','202604','01','F002','00087236','2026-04-10','2026-05-10','20370146994','Corporación Aceros Arequipa S.A.',       1694.92, 305.08, 2000.00,'PEN', 0.00,'1','PENDIENTE'),
@@ -166,7 +166,7 @@ insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_c
   ('a2040001-0000-4000-b000-000000000005','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000005','COMPRA','202604','14','R001','00234564','2026-04-25','2026-05-25','20112233445','Enel Distribución Perú S.A.A.',            261.87,  47.14,  313.30,'PEN', 0.00,'1','CONCILIADO');
 
 -- MAYO compras
-insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, detraccion_pct, estado_sunat, estado_krece) values
+insert into comprobantes (id, tenant_id, contactable_id, origen, periodo, tipo_cp, serie, numero, fecha_emision, fecha_vcto, ruc_contraparte, razon_social_contraparte, base_imponible, igv, total, moneda, detraccion_pct, estado_sunat, estado_tesorito) values
   ('a2050001-0000-4000-b000-000000000001','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000001','COMPRA','202605','01','F002','00087237','2026-05-05','2026-06-04','20370146994','Corporación Aceros Arequipa S.A.',       2542.37, 457.63, 3000.00,'PEN',12.00,'1','SUGERIDO'),
   ('a2050001-0000-4000-b000-000000000002','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000002','COMPRA','202605','01','F003','00045124','2026-05-08','2026-06-07','20419026809','Cementos Pacasmayo S.A.A.',              1483.05, 266.95, 1750.00,'PEN', 0.00,'1','PENDIENTE'),
   ('a2050001-0000-4000-b000-000000000003','3e1d0c0f-e566-46cb-96c9-65af539618f8','c2000001-0000-4000-a000-000000000003','COMPRA','202605','01','F004','00012344','2026-05-12','2026-06-11','20508341697','Ferretería Industrial Lima E.I.R.L.',     847.46, 152.54, 1000.00,'PEN', 0.00,'1','PENDIENTE'),

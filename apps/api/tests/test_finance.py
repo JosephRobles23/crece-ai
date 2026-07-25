@@ -51,7 +51,7 @@ MOCK_COMPROBANTES = [
         "fecha_emision": "2026-06-03",
         "fecha_vcto": "2026-06-15",
         "total": 8000.0,
-        "estado_krece": "PENDIENTE"
+        "estado_tesorito": "PENDIENTE"
     },
     {
         "id": "comp-2",
@@ -64,7 +64,7 @@ MOCK_COMPROBANTES = [
         "fecha_emision": "2026-06-04",
         "fecha_vcto": "2026-06-20",
         "total": 12000.0,
-        "estado_krece": "SUGERIDO"
+        "estado_tesorito": "SUGERIDO"
     }
 ]
 
@@ -184,7 +184,7 @@ def test_get_aging_buckets(mock_db_helpers):
             "origen": "VENTA",
             "fecha_vcto": (today - datetime.timedelta(days=10)).isoformat(),
             "total": 1000.0,
-            "estado_krece": "PENDIENTE"
+            "estado_tesorito": "PENDIENTE"
         },
         # Bucket 0-30: future due (retraso <= 0)
         {
@@ -193,7 +193,7 @@ def test_get_aging_buckets(mock_db_helpers):
             "origen": "VENTA",
             "fecha_vcto": (today + datetime.timedelta(days=5)).isoformat(),
             "total": 1500.0,
-            "estado_krece": "SUGERIDO"
+            "estado_tesorito": "SUGERIDO"
         },
         # Bucket 31-60: 31 to 60 days overdue
         {
@@ -202,7 +202,7 @@ def test_get_aging_buckets(mock_db_helpers):
             "origen": "VENTA",
             "fecha_vcto": (today - datetime.timedelta(days=45)).isoformat(),
             "total": 2000.0,
-            "estado_krece": "PENDIENTE"
+            "estado_tesorito": "PENDIENTE"
         },
         # Bucket 61-90: 61 to 90 days overdue
         {
@@ -211,7 +211,7 @@ def test_get_aging_buckets(mock_db_helpers):
             "origen": "VENTA",
             "fecha_vcto": (today - datetime.timedelta(days=75)).isoformat(),
             "total": 3000.0,
-            "estado_krece": "SUGERIDO"
+            "estado_tesorito": "SUGERIDO"
         },
         # Bucket 90+: > 90 days overdue
         {
@@ -220,7 +220,7 @@ def test_get_aging_buckets(mock_db_helpers):
             "origen": "VENTA",
             "fecha_vcto": (today - datetime.timedelta(days=120)).isoformat(),
             "total": 4000.0,
-            "estado_krece": "PENDIENTE"
+            "estado_tesorito": "PENDIENTE"
         },
         # Ignore purchase invoices
         {
@@ -229,7 +229,7 @@ def test_get_aging_buckets(mock_db_helpers):
             "origen": "COMPRA",
             "fecha_vcto": (today - datetime.timedelta(days=10)).isoformat(),
             "total": 5000.0,
-            "estado_krece": "PENDIENTE"
+            "estado_tesorito": "PENDIENTE"
         },
         # Ignore CONCILIADO invoices
         {
@@ -238,7 +238,7 @@ def test_get_aging_buckets(mock_db_helpers):
             "origen": "VENTA",
             "fecha_vcto": (today - datetime.timedelta(days=10)).isoformat(),
             "total": 6000.0,
-            "estado_krece": "CONCILIADO"
+            "estado_tesorito": "CONCILIADO"
         }
     ]
     
@@ -280,7 +280,7 @@ def test_get_aging_partial_payments(mock_db_helpers):
             "origen": "VENTA",
             "fecha_vcto": (today - datetime.timedelta(days=15)).isoformat(),
             "total": 5000.0,
-            "estado_krece": "PENDIENTE"
+            "estado_tesorito": "PENDIENTE"
         }
     ]
     

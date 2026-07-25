@@ -71,7 +71,7 @@ export const ALLOWED_COLUMNS: Readonly<Record<string, ReadonlySet<string>>> = {
     "id", "origen", "periodo", "tipo_cp", "serie", "numero",
     "fecha_emision", "fecha_vcto", "ruc_contraparte",
     "razon_social_contraparte", "base_imponible", "igv",
-    "total", "moneda", "estado_krece", "estado_sunat",
+    "total", "moneda", "estado_tesorito", "estado_sunat",
     "clasif_bienes_serv", "detraccion_pct", "created_at",
   ]),
   bank_movements: new Set([

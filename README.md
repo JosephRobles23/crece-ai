@@ -616,14 +616,14 @@ erDiagram
 | `profiles` | Perfiles ligados a Supabase Auth. | `role` (BASIC/ADMIN/SUPER_ADMIN) |
 | `sunat_credentials` | Credenciales SOL **cifradas** por tenant. | `*_enc`, `last_synced_at` |
 | `contactables` | Clientes y proveedores. | `estado_sunat`, `condicion_sunat`, `pago_score` (semáforo) |
-| `comprobantes` | Modelado sobre el TXT SIRE. | `origen` (VENTA/COMPRA), `estado_krece`, `detraccion_pct`, `total` |
+| `comprobantes` | Modelado sobre el TXT SIRE. | `origen` (VENTA/COMPRA), `estado_tesorito`, `detraccion_pct`, `total` |
 | `bank_movements` | Movimientos bancarios (subida manual). | `glosa`, `direccion` (ABONO/CARGO), `area` |
 | `reconciliations` / `reconciliation_lines` | Conciliación 1 comprobante ↔ N movimientos. | `score`, `estado`, `aprobado_por`, `rol` (PAGO_NETO/DETRACCION) |
 | `cash_flow_entries` / `cash_flow_alerts` | Flujo de caja proyectado vs real + alertas. | `entry_type` (PROJECTED/ACTUAL), `alert_type` |
 | `chat_messages` | Historial del agente por conversación. | `conversation_id`, `tool_calls` |
 | `memory_embeddings` | Memoria semántica (RAG) con pgvector. | `embedding vector(1536)`, índice `ivfflat` |
 
-> El nombre de columna `estado_krece` y los prefijos de almacenamiento `krece-` se conservan intencionalmente (historia del proyecto); no se renombran.
+> El nombre de columna `estado_tesorito` y los prefijos de almacenamiento `krece-` se conservan intencionalmente (historia del proyecto); no se renombran.
 
 ---
 

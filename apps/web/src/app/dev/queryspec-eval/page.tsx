@@ -132,9 +132,9 @@ function pctFg(count: number): string {
 
 /** A few realistic rows so the optional end-to-end smoke has something to read. */
 const SAMPLE_COMPROBANTES: OfflineRow[] = [
-  { id: "c1", periodo: "202606", tipo_cp: "01", ruc_contraparte: "20512345678", razon_social_contraparte: "Proveedor A SAC", base_imponible: 1000, igv: 180, total: 1180, moneda: "PEN", estado_krece: "PENDIENTE", fecha_emision: "2026-06-05" },
-  { id: "c2", periodo: "202606", tipo_cp: "01", ruc_contraparte: "20512345678", razon_social_contraparte: "Proveedor A SAC", base_imponible: 2000, igv: 360, total: 2360, moneda: "PEN", estado_krece: "PENDIENTE", fecha_emision: "2026-06-10" },
-  { id: "c3", periodo: "202606", tipo_cp: "01", ruc_contraparte: "20698765432", razon_social_contraparte: "Proveedor B EIRL", base_imponible: 500, igv: 90, total: 590, moneda: "PEN", estado_krece: "SUGERIDO", fecha_emision: "2026-06-12" },
+  { id: "c1", periodo: "202606", tipo_cp: "01", ruc_contraparte: "20512345678", razon_social_contraparte: "Proveedor A SAC", base_imponible: 1000, igv: 180, total: 1180, moneda: "PEN", estado_tesorito: "PENDIENTE", fecha_emision: "2026-06-05" },
+  { id: "c2", periodo: "202606", tipo_cp: "01", ruc_contraparte: "20512345678", razon_social_contraparte: "Proveedor A SAC", base_imponible: 2000, igv: 360, total: 2360, moneda: "PEN", estado_tesorito: "PENDIENTE", fecha_emision: "2026-06-10" },
+  { id: "c3", periodo: "202606", tipo_cp: "01", ruc_contraparte: "20698765432", razon_social_contraparte: "Proveedor B EIRL", base_imponible: 500, igv: 90, total: 590, moneda: "PEN", estado_tesorito: "SUGERIDO", fecha_emision: "2026-06-12" },
 ];
 
 type Phase = "idle" | "loading" | "running" | "done" | "error";

@@ -814,7 +814,7 @@
             "type": "number",
             "title": "Total"
           },
-          "estado_krece": {
+          "estado_tesorito": {
             "type": "string",
             "title": "Estado Crece"
           }
@@ -828,7 +828,7 @@
           "numero",
           "fecha_emision",
           "total",
-          "estado_krece"
+          "estado_tesorito"
         ],
         "title": "ComprobanteOut"
       },

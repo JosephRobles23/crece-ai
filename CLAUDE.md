@@ -15,7 +15,7 @@ Every new endpoint MUST resolve tenant context from the JWT via the FastAPI midd
 Exceptions: health checks, auth callbacks.
 
 ### Human approval (conciliation only)
-NEVER set `estado_krece = 'CONCILIADO'` without explicit human confirmation. The reconciliation engine produces a confidence score and marks matches as `SUGERIDO`. Only a human action transitions to `CONCILIADO`. This is the product's core trust guarantee.
+NEVER set `estado_tesorito = 'CONCILIADO'` without explicit human confirmation. The reconciliation engine produces a confidence score and marks matches as `SUGERIDO`. Only a human action transitions to `CONCILIADO`. This is the product's core trust guarantee.
 Other AI-suggested fields (classification, area routing, sustentation) MAY use automatic defaults with user override.
 
 ### Read-only SUNAT (MVP)

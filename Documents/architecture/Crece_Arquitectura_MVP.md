@@ -751,11 +751,11 @@ create table comprobantes (
   clasif_bienes_serv text,          -- clasificación contable (la IA la sugiere)
   detraccion_pct numeric(5,2),
   estado_sunat text,                -- estadoCp
-  estado_krece text default 'NO_VALIDADO', -- NO_VALIDADO|SUSTENTADO|PENDIENTE|SUGERIDO|CONCILIADO|VENCIDO|ANOMALIA
+  estado_tesorito text default 'NO_VALIDADO', -- NO_VALIDADO|SUSTENTADO|PENDIENTE|SUGERIDO|CONCILIADO|VENCIDO|ANOMALIA
   created_at timestamptz default now()
 );
-create index on comprobantes (tenant_id, estado_krece);
-create index on comprobantes (tenant_id, fecha_vcto) where estado_krece <> 'CONCILIADO';
+create index on comprobantes (tenant_id, estado_tesorito);
+create index on comprobantes (tenant_id, fecha_vcto) where estado_tesorito <> 'CONCILIADO';
 
 -- Movimientos bancarios (subida manual)
 create table bank_movements (

@@ -65,7 +65,7 @@ async def run_reconciliation(
         sb.table("comprobantes")
         .select("*")
         .eq("tenant_id", tenant.tenant_id)
-        .in_("estado_krece", ["PENDIENTE", "VENCIDO"])
+        .in_("estado_tesorito", ["PENDIENTE", "VENCIDO"])
     )
     if req.periodo:
         cp_query = cp_query.eq("periodo", req.periodo)
@@ -125,7 +125,7 @@ async def run_reconciliation(
         sb.table("reconciliation_lines").insert(lines).execute()
 
         # Update comprobante state
-        sb.table("comprobantes").update({"estado_krece": "SUGERIDO"}).eq("id", cp["id"]).execute()
+        sb.table("comprobantes").update({"estado_tesorito": "SUGERIDO"}).eq("id", cp["id"]).execute()
 
         matches_found += 1
 
@@ -248,7 +248,7 @@ async def _do_approve(reconciliation_id: str, tenant: TenantContext) -> None:
         "aprobado_at": now,
     }).eq("id", reconciliation_id).execute()
 
-    sb.table("comprobantes").update({"estado_krece": "CONCILIADO"}).eq(
+    sb.table("comprobantes").update({"estado_tesorito": "CONCILIADO"}).eq(
         "id", rec["comprobante_id"]
     ).execute()
 
@@ -275,7 +275,7 @@ async def _do_reject(reconciliation_id: str, tenant: TenantContext) -> None:
         raise HTTPException(409, f"Cannot reject — current state is {rec['estado']}")
 
     sb.table("reconciliations").update({"estado": "RECHAZADO"}).eq("id", reconciliation_id).execute()
-    sb.table("comprobantes").update({"estado_krece": "PENDIENTE"}).eq(
+    sb.table("comprobantes").update({"estado_tesorito": "PENDIENTE"}).eq(
         "id", rec["comprobante_id"]
     ).execute()
 
