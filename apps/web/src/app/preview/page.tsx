@@ -13,7 +13,7 @@ import {
 export default function PreviewPage() {
   return (
     <div className="min-h-screen bg-[var(--ivory)] p-8">
-      <h1 className="mb-8 text-4xl font-bold">Design System Krece</h1>
+      <h1 className="mb-8 text-4xl font-bold">Design System Crece</h1>
 
       {/* Buttons */}
       <section className="mb-12">
@@ -86,9 +86,9 @@ export default function PreviewPage() {
                 logo={
                   <div className="flex items-center gap-2">
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--lime)] font-bold text-[var(--olive)]">
-                      T
+                      C
                     </span>
-                    <span className="font-semibold text-[var(--olive)]">Krece</span>
+                    <span className="font-semibold text-[var(--olive)]">Crece</span>
                   </div>
                 }
                 nav={

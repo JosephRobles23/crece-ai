@@ -81,7 +81,7 @@ const DEFAULT_SUGGESTIONS = [
   "Sincroniza mis comprobantes de ventas de SUNAT",
 ];
 
-function KreceLogo({ size = 32 }: { size?: number }) {
+function CreceLogo({ size = 32 }: { size?: number }) {
   return (
     <img
       src="/logo.png"
@@ -120,7 +120,7 @@ function TypingIndicator() {
     <Message from="assistant">
       <div className="flex gap-2.5">
         <div className="shrink-0 mt-0.5">
-          <KreceLogo size={28} />
+          <CreceLogo size={28} />
         </div>
         <MessageContent className="text-[0.9rem] leading-relaxed text-[var(--foreground)]">
           <div className="flex items-center gap-1.5 py-2">
@@ -153,7 +153,7 @@ function ChatMessage({ message, isStreaming }: { message: UIMessage; isStreaming
     <Message from="assistant">
       <div className="flex gap-2.5">
         <div className="shrink-0 mt-0.5">
-          <KreceLogo size={28} />
+          <CreceLogo size={28} />
         </div>
         <MessageContent className="text-[0.9rem] leading-relaxed text-[var(--foreground)]">
           {message.parts.map((part, i) => {
@@ -263,7 +263,7 @@ function ConversationDrawer({
       <SheetContent side="left" className="w-80 sm:max-w-sm bg-[var(--background)] border-r border-[var(--border)] z-[60]">
         <SheetHeader>
           <SheetTitle>Conversaciones</SheetTitle>
-          <SheetDescription>Tu historial de chat con Krece</SheetDescription>
+          <SheetDescription>Tu historial de chat con Crece</SheetDescription>
         </SheetHeader>
         <div className="flex flex-col gap-1 px-4 pb-4 overflow-y-auto flex-1">
           <button
@@ -483,7 +483,7 @@ export default function AsistentePage() {
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
           </svg>
         </button>
-        <KreceLogo size={24} />
+        <CreceLogo size={24} />
         <div className="flex-1">
           <p className="text-xs text-[var(--muted-foreground)]">
             Tu asistente financiero. Preguntame sobre flujo de caja, conciliación bancaria o facturación SUNAT.
@@ -507,9 +507,9 @@ export default function AsistentePage() {
             {messages.length === 0 && !initialLoading ? (
               <div className="flex h-full flex-col items-center justify-center px-6">
                 <div className="flex flex-col items-center gap-5 text-center">
-                  <KreceLogo size={56} />
+                  <CreceLogo size={56} />
                   <div>
-                    <h2 className="text-xl font-semibold text-[var(--foreground)]">Hola, soy Krece</h2>
+                    <h2 className="text-xl font-semibold text-[var(--foreground)]">Hola, soy Crece</h2>
                     <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-[var(--muted-foreground)]">
                       Tu asistente financiero. Preguntame sobre flujo de caja, conciliación bancaria o facturación SUNAT.
                     </p>
@@ -572,7 +572,7 @@ export default function AsistentePage() {
 
           <PromptInput onSubmit={handleSubmit}>
             <PromptInputTextarea
-              placeholder={isStreaming ? "Krece está respondiendo..." : "Pregunta sobre tus finanzas..."}
+              placeholder={isStreaming ? "Crece está respondiendo..." : "Pregunta sobre tus finanzas..."}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               className="min-h-[44px] max-h-[120px] text-[0.9rem] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]/60"

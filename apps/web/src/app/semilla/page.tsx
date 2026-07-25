@@ -18,8 +18,8 @@ import {
 } from "lucide-react";
 import { Card, Button } from "@krece/ui";
 
-// Inline Krece Logo
-function KreceLogo({ size = 32 }: { size?: number }) {
+// Inline Crece Logo
+function CreceLogo({ size = 32 }: { size?: number }) {
   return (
     <img
       src="/logo.png"
@@ -48,7 +48,7 @@ export default function SemillaPlatformPage() {
 
   // Chat Mock States
   const [chatMessages, setChatMessages] = useState<Array<{ sender: "bot" | "user"; text: string }>>([
-    { sender: "bot", text: "¡Hola! Soy Krece. 🪙 En tu Plan Semilla puedo guiarte a ordenar tus ingresos informales y enseñarte cómo tramitar tu RUC 10 gratis para no perder más dinero. ¿Qué te gustaría saber hoy?" }
+    { sender: "bot", text: "¡Hola! Soy Crece. 🪙 En tu Plan Semilla puedo guiarte a ordenar tus ingresos informales y enseñarte cómo tramitar tu RUC 10 gratis para no perder más dinero. ¿Qué te gustaría saber hoy?" }
   ]);
 
   // Receipt mock upload list
@@ -124,7 +124,7 @@ export default function SemillaPlatformPage() {
 
         {/* Logo */}
         <div className="flex items-center space-x-2.5 px-2 py-1 select-none">
-          <KreceLogo size={32} />
+          <CreceLogo size={32} />
           <span className="font-extrabold text-xl tracking-tight text-[var(--olive)] font-serif">
             Cre<span className="text-[#FF5733]">ce</span>
           </span>
@@ -256,7 +256,7 @@ export default function SemillaPlatformPage() {
         style={{ gap: 8, borderRadius: 12, padding: "8px 16px", fontSize: 13.5, fontWeight: 600 }}
       >
         <MessageSquare className="w-4 h-4 text-[var(--lime)]" />
-        <span className="hidden sm:inline">Preguntar a Krece</span>
+        <span className="hidden sm:inline">Preguntar a Crece</span>
       </button>
     </div>
   );
@@ -297,11 +297,11 @@ export default function SemillaPlatformPage() {
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center bg-white p-6 rounded-2xl border border-[var(--border)] shadow-[0_4px_20px_rgba(0,0,0,0.01)]">
             <div className="flex items-center space-x-3.5">
               <div className="p-2.5 bg-[#1DA85A] rounded-xl text-white">
-                <KreceLogo size={32} />
+                <CreceLogo size={32} />
               </div>
               <div>
                 <h1 className="font-serif text-3xl font-bold text-[var(--olive)]">
-                  Krece Semilla 🌱
+                  Crece Semilla 🌱
                 </h1>
                 <p className="text-xs text-[var(--olive-light)]">
                   Ordena tu plata y aprende las reglas del juego financiero sin costo.

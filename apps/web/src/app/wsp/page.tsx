@@ -15,8 +15,8 @@ import {
   Image as ImageIcon
 } from "lucide-react";
 
-// Krece Logo (inline SVG matching assistant page styling)
-function KreceLogo({ size = 38 }: { size?: number }) {
+// Crece Logo (inline SVG matching assistant page styling)
+function CreceLogo({ size = 38 }: { size?: number }) {
   return (
     <img
       src="/logo.png"
@@ -89,7 +89,7 @@ export default function WhatsAppPage() {
     {
       id: "1",
       sender: "bot",
-      text: "¡Hola! Soy Krece, tu bot de gestión financiera. 🪙🤖\n\n¿Qué tipo de transacción deseas registrar hoy?",
+      text: "¡Hola! Soy Crece, tu bot de gestión financiera. 🪙🤖\n\n¿Qué tipo de transacción deseas registrar hoy?",
       time: "09:13",
       options: ["Ingreso (Recibir un pago) 📈", "Egreso (Realizar un pago) 📉"],
     }
@@ -234,13 +234,13 @@ export default function WhatsAppPage() {
             <ArrowLeft className="w-5 h-5" />
           </button>
           
-          {/* Krece Circle Avatar */}
+          {/* Crece Circle Avatar */}
           <div className="w-10 h-10 rounded-full bg-[#1DA85A] flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
-            <KreceLogo size={40} />
+            <CreceLogo size={40} />
           </div>
           
           <div className="flex flex-col">
-            <span className="font-semibold text-[15px] md:text-[16px] leading-tight">Krece Bot</span>
+            <span className="font-semibold text-[15px] md:text-[16px] leading-tight">Crece Bot</span>
             <span className="text-[11px] md:text-[12px] opacity-90 leading-tight flex items-center">
               <span className="inline-block w-2 h-2 rounded-full bg-[#53bdeb] mr-1.5 animate-pulse"></span>
               en línea
@@ -389,7 +389,7 @@ export default function WhatsAppPage() {
         {isTyping && (
           <div className="flex flex-col self-start max-w-[85%] md:max-w-[60%]">
             <div className="bg-white text-gray-800 p-3 rounded-lg rounded-tl-none shadow-sm flex items-center space-x-2">
-              <span className="text-xs text-gray-500 italic">Krece está escribiendo</span>
+              <span className="text-xs text-gray-500 italic">Crece está escribiendo</span>
               <div className="flex space-x-1">
                 <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }}></span>
                 <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }}></span>

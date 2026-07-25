@@ -40,7 +40,7 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
-const WHATSAPP_URL = "https://wa.me/51944978377?text=Hola%20Matthew%2C%20me%20interesa%20Krece.%20%C2%BFPuedes%20darme%20m%C3%A1s%20informaci%C3%B3n%3F";
+const WHATSAPP_URL = "https://wa.me/51944978377?text=Hola%20Matthew%2C%20me%20interesa%20Crece.%20%C2%BFPuedes%20darme%20m%C3%A1s%20informaci%C3%B3n%3F";
 
 type Feature = { text: string; included: true } | { text: string; included: false; nudge?: string };
 
@@ -145,7 +145,7 @@ const features = [
     ),
     title: "Conciliacion automatica",
     description:
-      "Cruza tus comprobantes de SUNAT con los movimientos del banco. Krece sugiere los matches y tu apruebas con un click.",
+      "Cruza tus comprobantes de SUNAT con los movimientos del banco. Crece sugiere los matches y tu apruebas con un click.",
   },
   {
     icon: (
@@ -155,7 +155,7 @@ const features = [
     ),
     title: "Asistente con IA",
     description:
-      "Preguntale a Krece como va tu caja, quien te debe, o pidele un reporte. Responde en lenguaje natural, sin menus complicados.",
+      "Preguntale a Crece como va tu caja, quien te debe, o pidele un reporte. Responde en lenguaje natural, sin menus complicados.",
   },
   {
     icon: (
@@ -181,9 +181,9 @@ const features = [
 ];
 
 const steps = [
-  { number: "1", title: "Conecta tu SUNAT", description: "Ingresa tu Clave SOL y Krece sincroniza automaticamente tus comprobantes de venta y compra." },
-  { number: "2", title: "Sube tu estado de cuenta", description: "Arrastra el PDF o Excel de tu banco. Krece parsea los movimientos automaticamente." },
-  { number: "3", title: "Aprueba las sugerencias", description: "Revisa los matches que Krece propone y confirma con un click. Tu tienes el control." },
+  { number: "1", title: "Conecta tu SUNAT", description: "Ingresa tu Clave SOL y Crece sincroniza automaticamente tus comprobantes de venta y compra." },
+  { number: "2", title: "Sube tu estado de cuenta", description: "Arrastra el PDF o Excel de tu banco. Crece parsea los movimientos automaticamente." },
+  { number: "3", title: "Aprueba las sugerencias", description: "Revisa los matches que Crece propone y confirma con un click. Tu tienes el control." },
 ];
 
 export function LandingPage() {
@@ -235,7 +235,7 @@ export function LandingPage() {
           Deja de perseguir facturas.
           <br />
           <span className="text-[var(--olive-mid)]">
-            Krece concilia por ti.
+            Crece concilia por ti.
           </span>
         </h1>
 
@@ -271,7 +271,7 @@ export function LandingPage() {
             Todo lo que tu contador hace en Excel, automatizado
           </h2>
           <p className="mx-auto mb-14 max-w-xl text-center text-[var(--olive-mid)]">
-            Krece lee tus datos de SUNAT, los cruza con tu banco y te da
+            Crece lee tus datos de SUNAT, los cruza con tu banco y te da
             visibilidad financiera en tiempo real.
           </p>
 
@@ -303,7 +303,7 @@ export function LandingPage() {
             Tres pasos. Cero Excel.
           </h2>
           <p className="mx-auto mb-14 max-w-xl text-center text-[var(--olive-mid)]">
-            Conecta, sube y aprueba. Krece hace el trabajo pesado.
+            Conecta, sube y aprueba. Crece hace el trabajo pesado.
           </p>
 
           <div className="flex flex-col gap-8">
@@ -493,7 +493,7 @@ export function LandingPage() {
             Deja de adivinar cuanto tienes. Empieza a saberlo.
           </h2>
           <p className="mb-8 text-[var(--olive-light)]">
-            Prueba Krece gratis y descubre cuanto tiempo le devuelves a tu
+            Prueba Crece gratis y descubre cuanto tiempo le devuelves a tu
             negocio.
           </p>
           <Link
@@ -510,7 +510,7 @@ export function LandingPage() {
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 sm:flex-row">
           <Logo size="sm" />
           <p className="text-xs text-[var(--olive-light)]">
-            &copy; 2026 Krece. Hecho en Peru.
+            &copy; 2026 Crece. Hecho en Peru.
           </p>
         </div>
       </footer>

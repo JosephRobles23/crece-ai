@@ -3,7 +3,7 @@ import "@krece/ui/globals.css";
 import { AuthProvider } from "@/lib/auth-context";
 
 export const metadata: Metadata = {
-  title: "Krece",
+  title: "Crece",
   description: "SaaS de gestión financiera para PYMEs peruanas",
   icons: {
     icon: "/favicon.png",
