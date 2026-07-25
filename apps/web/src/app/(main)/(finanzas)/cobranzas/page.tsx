@@ -33,16 +33,16 @@ const mockClientes: ClienteDeudor[] = [
     id: "cl1", nombre: "CIA MINERA PODEROSA SA", ruc: "20137025354", email: "",
     ejecutivo: "Matthew Zegarra",
     comprobantes: [
-      { id: "p1",  serie: "F001", numero: "001366", fechaEmision: "2026-06-05", fechaVencimiento: "2026-06-20", importe: 65623.91,  moneda: "PEN", diasVencido: 7 },
-      { id: "p2",  serie: "F001", numero: "001365", fechaEmision: "2026-06-03", fechaVencimiento: "2026-06-18", importe: 204037.31, moneda: "PEN", diasVencido: 9 },
-      { id: "p3",  serie: "F001", numero: "001362", fechaEmision: "2026-06-03", fechaVencimiento: "2026-06-18", importe: 204037.31, moneda: "PEN", diasVencido: 9 },
-      { id: "p4",  serie: "F001", numero: "001363", fechaEmision: "2026-06-03", fechaVencimiento: "2026-06-18", importe: 121416.15, moneda: "PEN", diasVencido: 9 },
-      { id: "p5",  serie: "F001", numero: "001364", fechaEmision: "2026-06-03", fechaVencimiento: "2026-06-18", importe: 43461.62,  moneda: "PEN", diasVencido: 9 },
-      { id: "p6",  serie: "F001", numero: "001360", fechaEmision: "2026-05-28", fechaVencimiento: "2026-06-12", importe: 10293.76,  moneda: "PEN", diasVencido: 15 },
-      { id: "p7",  serie: "F001", numero: "001355", fechaEmision: "2026-05-26", fechaVencimiento: "2026-06-25", importe: 36541.30,  moneda: "PEN", diasVencido: 2 },
-      { id: "p8",  serie: "F001", numero: "001356", fechaEmision: "2026-05-26", fechaVencimiento: "2026-06-25", importe: 14761.80,  moneda: "PEN", diasVencido: 2 },
-      { id: "p9",  serie: "F001", numero: "001357", fechaEmision: "2026-05-26", fechaVencimiento: "2026-06-25", importe: 22457.76,  moneda: "PEN", diasVencido: 2 },
-      { id: "p10", serie: "F001", numero: "001358", fechaEmision: "2026-05-26", fechaVencimiento: "2026-06-10", importe: 26304.94,  moneda: "PEN", diasVencido: 17 },
+      { id: "p1", serie: "F001", numero: "001366", fechaEmision: "2026-06-05", fechaVencimiento: "2026-06-20", importe: 65623.91, moneda: "PEN", diasVencido: 7 },
+      { id: "p2", serie: "F001", numero: "001365", fechaEmision: "2026-06-03", fechaVencimiento: "2026-06-18", importe: 204037.31, moneda: "PEN", diasVencido: 9 },
+      { id: "p3", serie: "F001", numero: "001362", fechaEmision: "2026-06-03", fechaVencimiento: "2026-06-18", importe: 204037.31, moneda: "PEN", diasVencido: 9 },
+      { id: "p4", serie: "F001", numero: "001363", fechaEmision: "2026-06-03", fechaVencimiento: "2026-06-18", importe: 121416.15, moneda: "PEN", diasVencido: 9 },
+      { id: "p5", serie: "F001", numero: "001364", fechaEmision: "2026-06-03", fechaVencimiento: "2026-06-18", importe: 43461.62, moneda: "PEN", diasVencido: 9 },
+      { id: "p6", serie: "F001", numero: "001360", fechaEmision: "2026-05-28", fechaVencimiento: "2026-06-12", importe: 10293.76, moneda: "PEN", diasVencido: 15 },
+      { id: "p7", serie: "F001", numero: "001355", fechaEmision: "2026-05-26", fechaVencimiento: "2026-06-25", importe: 36541.30, moneda: "PEN", diasVencido: 2 },
+      { id: "p8", serie: "F001", numero: "001356", fechaEmision: "2026-05-26", fechaVencimiento: "2026-06-25", importe: 14761.80, moneda: "PEN", diasVencido: 2 },
+      { id: "p9", serie: "F001", numero: "001357", fechaEmision: "2026-05-26", fechaVencimiento: "2026-06-25", importe: 22457.76, moneda: "PEN", diasVencido: 2 },
+      { id: "p10", serie: "F001", numero: "001358", fechaEmision: "2026-05-26", fechaVencimiento: "2026-06-10", importe: 26304.94, moneda: "PEN", diasVencido: 17 },
     ],
   },
   {
@@ -63,8 +63,8 @@ const mockClientes: ClienteDeudor[] = [
     id: "cl4", nombre: "CONSTRUCTORA ANDINA EIRL", ruc: "20514444444", email: "",
     ejecutivo: "Matthew Zegarra",
     comprobantes: [
-      { id: "s1", serie: "F001", numero: "001246", fechaEmision: "2026-05-15", fechaVencimiento: "2026-06-14", importe: 3200.00,  moneda: "PEN", diasVencido: 13 },
-      { id: "s2", serie: "F001", numero: "001247", fechaEmision: "2026-06-01", fechaVencimiento: "2026-06-15", importe: 1800.00,  moneda: "PEN", diasVencido: 12 },
+      { id: "s1", serie: "F001", numero: "001246", fechaEmision: "2026-05-15", fechaVencimiento: "2026-06-14", importe: 3200.00, moneda: "PEN", diasVencido: 13 },
+      { id: "s2", serie: "F001", numero: "001247", fechaEmision: "2026-06-01", fechaVencimiento: "2026-06-15", importe: 1800.00, moneda: "PEN", diasVencido: 12 },
     ],
   },
 ];
@@ -140,9 +140,9 @@ function EmailPreview({
           <div className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)] overflow-hidden">
             {[
               { label: "Número de comprobante", value: `${comprobantes[0].serie}-${comprobantes[0].numero}` },
-              { label: "Fecha de emisión",      value: fmtD(comprobantes[0].fechaEmision) },
-              { label: "Fecha de vencimiento",  value: fmtD(comprobantes[0].fechaVencimiento) },
-              { label: "Monto",                 value: fmtM(comprobantes[0].importe, comprobantes[0].moneda), bold: true },
+              { label: "Fecha de emisión", value: fmtD(comprobantes[0].fechaEmision) },
+              { label: "Fecha de vencimiento", value: fmtD(comprobantes[0].fechaVencimiento) },
+              { label: "Monto", value: fmtM(comprobantes[0].importe, comprobantes[0].moneda), bold: true },
             ].map((r) => (
               <div key={r.label} className="flex items-center justify-between px-4 py-3">
                 <span className={`text-sm ${r.bold ? "font-semibold text-[var(--olive)]" : "text-[var(--olive-mid)]"}`}>{r.label}</span>
@@ -158,7 +158,7 @@ function EmailPreview({
 
         <div className="pt-3 border-t border-[var(--border)]">
           <span className="text-sm font-bold text-[var(--olive)]">
-            Tesor<span className="text-[#FF5733]">ito</span>
+            Cre<span className="text-[#FF5733]">ce</span>
           </span>
           <p className="text-[10px] text-[var(--olive-light)] mt-0.5">Plataforma financiera para PYMEs peruanas</p>
         </div>
@@ -174,7 +174,7 @@ function ModalNotificar({
   cliente: ClienteDeudor; empresa: string; emailDe: string;
   onClose: () => void; onEnviado: () => void;
 }) {
-  const [emailPara, setEmailPara]   = useState(cliente.email || "");
+  const [emailPara, setEmailPara] = useState(cliente.email || "");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(
     new Set(cliente.comprobantes.map((c) => c.id))
   );
@@ -457,13 +457,13 @@ export default function CobranzasPage() {
   const [toast, setToast] = useState<string | null>(null);
 
   /* Date filters */
-  const [emisionDesde,  setEmisionDesde]  = useState("");
-  const [emisionHasta,  setEmisionHasta]  = useState("");
-  const [vencDesde,     setVencDesde]     = useState("");
-  const [vencHasta,     setVencHasta]     = useState("");
+  const [emisionDesde, setEmisionDesde] = useState("");
+  const [emisionHasta, setEmisionHasta] = useState("");
+  const [vencDesde, setVencDesde] = useState("");
+  const [vencHasta, setVencHasta] = useState("");
 
   /* Dropdown filters */
-  const [filtroCliente,   setFiltroCliente]   = useState("");
+  const [filtroCliente, setFiltroCliente] = useState("");
   const [filtroEjecutivo, setFiltroEjecutivo] = useState("");
 
   const showToast = (msg: string) => {
@@ -473,8 +473,8 @@ export default function CobranzasPage() {
 
   /* KPIs */
   const allComp = mockClientes.flatMap((c) => c.comprobantes);
-  const montoS  = allComp.filter((c) => c.moneda === "PEN").reduce((a, c) => a + c.importe, 0);
-  const montoD  = allComp.filter((c) => c.moneda === "USD").reduce((a, c) => a + c.importe, 0);
+  const montoS = allComp.filter((c) => c.moneda === "PEN").reduce((a, c) => a + c.importe, 0);
+  const montoD = allComp.filter((c) => c.moneda === "USD").reduce((a, c) => a + c.importe, 0);
   const pendientes = mockClientes.reduce((a, c) => a + c.comprobantes.length, 0);
 
   /* Filtered clients */
@@ -484,12 +484,12 @@ export default function CobranzasPage() {
       if (filtroEjecutivo && c.ejecutivo !== filtroEjecutivo) return false;
       return true;
     }),
-  [filtroCliente, filtroEjecutivo]);
+    [filtroCliente, filtroEjecutivo]);
 
   /* Flat comprobantes for "Por comprobante" view */
   const todosComp = useMemo(() =>
     clientes.flatMap((c) => c.comprobantes.map((p) => ({ ...p, clienteNombre: c.nombre, clienteRuc: c.ruc }))),
-  [clientes]);
+    [clientes]);
 
   const ejecutivos = [...new Set(mockClientes.map((c) => c.ejecutivo).filter(Boolean))];
 
@@ -526,15 +526,14 @@ export default function CobranzasPage() {
       {/* View toggle */}
       <div className="flex gap-1 bg-[var(--ivory)] rounded-xl border border-[var(--border)] p-1 w-fit">
         {([
-          { key: "empresa",      label: "Por empresa",      icon: "▦" },
-          { key: "comprobante",  label: "Por comprobante",  icon: "≡" },
+          { key: "empresa", label: "Por empresa", icon: "▦" },
+          { key: "comprobante", label: "Por comprobante", icon: "≡" },
         ] as { key: "empresa" | "comprobante"; label: string; icon: string }[]).map((v) => (
           <button
             key={v.key}
             onClick={() => setVista(v.key)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition ${
-              vista === v.key ? "bg-[var(--olive)] text-[var(--ivory)] shadow" : "text-[var(--olive-mid)] hover:text-[var(--olive)]"
-            }`}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition ${vista === v.key ? "bg-[var(--olive)] text-[var(--ivory)] shadow" : "text-[var(--olive-mid)] hover:text-[var(--olive)]"
+              }`}
           >
             <span>{v.icon}</span> {v.label}
           </button>
@@ -544,11 +543,11 @@ export default function CobranzasPage() {
       {/* Date filters */}
       <div className="flex flex-wrap items-center gap-2">
         {[
-          { label: "Emisión desde",    val: emisionDesde,  set: setEmisionDesde },
-          { label: "Emisión hasta",    val: emisionHasta,  set: setEmisionHasta },
+          { label: "Emisión desde", val: emisionDesde, set: setEmisionDesde },
+          { label: "Emisión hasta", val: emisionHasta, set: setEmisionHasta },
           null,
-          { label: "Vencimiento desde", val: vencDesde,   set: setVencDesde },
-          { label: "Vencimiento hasta", val: vencHasta,    set: setVencHasta },
+          { label: "Vencimiento desde", val: vencDesde, set: setVencDesde },
+          { label: "Vencimiento hasta", val: vencHasta, set: setVencHasta },
         ].map((f, i) =>
           f === null ? (
             <span key={i} className="text-[var(--olive-light)] text-sm">→</span>

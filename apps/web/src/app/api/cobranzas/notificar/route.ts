@@ -103,7 +103,7 @@ function buildHtml(cliente: string, empresa: string, comprobantes: ComprobantePa
           <tr>
             <td style="padding:24px 32px;border-bottom:3px solid #4A5B3C;">
               <span style="font-size:22px;font-weight:800;color:#4A5B3C;letter-spacing:-0.03em;">
-                Tesor<span style="color:#FF5733;">ito</span>
+                Cre<span style="color:#FF5733;">ce</span>
               </span>
             </td>
           </tr>
@@ -134,7 +134,7 @@ function buildHtml(cliente: string, empresa: string, comprobantes: ComprobantePa
             <td style="padding:20px 32px;background:#F8F6EF;border-top:1px solid #E5E0D5;">
               <p style="margin:0;font-size:12px;color:#7A8B6F;">
                 Enviado con&nbsp;
-                <strong style="color:#4A5B3C;">Tesor<span style="color:#FF5733;">ito</span></strong>
+                <strong style="color:#4A5B3C;">Cre<span style="color:#FF5733;">ce</span></strong>
                 &nbsp;· Plataforma financiera para PYMEs peruanas
               </p>
             </td>

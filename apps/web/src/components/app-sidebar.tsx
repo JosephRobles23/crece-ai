@@ -193,21 +193,21 @@ export function AppSidebar({ onNavigate, onStartTour }: { onNavigate?: () => voi
         document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
       }
     });
-    signOut().catch(() => {});
+    signOut().catch(() => { });
     window.location.href = "/login";
   };
 
   const logo = (
     <Link href="/inicio" className="flex items-center" style={{ gap: 10 }} onClick={onNavigate}>
-      <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
-        <rect width="48" height="48" rx="16" fill="#1DA85A"/>
-        <rect x="9" y="11" width="30" height="6" rx="3" fill="white"/>
-        <rect x="21" y="17" width="6" height="20" rx="3" fill="white"/>
-        <path d="M37 8 L38.5 12 L42 13.5 L38.5 15 L37 19 L35.5 15 L32 13.5 L35.5 12 Z" fill="#FF5733"/>
-        <path d="M40 20 L40.8 22 L43 22.8 L40.8 23.6 L40 25.6 L39.2 23.6 L37 22.8 L39.2 22 Z" fill="#FF5733" opacity="0.6"/>
-      </svg>
+      <img
+        src="/logo.png"
+        alt="Crece Logo"
+        width={32}
+        height={32}
+        className="shrink-0 object-contain"
+      />
       <span style={{ fontFamily: '"Plus Jakarta Sans", sans-serif', fontWeight: 800, fontSize: 20, color: '#1DA85A', letterSpacing: '-0.03em' }}>
-        Tesor<span style={{ color: '#FF5733' }}>ito</span>
+        Cre<span style={{ color: '#FF5733' }}>ce</span>
       </span>
     </Link>
   );
@@ -235,11 +235,10 @@ export function AppSidebar({ onNavigate, onStartTour }: { onNavigate?: () => voi
                   id={`onboarding-nav-${item.href.slice(1)}`}
                   href={item.href}
                   onClick={onNavigate}
-                  className={`flex items-center transition-colors ${
-                    isActive
-                      ? "bg-[var(--olive)] text-[var(--ivory)]"
-                      : "text-[var(--olive-mid)] hover:bg-[var(--muted)]/40 hover:text-[var(--olive)]"
-                  }`}
+                  className={`flex items-center transition-colors ${isActive
+                    ? "bg-[var(--olive)] text-[var(--ivory)]"
+                    : "text-[var(--olive-mid)] hover:bg-[var(--muted)]/40 hover:text-[var(--olive)]"
+                    }`}
                   style={{
                     gap: 12,
                     padding: "9px 12px",

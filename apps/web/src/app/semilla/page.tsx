@@ -2,17 +2,17 @@
 
 import { useState, useMemo, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { 
-  Home, 
-  Wallet, 
-  Camera, 
-  BookOpen, 
-  MessageSquare, 
-  LogOut, 
-  Check, 
-  Lock, 
-  ChevronRight, 
-  TrendingUp, 
+import {
+  Home,
+  Wallet,
+  Camera,
+  BookOpen,
+  MessageSquare,
+  LogOut,
+  Check,
+  Lock,
+  ChevronRight,
+  TrendingUp,
   FileText,
   AlertTriangle
 } from "lucide-react";
@@ -21,13 +21,13 @@ import { Card, Button } from "@krece/ui";
 // Inline Krece Logo
 function KreceLogo({ size = 32 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="48" height="48" rx="16" fill="#1DA85A" />
-      <rect x="9" y="11" width="30" height="6" rx="3" fill="white" />
-      <rect x="21" y="17" width="6" height="20" rx="3" fill="white" />
-      <path d="M37 8 L38.5 12 L42 13.5 L38.5 15 L37 19 L35.5 15 L32 13.5 L35.5 12 Z" fill="#FF5733" />
-      <path d="M40 20 L40.8 22 L43 22.8 L40.8 23.6 L40 25.6 L39.2 23.6 L37 22.8 L39.2 22 Z" fill="#FF5733" opacity="0.6" />
-    </svg>
+    <img
+      src="/logo.png"
+      alt="Crece Logo"
+      width={size}
+      height={size}
+      className="object-contain"
+    />
   );
 }
 
@@ -45,12 +45,12 @@ export default function SemillaPlatformPage() {
   const [activeTab, setActiveTab] = useState<"inicio" | "finanzas" | "captura" | "aprender" | "chat">("inicio");
   const [monthlySales, setMonthlySales] = useState<number>(3500);
   const [selectedNode, setSelectedNode] = useState<number | null>(null);
-  
+
   // Chat Mock States
   const [chatMessages, setChatMessages] = useState<Array<{ sender: "bot" | "user"; text: string }>>([
     { sender: "bot", text: "¡Hola! Soy Krece. 🪙 En tu Plan Semilla puedo guiarte a ordenar tus ingresos informales y enseñarte cómo tramitar tu RUC 10 gratis para no perder más dinero. ¿Qué te gustaría saber hoy?" }
   ]);
-  
+
   // Receipt mock upload list
   const [capturedDocs, setCapturedDocs] = useState<CapturedDoc[]>([
     { id: "1", name: "Boleta #012 - Venta Ropa", amount: 150, date: "27/06/2026", type: "ingreso" },
@@ -121,12 +121,12 @@ export default function SemillaPlatformPage() {
   const customSidebar = (
     <div className="w-64 border-r border-[var(--border)] bg-[var(--ivory)] flex flex-col h-screen shrink-0 p-4 justify-between font-sans">
       <div className="space-y-6">
-        
+
         {/* Logo */}
         <div className="flex items-center space-x-2.5 px-2 py-1 select-none">
           <KreceLogo size={32} />
           <span className="font-extrabold text-xl tracking-tight text-[var(--olive)] font-serif">
-            Tesor<span className="text-[#FF5733]">ito</span>
+            Cre<span className="text-[#FF5733]">ce</span>
           </span>
         </div>
 
@@ -150,11 +150,10 @@ export default function SemillaPlatformPage() {
                   <button
                     key={item.id}
                     onClick={() => { setActiveTab(item.id as any); setSelectedNode(null); setSidebarOpen(false); }}
-                    className={`flex items-center space-x-3 w-full text-left px-3 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all border-none cursor-pointer ${
-                      active 
-                        ? "bg-[var(--olive)] text-[var(--ivory)]" 
-                        : "bg-transparent text-[var(--olive-mid)] hover:bg-[var(--muted)]/40 hover:text-[var(--olive)]"
-                    }`}
+                    className={`flex items-center space-x-3 w-full text-left px-3 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all border-none cursor-pointer ${active
+                      ? "bg-[var(--olive)] text-[var(--ivory)]"
+                      : "bg-transparent text-[var(--olive-mid)] hover:bg-[var(--muted)]/40 hover:text-[var(--olive)]"
+                      }`}
                   >
                     <Icon className="w-4.5 h-4.5 shrink-0" />
                     <span className="truncate">{item.label}</span>
@@ -264,7 +263,7 @@ export default function SemillaPlatformPage() {
 
   return (
     <div className="flex min-h-screen bg-[var(--ivory)] font-sans antialiased text-slate-800">
-      
+
       {/* Mobile backdrop */}
       {sidebarOpen && (
         <div
@@ -287,13 +286,13 @@ export default function SemillaPlatformPage() {
 
       {/* Main content pane */}
       <div className="flex min-w-0 flex-1 flex-col bg-[var(--ivory)] overflow-hidden">
-        
+
         {/* Render our custom TopBar */}
         {customTopbar}
-        
+
         {/* Platform Content Wrapper */}
         <div className="flex-1 overflow-y-auto p-4 md:p-7 space-y-6">
-          
+
           {/* Header Banner - Seed Plan Identity (Clean styling matching platform branding) */}
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center bg-white p-6 rounded-2xl border border-[var(--border)] shadow-[0_4px_20px_rgba(0,0,0,0.01)]">
             <div className="flex items-center space-x-3.5">
@@ -313,10 +312,10 @@ export default function SemillaPlatformPage() {
 
           {/* Grid Layout splits content for desktop views */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            
+
             {/* Left Column (5 spans) - Roadmap path, always visible to anchor gamification */}
             <div className="lg:col-span-5 space-y-6">
-              
+
               {/* Gamification progress tracker */}
               <Card className="p-5 border-[var(--border)] shadow-none">
                 <div className="flex justify-between items-center">
@@ -325,7 +324,7 @@ export default function SemillaPlatformPage() {
                     S/ 0/mes
                   </span>
                 </div>
-                
+
                 <div className="mt-4 flex items-center justify-between text-xs font-semibold text-[var(--olive-mid)]">
                   <span>Módulos completados</span>
                   <span className="text-green-600 font-bold">50% (2 de 4)</span>
@@ -344,7 +343,7 @@ export default function SemillaPlatformPage() {
 
               {/* Duolingo Winding Roadmap Board (uses brand green colors instead of orange) */}
               <Card className="p-6 border-[var(--border)] shadow-none flex flex-col items-center justify-center relative min-h-[380px] overflow-hidden bg-white">
-                
+
                 {/* Winding path SVG */}
                 <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
                   <svg width="100%" height="340" viewBox="0 0 200 340" fill="none" className="overflow-visible stroke-green-100">
@@ -354,10 +353,10 @@ export default function SemillaPlatformPage() {
 
                 {/* Path Nodes overlay */}
                 <div className="relative z-10 w-full h-[320px]">
-                  
+
                   {/* Node 1: El Diagnóstico (Completado) */}
                   <div className="absolute left-[85px] top-[10px] flex flex-col items-center">
-                    <button 
+                    <button
                       onClick={() => setSelectedNode(1)}
                       className="w-11 h-11 rounded-full bg-[#1DA85A] text-white flex items-center justify-center shadow-md border-2 border-white hover:scale-105 active:scale-95 transition-transform cursor-pointer"
                     >
@@ -370,7 +369,7 @@ export default function SemillaPlatformPage() {
 
                   {/* Node 2: Ordenar Plata (Completado) */}
                   <div className="absolute left-[135px] top-[95px] flex flex-col items-center">
-                    <button 
+                    <button
                       onClick={() => setSelectedNode(2)}
                       className="w-11 h-11 rounded-full bg-[#1DA85A] text-white flex items-center justify-center shadow-md border-2 border-white hover:scale-105 active:scale-95 transition-transform cursor-pointer"
                     >
@@ -385,7 +384,7 @@ export default function SemillaPlatformPage() {
                   <div className="absolute left-[40px] top-[180px] flex flex-col items-center">
                     <div className="relative">
                       <span className="absolute -inset-1 rounded-full bg-[#1DA85A]/30 animate-ping"></span>
-                      <button 
+                      <button
                         onClick={() => setSelectedNode(3)}
                         className="relative w-12 h-12 rounded-full bg-[#1DA85A] text-white flex items-center justify-center shadow-lg border-2 border-white hover:scale-105 active:scale-95 transition-transform cursor-pointer"
                       >
@@ -399,7 +398,7 @@ export default function SemillaPlatformPage() {
 
                   {/* Node 4: Obtener RUC (Bloqueado) */}
                   <div className="absolute left-[85px] top-[265px] flex flex-col items-center">
-                    <button 
+                    <button
                       onClick={() => setSelectedNode(4)}
                       className="w-10 h-10 rounded-full bg-slate-200 text-slate-400 flex items-center justify-center shadow border-2 border-white cursor-pointer"
                     >
@@ -429,14 +428,14 @@ export default function SemillaPlatformPage() {
                       </p>
                     </div>
                     <div className="flex gap-2">
-                      <button 
+                      <button
                         onClick={() => setSelectedNode(null)}
                         className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl font-bold text-xs cursor-pointer text-center border"
                       >
                         Cerrar
                       </button>
                       {selectedNode === 3 && (
-                        <button 
+                        <button
                           onClick={() => { setSelectedNode(null); setActiveTab("captura"); }}
                           className="flex-1 bg-[#1DA85A] hover:bg-green-700 text-white py-2.5 rounded-xl font-bold text-xs cursor-pointer text-center border-none"
                         >
@@ -444,7 +443,7 @@ export default function SemillaPlatformPage() {
                         </button>
                       )}
                       {selectedNode === 4 && (
-                        <button 
+                        <button
                           onClick={() => { setSelectedNode(null); setActiveTab("aprender"); }}
                           className="flex-1 bg-[#1DA85A] hover:bg-green-700 text-white py-2.5 rounded-xl font-bold text-xs cursor-pointer text-center border-none"
                         >
@@ -459,7 +458,7 @@ export default function SemillaPlatformPage() {
 
             {/* Right Column (7 spans) - Active Tab Content Pane */}
             <div className="lg:col-span-7 flex flex-col space-y-6">
-              
+
               {/* TAB 1: INICIO OVERVIEW */}
               {activeTab === "inicio" && (
                 <Card className="p-6 border-[var(--border)] shadow-none space-y-4">
@@ -468,9 +467,9 @@ export default function SemillaPlatformPage() {
                     ¡Bienvenido al Plan Semilla!
                   </h3>
                   <p className="text-xs leading-relaxed text-slate-600">
-                    El Plan Semilla está diseñado específicamente para emprendedores informales que desean dar el paso a la formalización sin dolores de cabeza. 
+                    El Plan Semilla está diseñado específicamente para emprendedores informales que desean dar el paso a la formalización sin dolores de cabeza.
                   </p>
-                  
+
                   <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
                     <h4 className="font-bold text-xs text-[var(--olive)]">¿Por qué completar esta ruta?</h4>
                     <ul className="text-xs space-y-2 text-slate-600 list-disc list-inside">
@@ -482,14 +481,14 @@ export default function SemillaPlatformPage() {
                   </div>
 
                   <div className="flex gap-3">
-                    <Button 
+                    <Button
                       variant="primary"
                       onClick={() => setActiveTab("aprender")}
                       className="flex-1"
                     >
                       Calcular Dinero Perdido
                     </Button>
-                    <Button 
+                    <Button
                       variant="secondary"
                       onClick={() => setActiveTab("captura")}
                       className="flex-1"
@@ -503,7 +502,7 @@ export default function SemillaPlatformPage() {
               {/* TAB 2: FINANZAS */}
               {activeTab === "finanzas" && (
                 <div className="space-y-6">
-                  
+
                   {/* Metric widgets */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="bg-white rounded-xl p-4 border border-[var(--border)] text-center">
@@ -565,13 +564,13 @@ export default function SemillaPlatformPage() {
               {/* TAB 3: CAPTURA */}
               {activeTab === "captura" && (
                 <div className="space-y-6">
-                  
+
                   {/* Upload panel */}
                   <Card className="p-5 border-[var(--border)] shadow-none space-y-4">
                     <h4 className="font-bold text-xs text-slate-500 uppercase tracking-wider">Subir nuevo comprobante (Mock)</h4>
-                    
+
                     <div className="space-y-3">
-                      <input 
+                      <input
                         type="text"
                         placeholder="Descripción del documento (ej. Compras de Hilo)"
                         value={simulatedDocName}
@@ -579,7 +578,7 @@ export default function SemillaPlatformPage() {
                         className="w-full h-11 border border-slate-200 rounded-lg px-3 text-xs bg-slate-50 outline-none focus:border-[var(--olive)]"
                       />
                       <div className="grid grid-cols-2 gap-3">
-                        <input 
+                        <input
                           type="number"
                           placeholder="Monto (S/)"
                           value={simulatedDocAmount}
@@ -597,7 +596,7 @@ export default function SemillaPlatformPage() {
                       </div>
                     </div>
 
-                    <Button 
+                    <Button
                       onClick={handleAddSimulatedDoc}
                       className="w-full"
                     >
@@ -645,20 +644,20 @@ export default function SemillaPlatformPage() {
               {/* TAB 4: APRENDER */}
               {activeTab === "aprender" && (
                 <div className="space-y-6">
-                  
+
                   {/* Dynamic Informal Loss Calculator */}
                   <Card className="p-5 border-[var(--border)] shadow-none space-y-4">
                     <div className="flex justify-between items-center border-b pb-2">
                       <h4 className="font-bold text-xs text-slate-500 uppercase tracking-wider">Calculadora de Pérdida Informal</h4>
                       <span className="bg-red-100 text-[var(--terracotta)] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">Pérdida de Dinero Estimada</span>
                     </div>
-                    
+
                     <div className="space-y-3">
                       <div className="flex justify-between items-center text-sm font-semibold">
                         <span className="text-slate-600">Ventas Mensuales Estimadas:</span>
                         <span className="text-[#1DA85A] font-extrabold text-base">S/ {monthlySales.toLocaleString("es-PE")}</span>
                       </div>
-                      <input 
+                      <input
                         type="range"
                         min="500"
                         max="15000"
@@ -712,18 +711,16 @@ export default function SemillaPlatformPage() {
                         const stepNum = idx + 1;
                         const isChecked = completedSteps[stepNum] || false;
                         return (
-                          <div 
-                            key={stepNum} 
+                          <div
+                            key={stepNum}
                             onClick={() => toggleStep(stepNum)}
-                            className={`flex items-start space-x-3 p-2.5 rounded-lg border transition-colors cursor-pointer ${
-                              isChecked 
-                                ? "bg-green-50/40 border-green-100 text-slate-500" 
-                                : "bg-slate-50/40 border-slate-200 hover:bg-slate-50 text-slate-700"
-                            }`}
+                            className={`flex items-start space-x-3 p-2.5 rounded-lg border transition-colors cursor-pointer ${isChecked
+                              ? "bg-green-50/40 border-green-100 text-slate-500"
+                              : "bg-slate-50/40 border-slate-200 hover:bg-slate-50 text-slate-700"
+                              }`}
                           >
-                            <div className={`w-5 h-5 rounded flex items-center justify-center shrink-0 border mt-0.5 transition-colors ${
-                              isChecked ? "bg-green-500 border-green-500 text-white" : "border-slate-300 bg-white"
-                            }`}>
+                            <div className={`w-5 h-5 rounded flex items-center justify-center shrink-0 border mt-0.5 transition-colors ${isChecked ? "bg-green-500 border-green-500 text-white" : "border-slate-300 bg-white"
+                              }`}>
                               {isChecked && <Check className="w-3.5 h-3.5" />}
                             </div>
                             <div className="text-[11.5px] leading-snug">
@@ -742,21 +739,20 @@ export default function SemillaPlatformPage() {
               {/* TAB 5: CHAT */}
               {activeTab === "chat" && (
                 <Card className="flex flex-col border-[var(--border)] shadow-none h-[480px] bg-slate-50 p-0 overflow-hidden">
-                  
+
                   {/* Chat messages */}
                   <div className="flex-1 overflow-y-auto p-4 space-y-3.5 flex flex-col bg-white">
                     {chatMessages.map((msg, idx) => {
                       const isBot = msg.sender === "bot";
                       return (
-                        <div 
-                          key={idx} 
+                        <div
+                          key={idx}
                           className={`flex flex-col ${isBot ? "self-start" : "self-end"} max-w-[85%]`}
                         >
-                          <div className={`p-3 rounded-2xl shadow-sm text-xs leading-relaxed ${
-                            isBot 
-                              ? "bg-slate-100 text-slate-700 rounded-tl-none border" 
-                              : "bg-[var(--olive)] text-[var(--ivory)] rounded-tr-none"
-                          }`}>
+                          <div className={`p-3 rounded-2xl shadow-sm text-xs leading-relaxed ${isBot
+                            ? "bg-slate-100 text-slate-700 rounded-tl-none border"
+                            : "bg-[var(--olive)] text-[var(--ivory)] rounded-tr-none"
+                            }`}>
                             <p className="whitespace-pre-line">{msg.text}</p>
                           </div>
                         </div>
@@ -768,9 +764,9 @@ export default function SemillaPlatformPage() {
                   <div className="p-3 bg-slate-50 border-t border-slate-200 space-y-2">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider pl-1 block">Consultas Rápidas:</span>
                     <div className="flex flex-col space-y-1.5">
-                      <button 
+                      <button
                         onClick={() => handleChatQuestion(
-                          "¿Qué es el Nuevo RUS?", 
+                          "¿Qué es el Nuevo RUS?",
                           "El Régimen Único Simplificado (Nuevo RUS) es ideal para pequeños negocios informales. Te permite pagar una cuota fija mensual de S/ 20 si tus ingresos no superan los S/ 5,000 al mes, y no estás obligado a declarar IGV anual ni presentar balances complejos."
                         )}
                         className="text-left bg-white hover:bg-slate-100 border border-slate-200 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-600 flex items-center justify-between cursor-pointer font-sans"
@@ -778,9 +774,9 @@ export default function SemillaPlatformPage() {
                         <span>📈 ¿Qué es el Nuevo RUS?</span>
                         <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
                       </button>
-                      <button 
+                      <button
                         onClick={() => handleChatQuestion(
-                          "¿Cómo saco mi clave SOL?", 
+                          "¿Cómo saco mi clave SOL?",
                           "Puedes obtener tu clave SOL descargando la app 'Personas SUNAT' en tu celular, seleccionando la opción para generar clave SOL por validación biométrica con tu DNI. Es totalmente gratuito y automático."
                         )}
                         className="text-left bg-white hover:bg-slate-100 border border-slate-200 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-600 flex items-center justify-between cursor-pointer font-sans"
@@ -788,9 +784,9 @@ export default function SemillaPlatformPage() {
                         <span>🔑 ¿Cómo saco mi clave SOL?</span>
                         <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
                       </button>
-                      <button 
+                      <button
                         onClick={() => handleChatQuestion(
-                          "¿Qué limites tiene el RUS?", 
+                          "¿Qué limites tiene el RUS?",
                           "El Nuevo RUS tiene un límite máximo de S/ 8,000 al mes (Categoría 2, pagando S/ 50 al mes). Si tus ingresos superan ese monto, deberás tributar en un régimen superior como el Régimen MYPE o el Régimen Especial (RER)."
                         )}
                         className="text-left bg-white hover:bg-slate-100 border border-slate-200 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-600 flex items-center justify-between cursor-pointer font-sans"
@@ -811,7 +807,7 @@ export default function SemillaPlatformPage() {
         </div>
 
       </div>
-      
+
     </div>
   );
 }
