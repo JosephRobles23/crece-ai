@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krece · Documentación de Módulos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lime:#E7FE7B; --lime-300:#D5F050; --lime-50:#F9FFDB; --lime-500:#9FB515;
+  --dark:#3F4633; --dark-2:#637051;
+  --beige:#D6CDC3; --gray:#D7E0D8; --light:#FBFAF7; --yellow:#FFFCD4;
+  --red:#C97B7B; --red-bg:#F6E4E2;
+  --white:#ffffff;
+  --line:#E4E7DD;
+  --shadow:0 1px 2px rgba(63,70,51,.04), 0 8px 24px rgba(63,70,51,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:var(--dark);background:var(--light);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{display:flex;align-items:flex-start;max-width:1280px;margin:0 auto}
+
+/* Sidebar */
+.side{position:sticky;top:0;height:100vh;width:264px;flex:0 0 264px;padding:26px 18px;overflow-y:auto;border-right:1px solid var(--line);background:var(--white)}
+.brand{font-family:'Fraunces',serif;font-weight:600;font-size:26px;letter-spacing:-.5px;display:flex;align-items:center;gap:9px;margin:2px 6px 4px}
+.brand .dot{width:30px;height:30px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:16px}
+.side .tag{font-size:11.5px;color:var(--dark-2);margin:0 6px 20px}
+.navgroup{font-size:11px;text-transform:uppercase;letter-spacing:.10em;color:var(--dark-2);margin:18px 8px 7px;font-weight:600}
+.side a.nav{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:14px;padding:8px 11px;border-radius:11px;color:var(--dark);font-weight:500}
+.side a.nav:hover{background:var(--lime-50)}
+.side a.nav .ic{width:18px;text-align:center;opacity:.85}
+
+/* Main */
+.main{flex:1;min-width:0;padding:40px 50px 90px}
+.hero{background:linear-gradient(135deg,var(--dark) 0%,#4a5340 100%);color:#fff;border-radius:28px;padding:42px 44px;position:relative;overflow:hidden}
+.hero .blob{position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:var(--lime);opacity:.16}
+.hero .blob2{position:absolute;right:80px;bottom:-90px;width:170px;height:170px;border-radius:50%;background:var(--lime);opacity:.10}
+.hero h1{font-family:'Fraunces',serif;font-weight:600;font-size:40px;margin:0 0 10px;letter-spacing:-.5px}
+.hero p{margin:0;max-width:640px;color:#E7EAE0;font-size:16px}
+.hero .pill{display:inline-block;background:var(--lime);color:var(--dark);font-weight:600;font-size:12.5px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.kpis{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.kpis .k{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 18px;min-width:120px}
+.kpis .k b{display:block;font-size:22px;font-family:'Fraunces',serif}
+.kpis .k span{font-size:12px;color:#cdd3c6}
+
+.lead{margin:30px 4px 8px;color:var(--dark-2);font-size:15px;max-width:760px}
+
+/* Module section */
+.module{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:30px 32px;margin:26px 0;box-shadow:var(--shadow);scroll-margin-top:18px}
+.mhead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.mhead .mi{width:46px;height:46px;border-radius:14px;background:var(--lime);display:grid;place-items:center;font-size:22px;flex:0 0 46px}
+.mhead h2{font-size:23px;margin:0;font-weight:700;letter-spacing:-.3px}
+.mhead .mkz{font-size:12px;color:var(--dark-2);font-weight:500}
+.crumb{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--lime-500);font-weight:700}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 6px}
+.why .c{background:var(--light);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.why .c h4{margin:0 0 5px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--dark-2)}
+.why .c p{margin:0;font-size:13.5px}
+.subnote{font-size:13.5px;color:var(--dark-2);margin:14px 0 0}
+.sub{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.sub h3{font-size:16px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.sub h3 .b{font-size:10.5px;background:var(--gray);color:var(--dark);padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+
+/* Widget */
+.widget{margin-top:18px;background:var(--light);border:1px solid var(--line);border-radius:18px;padding:18px;position:relative}
+.widget .wlabel{position:absolute;top:-10px;left:16px;background:var(--dark);color:var(--lime);font-size:10.5px;font-weight:600;padding:3px 11px;border-radius:999px;letter-spacing:.04em}
+.wbar{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+
+/* generic UI bits */
+.btn{font-family:inherit;font-weight:600;font-size:13px;border:none;border-radius:999px;padding:9px 16px;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--lime);color:var(--dark)}
+.btn-primary:hover{background:var(--lime-300)}
+.btn-ghost{background:transparent;border:1.4px solid var(--dark);color:var(--dark)}
+.btn-ghost:hover{background:var(--dark);color:#fff}
+.btn-sm{padding:6px 12px;font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px;border:1px solid transparent}
+.c-ok{background:var(--lime);color:var(--dark)}
+.c-sug{background:var(--yellow);color:#8a6d10;border-color:#efe0a3}
+.c-pend{background:var(--beige);color:#5b5347}
+.c-venc{background:var(--red-bg);color:#a85151}
+.c-none{background:#41463a;color:#d9dccf}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--white);border-radius:12px;overflow:hidden}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--dark-2);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+.tbl-row{cursor:pointer}
+.tbl-row:hover{background:var(--lime-50)}
+.muted{color:var(--dark-2)}
+.mono{font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.fbtn{font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--white);color:var(--dark);border-radius:999px;padding:6px 13px;cursor:pointer}
+.fbtn.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.flag{display:flex;gap:10px;align-items:flex-start;background:var(--red-bg);border:1px solid #ecc9c5;border-radius:13px;padding:12px 14px;font-size:13px;color:#8f4a4a}
+.flag .x{font-size:18px}
+.ok-flag{display:flex;gap:10px;align-items:center;background:var(--lime-50);border:1px solid #dcefab;border-radius:13px;padding:11px 14px;font-size:13px;color:#5f7411}
+
+/* bars */
+.bars{display:flex;align-items:flex-end;gap:18px;height:150px;padding:8px 4px 0}
+.barcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.barpair{display:flex;gap:5px;align-items:flex-end;height:100%}
+.bar{width:20px;border-radius:6px 6px 0 0;transition:height .5s ease}
+.bar.proj{background:var(--gray)}
+.bar.real{background:var(--lime)}
+.barlbl{font-size:11px;color:var(--dark-2)}
+.legend{display:flex;gap:16px;font-size:12px;margin-top:8px;color:var(--dark-2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px;max-height:none}
+.bub{max-width:78%;padding:11px 14px;border-radius:16px;font-size:13.5px;line-height:1.5}
+.bub.u{align-self:flex-end;background:var(--dark);color:#fff;border-bottom-right-radius:5px}
+.bub.a{align-self:flex-start;background:var(--white);border:1px solid var(--line);border-bottom-left-radius:5px}
+.richcard{align-self:flex-start;max-width:90%;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13px}
+.richcard h5{margin:0 0 9px;font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.qchip{font-size:12.5px;font-weight:600;background:var(--lime-50);border:1px solid #e2efb5;color:#5f7411;border-radius:999px;padding:7px 13px;cursor:pointer}
+.qchip:hover{background:var(--lime)}
+.typing{font-size:12px;color:var(--dark-2);font-style:italic}
+
+.dotlite{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px;vertical-align:-1px}
+.steps{display:flex;gap:6px;margin:10px 0}
+.step{flex:1;text-align:center;font-size:11px;color:var(--dark-2);padding:7px 4px;border-radius:9px;background:var(--white);border:1px solid var(--line)}
+.step.on{background:var(--lime);color:var(--dark);border-color:var(--lime);font-weight:600}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:none}
+.scorebar{height:7px;border-radius:5px;background:var(--gray);overflow:hidden;margin-top:4px}
+.scorebar i{display:block;height:100%;background:var(--lime)}
+.footer{margin:40px 4px 0;color:var(--dark-2);font-size:13px;text-align:center}
+@media(max-width:880px){.side{display:none}.main{padding:24px 18px 60px}.why{grid-template-columns:1fr}.hero{padding:30px 24px}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- ===================== SIDEBAR ===================== -->
+<aside class="side">
+  <div class="brand"><span class="dot">🐓</span>Krece</div>
+  <div class="tag">Documentación de módulos · v1</div>
+
+  <div class="navgroup">Principal</div>
+  <a class="nav" href="#m-inicio"><span class="ic">🏠</span>Inicio</a>
+  <a class="nav" href="#m-asistente"><span class="ic">💬</span>Asistente</a>
+
+  <div class="navgroup">Documentos</div>
+  <a class="nav" href="#m-captura"><span class="ic">📸</span>Captura</a>
+  <a class="nav" href="#m-comprobantes"><span class="ic">🧾</span>Comprobantes</a>
+
+  <div class="navgroup">Finanzas</div>
+  <a class="nav" href="#m-conciliacion"><span class="ic">🔗</span>Conciliación</a>
+  <a class="nav" href="#m-flujo"><span class="ic">📊</span>Flujo de caja</a>
+
+  <div class="navgroup">Análisis</div>
+  <a class="nav" href="#m-reportes"><span class="ic">📑</span>Reportes</a>
+  <a class="nav" href="#m-semaforo"><span class="ic">🚦</span>Clientes y proveedores</a>
+
+  <div class="navgroup">Transversal</div>
+  <a class="nav" href="#m-aprobaciones"><span class="ic">✅</span>Aprobaciones</a>
+
+  <div class="navgroup">Sistema</div>
+  <a class="nav" href="#m-integraciones"><span class="ic">🔌</span>Integraciones</a>
+  <a class="nav" href="#m-config"><span class="ic">⚙️</span>Configuración</a>
+</aside>
+
+<!-- ===================== MAIN ===================== -->
+<main class="main">
+  <section class="hero">
+    <div class="blob"></div><div class="blob2"></div>
+    <span class="pill">Plataforma SaaS · MYPE y PYME · Perú</span>
+    <h1>Krece por dentro</h1>
+    <p>Documentación funcional de los módulos de Krece: qué hace cada uno, por qué existe y qué valor entrega a la empresa. Cada módulo incluye un <b>widget interactivo</b> que simula la experiencia real del producto.</p>
+    <div class="kpis">
+      <div class="k"><b>11</b><span>módulos documentados</span></div>
+      <div class="k"><b>1</b><span>asistente orquestador</span></div>
+      <div class="k"><b>SIRE</b><span>estándar de datos base</span></div>
+      <div class="k"><b>IA</b><span>propone · humano aprueba</span></div>
+    </div>
+  </section>
+
+  <p class="lead">Krece reemplaza al "contador-en-Excel" con automatización y un asistente de IA conversacional dentro de la misma plataforma. Está pensado para la realidad peruana: formato SIRE de SUNAT, detracciones del Banco de la Nación, y la PYME chica que necesita visibilidad financiera sin depender de un contador. La documentación está organizada por los mismos grupos de navegación del producto.</p>
+
+  <!-- ===================== INICIO ===================== -->
+  <section class="module" id="m-inicio">
+    <div class="crumb">Principal</div>
+    <div class="mhead">
+      <div class="mi">🏠</div>
+      <div><h2>Inicio — Dashboard ejecutivo</h2><div class="mkz">La foto financiera del negocio en 5 segundos</div></div>
+    </div>
+    <div class="why">
+      <div class="c"><h4>Qué es</h4><p>Pantalla de entrada con los KPIs clave: saldo actual, flujo proyectado a fin de mes, por cobrar vencido y por pagar próximo, más un gráfico de proyectado vs real y un panel de alertas.</p></div>
+      <div class="c"><h4>Por qué existe</h4><p>El gerente de una PYME no lee reportes complejos. Necesita saber de un vistazo si va a alcanzar la plata del mes y qué requiere su atención hoy.</p></div>
+      <div class="c"><h4>Valor</h4><p>Visibilidad inmediata sin contador. Anticipa problemas de liquidez antes de que ocurran y convierte datos dispersos en decisiones.</p></div>
+    </div>
+
+    <div class="widget">
+      <span class="wlabel">Widget interactivo</span>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div class="wbar" style="flex:1;min-width:130px"><div class="muted" style="font-size:11px">Saldo actual</div><div style="font-size:20px;font-weight:700" class="mono">S/ 48,250</div></div>
+        <div class="wbar" style="flex:1;min-width:130px"><div class="muted" style="font-size:11px">Proyectado fin de mes</div><div style="font-size:20px;font-weight:700;color:#a85151" class="mono">S/ -6,400</div></div>
+        <div class="wbar" style="flex:1;min-width:130px"><div class="muted" style="font-size:11px">Por cobrar vencido</div><div style="font-size:20px;font-weight:700" class="mono">S/ 33,200</div></div>
+        <div class="wbar" style="flex:1;min-width:130px"><div class="muted" style="font-size:11px">Por pagar próximo</div><div style="font-size:20px;font-weight:700" class="mono">S/ 21,800</div></div>
+      </div>
+      <div class="wbar">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b style="font-size:13px">Flujo de caja: proyectado vs real</b>
+          <div>
+            <button class="fbtn active" id="dashW" onclick="dashSet('w')">Semana</button>
+            <button class="fbtn" id="dashM" onclick="dashSet('m')">Mes</button>
+          </div>
+        </div>
+        <div class="bars" id="dashBars"></div>
+        <div class="legend"><span><i style="background:var(--gray)"></i>Proyectado</span><span><i style="background:var(--lime)"></i>Real</span></div>
+      </div>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+        <div class="flag"><span class="x">⚠️</span><div><b>Te quedarías sin saldo el 12 jul.</b> El flujo proyectado cae bajo cero. Krece sugiere acelerar 2 cobranzas vencidas.</div></div>
+        <div class="wbar" style="display:flex;align-items:center;gap:10px;font-size:13px"><span class="dotlite" style="background:var(--red)"></span><b>Cobro anómalo detectado:</b> Inversiones Galo SAC abonó 3× su monto habitual. <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="alert('Abriría el detalle del movimiento para revisión.')">Revisar</button></div>
+      </div>
+    </div>
+    <p class="subnote"><b>Tip de la validación con contadora:</b> el dashboard usa etiquetas explícitas "por cobrar / por pagar" en vez de jerga contable, para que cualquier gerente lo entienda.</p>
+  </section>
+  <script>
+  (function(){
+    var data={w:{labels:['Lun','Mar','Mié','Jue','Vie','Sáb'],proj:[80,60,90,70,85,40],real:[62,55,40,75,30,20]},
+              m:{labels:['Sem 1','Sem 2','Sem 3','Sem 4'],proj:[90,75,85,60],real:[78,80,45,30]}};
+    window.dashSet=function(k){
+      document.getElementById('dashW').classList.toggle('active',k==='w');
+      document.getElementById('dashM').classList.toggle('active',k==='m');
+      var d=data[k],el=document.getElementById('dashBars'),max=Math.max.apply(null,d.proj.concat(d.real));
+      el.innerHTML=d.labels.map(function(l,i){
+        return '<div class="barcol"><div class="barpair"><div class="bar proj" style="height:'+(d.proj[i]/max*100)+'%"></div><div class="bar real" style="height:'+(d.real[i]/max*100)+'%"></div></div><div class="barlbl">'+l+'</div></div>';
+      }).join('');
+    };
+    window.dashSet('w');
+  })();
+  </script>
+
+  <!-- ===================== ASISTENTE ===================== -->
+  <section class="module" id="m-asistente">
+    <div class="crumb">Principal</div>
+    <div class="mhead">
+      <div class="mi">💬</div>
+      <div><h2>Asistente Krece</h2><div class="mkz">El orquestador conversacional, corazón del producto</div></div>
+    </div>
+    <div class="why">
+      <div class="c"><h4>Qué es</h4><p>Un asistente de IA dentro de la plataforma (no WhatsApp) que entiende lenguaje natural, consulta los datos del negocio por detrás y responde con tarjetas ricas y acciones, no solo texto.</p></div>
+      <div class="c"><h4>Por qué existe</h4><p>Preguntar "¿quién me debe?" es más natural que aprender a navegar menús y filtros. El asistente orquesta subagentes (conciliación, flujo, cobranza, reportes) en una sola conversación.</p></div>
+      <div class="c"><h4>Valor</h4><p>Cero curva de aprendizaje. Cualquier persona del negocio obtiene respuestas y dispara acciones (exportar, recordar, generar dashboard) escribiendo como le hablaría a su contador.</p></div>
+    </div>
+
+    <div class="widget">
+      <span class="wlabel">Widget interactivo · prueba el chat</span>
+      <div class="wbar" style="background:var(--light)">
+        <div class="chat" id="chat">
+          <div class="bub a">¡Hola! Soy Krece 🐓 Pregúntame por tu flujo de caja, cobranzas o pídeme un reporte.</div>
+        </div>
+        <div class="chips" id="qchips">
+          <span class="qchip" onclick="ask('flujo')">¿Cómo va mi flujo esta semana?</span>
+          <span class="qchip" onclick="ask('deben')">¿Quién me debe?</span>
+          <span class="qchip" onclick="ask('dash')">Arma un dashboard de morosidad</span>
+        </div>
+      </div>
+    </div>
+    <p class="subnote">El asistente muestra un indicador sutil de que "ejecutó una consulta" para dar transparencia, sin exponer el SQL que corre por detrás.</p>
+  </section>
+  <script>
+  (function(){
+    var chat=document.getElementById('chat');
+    function add(html,cls){var d=document.createElement('div');d.className=cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+    var ans={
+      flujo:{u:'¿Cómo va mi flujo esta semana?',card:'<h5>📊 Flujo de caja · esta semana</h5><div class="kv"><span>Entradas reales</span><b class="mono">S/ 142,000</b></div><div class="kv"><span>Salidas</span><b class="mono">S/ 88,000</b></div><div class="kv"><span>Neto proyectado</span><b class="mono" style="color:#5f7411">+S/ 54,000</b></div><div style="margin-top:10px"><button class="btn btn-primary btn-sm">Abrir flujo de caja</button> <button class="btn btn-ghost btn-sm">Exportar a Excel</button></div>'},
+      deben:{u:'¿Quién me debe?',card:'<h5>💰 Te deben S/ 48,200 (3 clientes vencidos)</h5><div class="kv"><span>Inversiones Galo SAC</span><b class="mono">S/ 25,000 · 12d</b></div><div class="kv"><span>Comercial Los Andes EIRL</span><b class="mono">S/ 15,000 · 5d</b></div><div class="kv"><span>Distribuidora San Martín SAC</span><b class="mono">S/ 8,200 · 2d</b></div><div style="margin-top:10px"><button class="btn btn-primary btn-sm">Enviar recordatorio a todos</button></div>'},
+      dash:{u:'Arma un dashboard de morosidad',card:'<h5>📈 Dashboard de morosidad</h5><div style="display:flex;gap:6px;align-items:flex-end;height:70px;margin:6px 0"><div style="flex:1;background:var(--lime);height:90%;border-radius:5px 5px 0 0"></div><div style="flex:1;background:var(--lime-300);height:55%;border-radius:5px 5px 0 0"></div><div style="flex:1;background:var(--beige);height:38%;border-radius:5px 5px 0 0"></div><div style="flex:1;background:var(--red);height:24%;border-radius:5px 5px 0 0"></div></div><div class="muted" style="font-size:11px">0–30 · 31–60 · 61–90 · +90 días</div><div style="margin-top:10px"><button class="btn btn-primary btn-sm">Abrir en pantalla completa</button> <button class="btn btn-ghost btn-sm">Guardar en Reportes</button></div>'}
+    };
+    window.ask=function(k){
+      var a=ans[k];if(!a)return;
+      add(a.u,'bub u');
+      var t=add('<span class="typing">Krece está consultando tus datos…</span>','typing');
+      setTimeout(function(){t.remove();add(a.card,'richcard');},700);
+    };
+  })();
+  </script>
+
+  <!-- ===================== CAPTURA ===================== -->
+  <section class="module" id="m-captura">
+    <div class="crumb">Documentos</div>
+    <div class="mhead">
+      <div class="mi">📸</div>
+      <div><h2>Captura de compras</h2><div class="mkz">Foto del comprobante → OCR → clasificación contable automática</div></div>
+    </div>
+    <div class="why">
+      <div class="c"><h4>Qué es</h4><p>Una bandeja donde subes una foto o PDF de un comprobante de compra (o lo envías por el chat) y Krece extrae los datos con OCR y lo clasifica solo a la cuenta contable correcta.</p></div>
+      <div class="c"><h4>Por qué existe</h4><p>Las ventas ya viajan solas por SUNAT; el dolor real son las compras: el documento llega tarde y el período se cierra. La captura ágil evita gastos no registrados.</p></div>
+      <div class="c"><h4>Valor</h4><p>Nadie registra a mano. Reconoce, clasifica y archiva — incluso avisa si el período ya cerró para registrarlo en el siguiente.</p></div>
+    </div>
+
+    <div class="widget">
+      <span class="wlabel">Widget interactivo · simula una captura</span>
+      <div class="wbar" id="capBox">
+        <div style="text-align:center;padding:14px">
+          <div style="font-size:34px">🧾</div>
+          <p class="muted" style="margin:6px 0 12px;font-size:13px">Sube la foto del comprobante o envíalo por el chat</p>
+          <button class="btn btn-primary" onclick="capStart()">Subir documento</button>
+        </div>
+      </div>
+    </div>
+    <p class="subnote"><b>Aviso de cierre de período:</b> si la fecha del documento cae en un mes ya declarado, Krece muestra un badge "⚠ Período cerrado — registrar en el siguiente período" (caso viáticos presentados tarde).</p>
+  </section>
+  <script>
+  (function(){
+    var box=document.getElementById('capBox');
+    window.capStart=function(){
+      var steps=['Recibido','OCR','Clasificado','Por aprobar'],i=0;
+      function render(active,done){
+        box.innerHTML='<div class="steps">'+steps.map(function(s,k){return '<div class="step'+(k<=active?' on':'')+'">'+s+'</div>';}).join('')+'</div>'+(done?result():'<p class="muted" style="text-align:center;font-size:12px;margin:6px 0">Procesando '+steps[active]+'…</p>');
+      }
+      function result(){
+        return '<div style="display:flex;gap:14px;flex-wrap:wrap"><div style="flex:1;min-width:160px"><div class="muted" style="font-size:11px;margin-bottom:4px">Datos extraídos (OCR)</div>'
+        +'<div class="kv"><span>Proveedor</span><b>Aceros Chilca SAC</b></div>'
+        +'<div class="kv"><span>RUC</span><b class="mono">20512345678</b></div>'
+        +'<div class="kv"><span>Subtotal</span><b class="mono">S/ 5,762.71</b></div>'
+        +'<div class="kv"><span>IGV (18%)</span><b class="mono">S/ 1,037.29</b></div>'
+        +'<div class="kv"><span>Total</span><b class="mono">S/ 6,800.00</b></div></div>'
+        +'<div style="flex:1;min-width:200px"><div class="muted" style="font-size:11px;margin-bottom:4px">Clasificación automática</div>'
+        +'<div class="ok-flag" style="display:block">🔎 Detecté la palabra clave <b>"máquina soldadora"</b> por S/ 6,800 → supera 1/4 de UIT → se registra como <b>ACTIVO FIJO (cuenta 33)</b>.</div>'
+        +'<div style="margin-top:10px"><button class="btn btn-primary btn-sm" onclick="capDone()">Aceptar</button> <button class="btn btn-ghost btn-sm" onclick="alert(\'Permite elegir otra cuenta del plan contable.\')">Cambiar cuenta</button></div>'
+        +'<p class="muted" style="font-size:11px;margin-top:8px">El umbral de UIT es parametrizable por año.</p></div></div>';
+      }
+      render(0,false);
+      var iv=setInterval(function(){i++;if(i>=3){clearInterval(iv);render(3,true);}else{render(i,false);}},650);
+    };
+    window.capDone=function(){box.innerHTML='<div class="ok-flag">✅ Registrado y enviado a la <b>Bandeja de aprobaciones</b>. Trazabilidad: <i>Sugerido por Krece IA · pendiente de aprobación</i>.</div>';};
+  })();
+  </script>
+
+  <!-- ===================== COMPROBANTES ===================== -->
+  <section class="module" id="m-comprobantes">
+    <div class="crumb">Documentos</div>
+    <div class="mhead">
+      <div class="mi">🧾</div>
+      <div><h2>Comprobantes (formato SIRE)</h2><div class="mkz">El registro maestro, modelado sobre el estándar de SUNAT</div></div>
+    </div>
+    <div class="why">
+      <div class="c"><h4>Qué es</h4><p>La tabla maestra de comprobantes de ventas y compras, estructurada con los campos reales del TXT del SIRE (tipo, serie-número, proveedor con RUC, base, IGV, total, detracción, estado).</p></div>
+      <div class="c"><h4>Por qué existe</h4><p>Todos los sistemas peruanos están migrando al formato SIRE. Adoptarlo como base de datos hace el onboarding trivial y permite exportar de vuelta al SIRE.</p></div>
+      <div class="c"><h4>Valor</h4><p>Una sola fuente de verdad alineada al estándar tributario. La empresa sube su data sin un sistema adicional y queda lista para declarar.</p></div>
+    </div>
+
+    <div class="widget">
+      <span class="wlabel">Widget interactivo · filtra los comprobantes</span>
+      <div class="filters" id="compFilters">
+        <button class="fbtn active" onclick="compFilter('todos',this)">Todos</button>
+        <button class="fbtn" onclick="compFilter('Compra',this)">Compras</button>
+        <button class="fbtn" onclick="compFilter('Venta',this)">Ventas</button>
+        <button class="fbtn" onclick="compFilter('Sin sustento',this)">Sin sustento</button>
+      </div>
+      <table>
+        <thead><tr><th>Tipo</th><th>Serie-Número</th><th>Proveedor / Cliente</th><th>Total</th><th>Detrac.</th><th>Estado</th></tr></thead>
+        <tbody id="compBody"></tbody>
+      </table>
+    </div>
+
+    <div class="sub" id="m-propuesta">
+      <h3>Propuesta SUNAT vs sustento físico <span class="b">Submódulo</span></h3>
+      <p class="subnote" style="margin-top:4px">SUNAT puede proponer 100 comprobantes, pero la empresa solo declara los que tiene en físico. Este submódulo permite aceptar/rechazar la propuesta y detectar facturas emitidas contra tu RUC por terceros (riesgo de fraude).</p>
+      <div class="widget">
+        <span class="wlabel">Widget interactivo · valida la propuesta</span>
+        <div class="flag" style="margin-bottom:12px"><span class="x">🚩</span><div><b>Alerta de fraude:</b> 1 factura emitida contra tu RUC por un tercero no reconocido. Revísala antes de aceptarla.</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px">
+          <span class="muted">Propuestos por SUNAT: <b id="propTotal">4</b></span>
+          <span class="chip c-none" id="propSinCnt">Sin sustento: 2</span>
+        </div>
+        <table>
+          <thead><tr><th>Comprobante</th><th>Proveedor</th><th>Sustento físico</th><th>Acción</th></tr></thead>
+          <tbody id="propBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var comps=[
+      {t:'01 Factura',cls:'Compra',n:'F500-1820',p:'Aceros Chilca SAC',tot:'6,800.00',det:'—',st:'Sugerido',stc:'c-sug'},
+      {t:'01 Factura',cls:'Venta',n:'F001-0234',p:'Inversiones Galo SAC',tot:'25,000.00',det:'12%',st:'Vencido',stc:'c-venc'},
+      {t:'03 Boleta',cls:'Venta',n:'B001-1190',p:'Comercial Los Andes EIRL',tot:'1,450.00',det:'—',st:'Conciliado',stc:'c-ok'},
+      {t:'01 Factura',cls:'Compra',n:'F210-0098',p:'Importaciones del Sur SAC',tot:'18,400.00',det:'10%',st:'Pendiente',stc:'c-pend'},
+      {t:'01 Factura',cls:'Sin sustento',n:'F900-7777',p:'(Tercero no reconocido)',tot:'9,300.00',det:'—',st:'Sin sustento',stc:'c-none'}
+    ];
+    var body=document.getElementById('compBody');
+    window.compFilter=function(f,btn){
+      [].forEach.call(document.querySelectorAll('#compFilters .fbtn'),function(b){b.classList.remove('active');});
+      if(btn)btn.classList.add('active');
+      body.innerHTML=comps.filter(function(c){return f==='todos'||c.cls===f||c.st===f;}).map(function(c){
+        return '<tr><td>'+c.t+'</td><td class="mono">'+c.n+'</td><td>'+c.p+'</td><td class="mono">S/ '+c.tot+'</td><td>'+c.det+'</td><td><span class="chip '+c.stc+'">'+c.st+'</span></td></tr>';
+      }).join('');
+    };
+    window.compFilter('todos',null);
+
+    var props=[
+      {n:'F500-1820',p:'Aceros Chilca SAC',ok:true},
+      {n:'F210-0098',p:'Importaciones del Sur SAC',ok:true},
+      {n:'F633-0451',p:'Servicios Andinos EIRL',ok:false},
+      {n:'F900-7777',p:'(Tercero no reconocido)',ok:false}
+    ];
+    var pbody=document.getElementById('propBody');
+    function renderProp(){
+      var sin=props.filter(function(p){return !p.ok && !p.done;}).length;
+      document.getElementById('propSinCnt').textContent='Sin sustento: '+sin;
+      pbody.innerHTML=props.map(function(p,i){
+        if(p.done) return '<tr><td class="mono">'+p.n+'</td><td>'+p.p+'</td><td colspan="2"><span class="chip '+(p.acc?'c-ok':'c-venc')+'">'+(p.acc?'Aceptado':'Rechazado')+'</span></td></tr>';
+        return '<tr><td class="mono">'+p.n+'</td><td>'+p.p+'</td><td>'+(p.ok?'<span class="chip c-ok">Cargado</span>':'<span class="chip c-none">Falta</span>')+'</td>'
+        +'<td><button class="btn btn-primary btn-sm" onclick="propAct('+i+',true)">Aceptar</button> <button class="btn btn-ghost btn-sm" onclick="propAct('+i+',false)">Rechazar</button></td></tr>';
+      }).join('');
+    }
+    window.propAct=function(i,acc){props[i].done=true;props[i].acc=acc;renderProp();};
+    renderProp();
+  })();
+  </script>
+
+  <!-- ===================== CONCILIACIÓN ===================== -->
+  <section class="module" id="m-conciliacion">
+    <div class="crumb">Finanzas</div>
+    <div class="mhead">
+      <div class="mi">🔗</div>
+      <div><h2>Conciliación</h2><div class="mkz">Cruza comprobantes vs movimientos del banco con reglas ponderadas</div></div>
+    </div>
+    <div class="why">
+      <div class="c"><h4>Qué es</h4><p>El motor que casa cada comprobante (SUNAT) con el movimiento del estado de cuenta del banco usando reglas con pesos (monto, contraparte, fecha, referencia) y un score promedio.</p></div>
+      <div class="c"><h4>Por qué existe</h4><p>El abono bancario casi nunca trae el número de factura. Conciliar a mano es lento y propenso a error; las detracciones lo complican (una factura = varios movimientos).</p></div>
+      <div class="c"><h4>Valor</h4><p>La IA propone el match y el humano confirma con un clic. Soporta detracciones del Banco de la Nación y deja todo con trazabilidad.</p></div>
+    </div>
+
+    <div class="widget">
+      <span class="wlabel">Widget interactivo · haz clic en una fila</span>
+      <table>
+        <thead><tr><th>Comprobante</th><th>Contraparte</th><th>Monto</th><th>Mov. sugerido</th><th>Score</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr class="tbl-row" onclick="conDetail()"><td class="mono">F210-0098</td><td>Importaciones del Sur SAC</td><td class="mono">S/ 18,400</td><td class="mono muted">2 movimientos</td><td><div class="scorebar" style="width:60px"><i style="width:92%"></i></div></td><td><span class="chip c-sug">Sugerida</span></td></tr>
+          <tr class="tbl-row" onclick="conDetail()"><td class="mono">B001-1190</td><td>Comercial Los Andes EIRL</td><td class="mono">S/ 1,450</td><td class="mono muted">ABONO 1,450</td><td><div class="scorebar" style="width:60px"><i style="width:99%"></i></div></td><td><span class="chip c-ok">Conciliado</span></td></tr>
+          <tr class="tbl-row" onclick="conDetail()"><td class="mono">F001-0234</td><td>Inversiones Galo SAC</td><td class="mono">S/ 25,000</td><td class="mono muted">— sin match</td><td><div class="scorebar" style="width:60px"><i style="width:18%"></i></div></td><td><span class="chip c-venc">Vencido</span></td></tr>
+        </tbody>
+      </table>
+      <div id="conPanel" style="margin-top:14px"></div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    window.conDetail=function(){
+      document.getElementById('conPanel').innerHTML=
+      '<div class="wbar"><div class="flag" style="background:var(--yellow);border-color:#efe0a3;color:#8a6d10;margin-bottom:12px"><span class="x">ℹ️</span><div>Esta compra incluye <b>detracción</b>: la factura se cubre con 2 movimientos.</div></div>'
+      +'<div style="display:flex;gap:14px;flex-wrap:wrap">'
+      +'<div style="flex:1;min-width:170px"><div class="muted" style="font-size:11px">Importaciones del Sur SAC</div><div class="kv"><span>Total factura</span><b class="mono">S/ 18,400</b></div><div class="kv"><span>Pago a proveedor</span><b class="mono">S/ 16,560</b></div><div class="kv"><span>Depósito detracción (BN)</span><b class="mono">S/ 1,840</b></div></div>'
+      +'<div style="flex:1;min-width:200px"><div class="muted" style="font-size:11px;margin-bottom:6px">Reglas que aportaron al score</div>'
+      +rule('Monto (±tolerancia)',95)+rule('Contraparte / RUC en glosa',88)+rule('Fecha en ventana de crédito',80)+rule('Referencia en detalle',60)
+      +'<div style="margin-top:8px;font-weight:700;font-size:13px">Score ponderado: 92%</div></div></div>'
+      +'<div style="margin-top:12px"><button class="btn btn-primary btn-sm" onclick="this.closest(\'.wbar\').innerHTML=\'<div class=&quot;ok-flag&quot;>✅ Conciliación confirmada. Trazabilidad: Sugerido por Krece IA · Aprobado por Rosa Mendoza · hoy.</div>\'">Confirmar conciliación</button> <button class="btn btn-ghost btn-sm">Rechazar</button></div></div>';
+    };
+    function rule(name,pct){return '<div style="font-size:12px;margin-bottom:6px">'+name+'<div class="scorebar"><i style="width:'+pct+'%"></i></div></div>';}
+  })();
+  </script>
+
+  <!-- ===================== FLUJO DE CAJA ===================== -->
+  <section class="module" id="m-flujo">
+    <div class="crumb">Finanzas</div>
+    <div class="mhead">
+      <div class="mi">📊</div>
+      <div><h2>Flujo de caja</h2><div class="mkz">Proyectado vs real por categoría, con alertas de umbral</div></div>
+    </div>
+    <div class="why">
+      <div class="c"><h4>Qué es</h4><p>Vista de entradas y salidas proyectadas vs reales, desglosadas por categoría (Ventas, Proveedores, Planilla, Impuestos), con alertas cuando el saldo cae bajo un umbral.</p></div>
+      <div class="c"><h4>Por qué existe</h4><p>La mayoría de PYMEs no proyecta su caja: opera por intuición y se entera tarde de que no alcanza la plata. Aquí lo ve venir.</p></div>
+      <div class="c"><h4>Valor</h4><p>Anticipa quiebres de liquidez, alimentado por el semáforo de comportamiento de pago, y permite pedirle un plan al asistente.</p></div>
+    </div>
+
+    <div class="widget">
+      <span class="wlabel">Widget interactivo · pasa el cursor por los puntos</span>
+      <div class="wbar">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:4px">
+          <div>
+            <b style="font-size:14px">Flujo de caja · proyectado vs real</b>
+            <div class="muted" style="font-size:11.5px">Saldo semanal (S/ miles) · junio – julio</div>
+          </div>
+          <div style="display:flex;gap:13px;align-items:center;font-size:12px" class="muted">
+            <span><svg width="22" height="8" style="vertical-align:middle"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--dark)" stroke-width="2.5"/></svg> Real</span>
+            <span><svg width="22" height="8" style="vertical-align:middle"><line x1="0" y1="4" x2="22" y2="4" stroke="#b9c0ad" stroke-width="2.5" stroke-dasharray="4 3"/></svg> Proyectado</span>
+            <button class="fbtn active" id="cfToggle" onclick="cfToggleProj()">Proyección</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 700 285" style="width:100%;height:auto;display:block">
+          <!-- gridlines -->
+          <line x1="45" y1="25" x2="690" y2="25" stroke="var(--line)"/>
+          <text x="34" y="29" font-size="11" fill="#9aa18c" text-anchor="end">60</text>
+          <line x1="45" y1="109" x2="690" y2="109" stroke="var(--line)"/>
+          <text x="34" y="113" font-size="11" fill="#9aa18c" text-anchor="end">30</text>
+          <line x1="45" y1="194" x2="690" y2="194" stroke="#cfd6c8" stroke-dasharray="4 4"/>
+          <text x="34" y="198" font-size="11" fill="#9aa18c" text-anchor="end">0</text>
+          <!-- area under real line -->
+          <polygon points="50,146 155,123 260,109 365,166 365,194 50,194" fill="var(--lime)" opacity="0.35"/>
+          <!-- projection group (toggleable) -->
+          <g id="cfProj">
+            <rect x="415" y="194" width="275" height="62" fill="var(--red)" opacity="0.12"/>
+            <text x="468" y="212" font-size="11" fill="#a85151" font-weight="600">saldo &lt; 0</text>
+            <polyline points="365,166 470,188 575,219 680,239" fill="none" stroke="#b9c0ad" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+            <circle cx="470" cy="188" r="4" fill="#b9c0ad"><title>5 jul · S/ +2 mil (proyectado)</title></circle>
+            <circle cx="575" cy="219" r="4.5" fill="var(--red)"><title>12 jul · S/ -9 mil (proyectado)</title></circle>
+            <circle cx="680" cy="239" r="4.5" fill="var(--red)"><title>19 jul · S/ -16 mil (proyectado)</title></circle>
+          </g>
+          <!-- real line -->
+          <polyline points="50,146 155,123 260,109 365,166" fill="none" stroke="var(--dark)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="50" cy="146" r="4" fill="var(--dark)"><title>Sem 1 · S/ 17 mil</title></circle>
+          <circle cx="155" cy="123" r="4" fill="var(--dark)"><title>Sem 2 · S/ 25 mil</title></circle>
+          <circle cx="260" cy="109" r="4" fill="var(--dark)"><title>Sem 3 · S/ 30 mil</title></circle>
+          <circle cx="365" cy="166" r="5.5" fill="var(--dark)" stroke="#fff" stroke-width="2"><title>Sem 4 · S/ 10 mil (hoy)</title></circle>
+          <!-- x labels -->
+          <text x="50" y="272" font-size="11" fill="#9aa18c" text-anchor="middle">Sem 1</text>
+          <text x="155" y="272" font-size="11" fill="#9aa18c" text-anchor="middle">Sem 2</text>
+          <text x="260" y="272" font-size="11" fill="#9aa18c" text-anchor="middle">Sem 3</text>
+          <text x="365" y="272" font-size="11" fill="#9aa18c" text-anchor="middle">Sem 4</text>
+          <text x="470" y="272" font-size="11" fill="#9aa18c" text-anchor="middle">5 jul</text>
+          <text x="575" y="272" font-size="11" fill="#a85151" font-weight="700" text-anchor="middle">12 jul</text>
+          <text x="680" y="272" font-size="11" fill="#9aa18c" text-anchor="middle">19 jul</text>
+        </svg>
+      </div>
+      <div class="flag" style="margin-top:12px"><span class="x">⚠️</span><div><b>Umbral en riesgo:</b> con el escenario real, el saldo cruza bajo el mínimo el 12 jul. <button class="btn btn-ghost btn-sm" style="margin-left:6px" onclick="alert('Krece propondría: adelantar cobranza de Galo SAC y diferir pago a proveedor no crítico.')">Pedir plan a Krece</button></div></div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var shown=true;
+    window.cfToggleProj=function(){
+      shown=!shown;
+      document.getElementById('cfProj').style.display=shown?'':'none';
+      document.getElementById('cfToggle').classList.toggle('active',shown);
+    };
+  })();
+  </script>
+
+  <!-- ===================== REPORTES ===================== -->
+  <section class="module" id="m-reportes">
+    <div class="crumb">Análisis</div>
+    <div class="mhead">
+      <div class="mi">📑</div>
+      <div><h2>Reportes</h2><div class="mkz">Antigüedad de cartera (aging) y reportes exportables</div></div>
+    </div>
+    <div class="why">
+      <div class="c"><h4>Qué es</h4><p>Galería de reportes generables (Cuentas por cobrar, Antigüedad de cartera, Flujo de caja, Conciliación) con vista previa y descarga en Excel o PDF, también solicitables al asistente.</p></div>
+      <div class="c"><h4>Por qué existe</h4><p>El aging — qué cuentas están por vencer y cuáles ya vencieron — fue lo más valorado por la contadora: es el dato crítico del día a día de cobranzas.</p></div>
+      <div class="c"><h4>Valor</h4><p>Reportes profesionales en segundos, sin armar Excels a mano, listos para gerencia o para el banco.</p></div>
+    </div>
+
+    <div class="widget">
+      <span class="wlabel">Widget interactivo · antigüedad de cartera</span>
+      <div class="wbar" style="margin-bottom:12px">
+        <b style="font-size:13px">Aging de clientes (por cobrar)</b>
+        <div class="bars" style="height:120px" id="agBars"></div>
+        <div class="legend"><span class="muted">Tramos de días de vencimiento</span></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div class="wbar" style="flex:1;min-width:170px;display:flex;align-items:center;gap:10px"><span style="font-size:22px">📄</span><div style="flex:1"><b style="font-size:13px">Antigüedad de cartera</b><div class="muted" style="font-size:11px">Junio 2026</div></div><button class="btn btn-primary btn-sm" onclick="genReport(this,'Excel')">Excel</button><button class="btn btn-ghost btn-sm" onclick="genReport(this,'PDF')">PDF</button></div>
+        <div class="wbar" style="flex:1;min-width:170px;display:flex;align-items:center;gap:10px"><span style="font-size:22px">📄</span><div style="flex:1"><b style="font-size:13px">Cuentas por cobrar</b><div class="muted" style="font-size:11px">Junio 2026</div></div><button class="btn btn-primary btn-sm" onclick="genReport(this,'Excel')">Excel</button><button class="btn btn-ghost btn-sm" onclick="genReport(this,'PDF')">PDF</button></div>
+      </div>
+    </div>
+    <p class="subnote">En los dashboards de morosidad se usan etiquetas explícitas <b>"Clientes"</b> (por cobrar) y <b>"Proveedores"</b> (por pagar), nunca términos contables ambiguos.</p>
+  </section>
+  <script>
+  (function(){
+    var tramos=[['0–30',88,'var(--lime)'],['31–60',54,'var(--lime-300)'],['61–90',36,'var(--beige)'],['+90',22,'var(--red)']];
+    document.getElementById('agBars').innerHTML=tramos.map(function(t){
+      return '<div class="barcol"><div class="barpair" style="justify-content:center"><div class="bar" style="width:38px;height:'+t[1]+'%;background:'+t[2]+'"></div></div><div class="barlbl">'+t[0]+' días</div></div>';
+    }).join('');
+    window.genReport=function(btn,fmt){
+      var orig=btn.textContent;btn.textContent='…';btn.disabled=true;
+      setTimeout(function(){btn.textContent='✓ '+fmt;btn.disabled=false;setTimeout(function(){btn.textContent=orig;},1400);},800);
+    };
+  })();
+  </script>
+
+  <!-- ===================== SEMÁFORO ===================== -->
+  <section class="module" id="m-semaforo">
+    <div class="crumb">Análisis</div>
+    <div class="mhead">
+      <div class="mi">🚦</div>
+      <div><h2>Clientes y proveedores</h2><div class="mkz">Semáforo predictivo de comportamiento de pago</div></div>
+    </div>
+    <div class="why">
+      <div class="c"><h4>Qué es</h4><p>Un semáforo que clasifica a cada cliente y proveedor según su histórico de pago: puntual, paga tarde o moroso recurrente, y estima el próximo pago.</p></div>
+      <div class="c"><h4>Por qué existe</h4><p>El comportamiento de pago es predecible si hay histórico. Saber quién pagará tarde permite anticipar la cobranza y proyectar mejor la caja.</p></div>
+      <div class="c"><h4>Valor</h4><p>Prioriza esfuerzos de cobranza, anticipa pagos a proveedores según contrato y alimenta la proyección de flujo de caja.</p></div>
+    </div>
+
+    <div class="widget">
+      <span class="wlabel">Widget interactivo · alterna clientes / proveedores</span>
+      <div class="filters">
+        <button class="fbtn active" id="smC" onclick="smSet('cli')">Clientes</button>
+        <button class="fbtn" id="smP" onclick="smSet('prov')">Proveedores</button>
+      </div>
+      <div id="smList"></div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var cli=[
+      {n:'Comercial Los Andes EIRL',s:'Puntual',c:'var(--lime)',x:'Suele pagar el día de vencimiento'},
+      {n:'Distribuidora San Martín SAC',s:'Paga tarde',c:'#E3C641',x:'Promedio +6 días, a veces con interés'},
+      {n:'Inversiones Galo SAC',s:'Moroso recurrente',c:'var(--red)',x:'3 facturas vencidas, patrón repetido'}
+    ];
+    var prov=[
+      {n:'Aceros Chilca SAC',s:'Pago próximo',c:'var(--lime)',x:'Vence en 4 días según contrato'},
+      {n:'Importaciones del Sur SAC',s:'Con detracción',c:'#E3C641',x:'Requiere depósito al Banco de la Nación'},
+      {n:'Servicios Andinos EIRL',s:'Recurrente mensual',c:'var(--lime-300)',x:'Pago fijo cada fin de mes'}
+    ];
+    function render(arr){
+      document.getElementById('smList').innerHTML=arr.map(function(o){
+        return '<div class="wbar" style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><span class="dotlite" style="width:14px;height:14px;background:'+o.c+'"></span><div style="flex:1"><b style="font-size:13px">'+o.n+'</b><div class="muted" style="font-size:11.5px">'+o.x+'</div></div><span class="chip" style="background:'+o.c+'22;color:var(--dark)">'+o.s+'</span></div>';
+      }).join('');
+    }
+    window.smSet=function(k){
+      document.getElementById('smC').classList.toggle('active',k==='cli');
+      document.getElementById('smP').classList.toggle('active',k==='prov');
+      render(k==='cli'?cli:prov);
+    };
+    window.smSet('cli');
+  })();
+  </script>
+
+  <!-- ===================== APROBACIONES ===================== -->
+  <section class="module" id="m-aprobaciones">
+    <div class="crumb">Transversal</div>
+    <div class="mhead">
+      <div class="mi">✅</div>
+      <div><h2>Bandeja de aprobaciones</h2><div class="mkz">"La IA propone, el humano aprueba" — con trazabilidad</div></div>
+    </div>
+    <div class="why">
+      <div class="c"><h4>Qué es</h4><p>Una bandeja única donde todo lo que sugirió la IA (conciliaciones, clasificaciones, registros) espera confirmación con un clic: aprobar, rechazar o editar.</p></div>
+      <div class="c"><h4>Por qué existe</h4><p>Gerencia no acepta datos erróneos: la IA nunca registra sola. La validación humana sigue siendo obligatoria en contabilidad.</p></div>
+      <div class="c"><h4>Valor</h4><p>Confianza y control. Cada registro queda con su trazabilidad ("Sugerido por IA · Aprobado por [usuario] · fecha"), lista para auditoría.</p></div>
+    </div>
+
+    <div class="widget">
+      <span class="wlabel">Widget interactivo · aprueba o rechaza</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px"><b>Pendientes de aprobación</b><span class="chip c-sug" id="apCnt">3 pendientes</span></div>
+      <div id="apList"></div>
+      <div id="apDone" class="ok-flag" style="display:none;margin-top:8px"></div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var items=[
+      {t:'Conciliación',d:'F210-0098 · Importaciones del Sur SAC → 2 movimientos (incl. detracción)',m:'Score 92%'},
+      {t:'Clasificación contable',d:'Aceros Chilca SAC · "máquina soldadora" → Activo fijo (cuenta 33)',m:'> 1/4 UIT'},
+      {t:'Registro de compra',d:'Viáticos junio presentados en julio → registrar en período siguiente',m:'Período cerrado'}
+    ];
+    var n=items.length;
+    function render(){
+      document.getElementById('apCnt').textContent=n+' pendientes';
+      document.getElementById('apList').innerHTML=items.map(function(it,i){
+        return '<div class="wbar" style="margin-bottom:8px"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1"><span class="chip c-pend" style="margin-bottom:4px">'+it.t+'</span><div style="font-size:13px;margin-top:5px">'+it.d+'</div><div class="muted" style="font-size:11px;margin-top:3px">🤖 Sugerido por Krece IA · '+it.m+'</div></div>'
+        +'<div style="display:flex;flex-direction:column;gap:5px"><button class="btn btn-primary btn-sm" onclick="apAct('+i+',1)">Aprobar</button><button class="btn btn-ghost btn-sm" onclick="apAct('+i+',0)">Rechazar</button></div></div></div>';
+      }).join('');
+    }
+    window.apAct=function(i,ok){
+      items.splice(i,1);n--;render();
+      var box=document.getElementById('apDone');box.style.display='block';
+      box.innerHTML=(ok?'✅ Aprobado':'↩️ Rechazado')+' · Trazabilidad: <i>Aprobado por Rosa Mendoza · '+new Date().toLocaleDateString('es-PE')+'</i>';
+      if(n===0)document.getElementById('apList').innerHTML='<p class="muted" style="text-align:center;font-size:13px;padding:10px">Bandeja al día 🎉</p>';
+    };
+    render();
+  })();
+  </script>
+
+  <!-- ===================== INTEGRACIONES ===================== -->
+  <section class="module" id="m-integraciones">
+    <div class="crumb">Sistema</div>
+    <div class="mhead">
+      <div class="mi">🔌</div>
+      <div><h2>Integraciones</h2><div class="mkz">Conecta tu fuente de datos — priorizadas para la PYME real</div></div>
+    </div>
+    <div class="why">
+      <div class="c"><h4>Qué es</h4><p>Centro de conexiones: Excel/TXT formato SIRE, Siigo y Syscom, SUNAT (SIRE vía Clave SOL), estado de cuenta bancario, y SAP/Odoo como avanzado.</p></div>
+      <div class="c"><h4>Por qué existe</h4><p>SAP está fuera del presupuesto de la mayoría de PYMEs; usan Excel y sistemas amigables. Las integraciones se ordenan por lo que realmente usan.</p></div>
+      <div class="c"><h4>Valor</h4><p>Krece se adapta al stack que ya tiene la empresa, sin forzar una migración. Onboarding por subida de Excel o conexión directa.</p></div>
+    </div>
+
+    <div class="widget">
+      <span class="wlabel">Widget interactivo · conecta / desconecta</span>
+      <div id="intList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px"></div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var ints=[
+      {n:'Excel / TXT SIRE',ic:'📗',on:true,tag:'Recomendado'},
+      {n:'Siigo',ic:'🟢',on:true,tag:'Recomendado'},
+      {n:'Syscom',ic:'🔵',on:false,tag:'Recomendado'},
+      {n:'SUNAT (SIRE · Clave SOL)',ic:'🏛️',on:true,tag:'Cumplimiento'},
+      {n:'Estado de cuenta · BCP / BBVA / BN',ic:'🏦',on:false,tag:'Conciliación'},
+      {n:'SAP Business One',ic:'🟠',on:false,tag:'Avanzado'},
+      {n:'Odoo',ic:'🟣',on:false,tag:'Avanzado'}
+    ];
+    function render(){
+      document.getElementById('intList').innerHTML=ints.map(function(o,i){
+        return '<div class="wbar"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:20px">'+o.ic+'</span><div style="flex:1"><b style="font-size:12.5px">'+o.n+'</b><div class="muted" style="font-size:10.5px">'+o.tag+'</div></div></div>'
+        +'<div style="display:flex;align-items:center;justify-content:space-between;margin-top:9px"><span class="chip '+(o.on?'c-ok':'c-pend')+'">'+(o.on?'Conectado':'No conectado')+'</span>'
+        +'<button class="btn '+(o.on?'btn-ghost':'btn-primary')+' btn-sm" onclick="intToggle('+i+')">'+(o.on?'Administrar':'Conectar')+'</button></div></div>';
+      }).join('');
+    }
+    window.intToggle=function(i){if(ints[i].tag==='Administrar')return;ints[i].on=!ints[i].on;render();};
+    render();
+  })();
+  </script>
+
+  <!-- ===================== CONFIGURACIÓN ===================== -->
+  <section class="module" id="m-config">
+    <div class="crumb">Sistema</div>
+    <div class="mhead">
+      <div class="mi">⚙️</div>
+      <div><h2>Configuración</h2><div class="mkz">Datos de la empresa, régimen tributario y equipo</div></div>
+    </div>
+    <div class="why">
+      <div class="c"><h4>Qué es</h4><p>Ajustes del tenant: razón social, RUC, régimen tributario, moneda, y gestión del equipo con invitaciones y roles.</p></div>
+      <div class="c"><h4>Por qué existe</h4><p>Krece es multi-tenant: cada empresa tiene su espacio aislado y su propia parametrización (umbral de UIT, reglas de conciliación, áreas).</p></div>
+      <div class="c"><h4>Valor</h4><p>Una consultora o grupo puede gestionar varias empresas desde una cuenta, cambiando de empresa sin perder el aislamiento de datos.</p></div>
+    </div>
+
+    <div class="widget">
+      <span class="wlabel">Widget interactivo · cambia de empresa</span>
+      <div class="wbar" style="margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="font-size:11px" class="muted">Empresa activa:</span>
+        <select id="tenantSel" onchange="tenantSwitch()" style="font-family:inherit;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--dark);background:#fff">
+          <option>Aceros Chilca SAC</option>
+          <option>Distribuidora San Martín SAC</option>
+          <option>Inversiones Galo SAC</option>
+        </select>
+        <span class="chip c-ok" id="tenantMsg" style="display:none">Cambiado &#10003;</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div class="wbar" style="flex:1;min-width:150px"><div class="muted" style="font-size:11px">Razón social</div><b id="cfgName">Aceros Chilca SAC</b></div>
+        <div class="wbar" style="flex:1;min-width:150px"><div class="muted" style="font-size:11px">RUC</div><b class="mono">20512345678</b></div>
+        <div class="wbar" style="flex:1;min-width:150px"><div class="muted" style="font-size:11px">Régimen</div><b>Régimen MYPE Tributario</b></div>
+        <div class="wbar" style="flex:1;min-width:150px"><div class="muted" style="font-size:11px">Moneda</div><b>Soles (PEN)</b></div>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    window.tenantSwitch=function(){
+      var v=document.getElementById('tenantSel').value;
+      document.getElementById('cfgName').textContent=v;
+      var m=document.getElementById('tenantMsg');m.style.display='inline-flex';
+      setTimeout(function(){m.style.display='none';},1200);
+    };
+  })();
+  </script>
+
+  <p class="footer">Krece &middot; Documentación funcional de módulos &middot; Generado para el equipo de producto. Los datos mostrados son de muestra.</p>
+</main>
+</div>
+</body>
+</html>

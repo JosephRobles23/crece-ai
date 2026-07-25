@@ -1,0 +1,1267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEE, SIRE y API SUNAT — Informe de Aprendizaje</title>
+<style>
+:root {
+  --ivory:   #FAF9F5;
+  --paper:   #FFFFFF;
+  --slate:   #141413;
+  --clay:    #D97757;
+  --clay-d:  #B85C3E;
+  --oat:     #E3DACC;
+  --olive:   #788C5D;
+  --red:     #C0392B;
+  --red-bg:  rgba(192,57,43,.07);
+  --green-bg:rgba(120,140,93,.10);
+  --g100:    #F0EEE6;
+  --g200:    #E6E3DA;
+  --g300:    #D1CFC5;
+  --g500:    #87867F;
+  --g700:    #3D3D3A;
+  --serif: ui-serif, Georgia, "Times New Roman", serif;
+  --sans:  system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:  ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ivory);color:var(--g700);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.page{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px;padding:56px 24px 120px}
+@media(max-width:920px){.page{grid-template-columns:1fr}.side{display:none!important}}
+
+.side{position:sticky;top:32px;align-self:start;max-height:calc(100vh - 64px);overflow-y:auto}
+.side .label{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--g500);margin-bottom:10px;padding-left:12px}
+.side a{display:block;font-size:13px;color:var(--g700);text-decoration:none;padding:5px 12px;border-left:2px solid var(--g300);transition:.15s}
+.side a:hover,.side a.active{border-left-color:var(--slate);color:var(--slate);font-weight:500}
+.side .sep{height:1px;background:var(--g200);margin:14px 0}
+
+main{max-width:760px}
+h1{font-family:var(--serif);font-size:clamp(26px,4vw,34px);font-weight:500;color:var(--slate);line-height:1.2;margin-bottom:8px}
+h1 em{font-style:italic;color:var(--clay)}
+h2{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--slate);margin:44px 0 14px}
+h3{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--slate);margin:24px 0 10px}
+h4{font-family:var(--serif);font-size:15px;font-weight:500;color:var(--slate);margin:18px 0 8px}
+p{margin-bottom:12px}
+a{color:var(--clay);text-decoration:none}
+a:hover{color:var(--clay-d)}
+strong{color:var(--slate)}
+
+.eyebrow{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--g500);margin-bottom:8px;padding-left:14px;border-left:3px solid var(--clay)}
+
+.tldr{background:var(--paper);border:1.5px solid var(--g300);border-left:3px solid var(--clay);border-radius:10px;padding:14px 16px;margin:18px 0 28px;font-size:14px}
+.tldr b{color:var(--clay)}
+
+details{border:1.5px solid var(--g300);border-radius:10px;margin-bottom:14px;background:var(--paper)}
+summary{padding:14px 16px;cursor:pointer;font-family:var(--serif);font-size:16px;font-weight:500;color:var(--slate);list-style:none;display:flex;align-items:center;gap:10px}
+summary::before{content:"▶";font-size:10px;color:var(--clay);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(90deg)}
+summary::-webkit-details-marker{display:none}
+.body{padding:4px 16px 16px;font-size:14px}
+.body p{margin-bottom:10px}
+.where{font-family:var(--mono);font-size:11px;color:var(--g500);margin-left:auto}
+
+.callout{display:flex;gap:12px;padding:14px 16px;border-radius:10px;margin:14px 0;font-size:14px;align-items:flex-start}
+.callout .ico{flex-shrink:0;font-size:16px}
+.callout.neutral{background:rgba(227,218,204,.25);border:1.5px solid var(--oat)}
+.callout.danger{background:var(--red-bg);border:1.5px solid var(--red)}
+.callout.success{background:var(--green-bg);border:1.5px solid var(--olive)}
+
+table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0}
+thead th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--g500);text-align:left;padding:10px 12px;border-bottom:1.5px solid var(--g300);font-weight:400}
+td{padding:10px 12px;border-bottom:1px solid var(--g200);color:var(--g700);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.db-table{border:1.5px solid var(--g300);border-radius:10px;overflow:hidden;margin:14px 0}
+.db-header{background:var(--slate);color:var(--paper);font-family:var(--mono);font-size:12px;padding:8px 14px;font-weight:500}
+.db-table table{margin:0}
+.db-table td,.db-table th{padding:8px 14px}
+
+.badge{font-family:var(--mono);font-size:10px;text-transform:uppercase;padding:3px 8px;border-radius:999px;display:inline-block;vertical-align:middle;white-space:nowrap}
+.badge.info{background:rgba(217,119,87,.12);color:var(--clay-d)}
+.badge.ok{background:var(--green-bg);color:var(--olive)}
+.badge.bug{background:var(--red-bg);color:var(--red)}
+.badge.api{background:rgba(120,140,93,.15);color:#4a6030}
+.badge.soap{background:rgba(100,100,180,.12);color:#4a4a8a}
+
+blockquote{border-left:3px solid var(--oat);padding:10px 16px;margin:14px 0;font-size:14px;color:var(--g700);background:rgba(227,218,204,.12);border-radius:0 8px 8px 0}
+
+code{font-family:var(--mono);font-size:12px;background:var(--g100);padding:2px 6px;border-radius:4px;word-break:break-all}
+pre{font-family:var(--mono);font-size:12px;background:var(--g100);padding:14px 16px;border-radius:10px;overflow-x:auto;margin:14px 0;line-height:1.5}
+
+.diagram{margin:20px 0;overflow-x:auto}
+.diagram svg{display:block;margin:0 auto}
+
+.tabs{border:1.5px solid var(--g300);border-radius:10px;overflow:hidden;margin:14px 0}
+.tabbar{display:flex;border-bottom:1.5px solid var(--g300);background:var(--g100)}
+.tabbar button{font-family:var(--mono);font-size:12px;padding:10px 16px;border:none;background:none;cursor:pointer;color:var(--g500);border-bottom:2px solid transparent;margin-bottom:-1.5px}
+.tabbar button.on{color:var(--clay);border-bottom-color:var(--clay);background:var(--paper)}
+.tabs pre{margin:0;border-radius:0;display:none}
+.tabs pre.on{display:block}
+
+.faq dt{font-family:var(--serif);font-size:15px;font-weight:500;color:var(--slate);margin:18px 0 6px}
+.faq dd{font-size:14px;color:var(--g700);margin-bottom:12px;padding-left:16px;border-left:2px solid var(--g200)}
+
+footer{margin-top:56px;padding-top:20px;border-top:1.5px solid var(--g200);font-size:12px;color:var(--g500);display:flex;justify-content:space-between}
+
+.sec-idx{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--clay);margin-right:8px}
+
+@media(max-width:760px){.diagram svg{max-width:100%;height:auto}}
+
+ul,ol{padding-left:20px;margin-bottom:12px;font-size:14px}
+li{margin-bottom:6px}
+li::marker{color:var(--clay)}
+
+.compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+@media(max-width:700px){.compare-grid{grid-template-columns:1fr}}
+.compare-card{background:var(--paper);border:1.5px solid var(--g300);border-radius:10px;padding:16px;text-align:center}
+.compare-card.active{border-color:var(--clay)}
+.compare-card h4{font-family:var(--serif);font-size:15px;color:var(--slate);margin-bottom:4px;margin-top:0}
+.compare-card .icon{font-size:28px;margin-bottom:8px}
+.compare-card .verb{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--clay);margin-bottom:8px}
+.compare-card p{font-size:13px;margin:0}
+
+.url-table td:first-child{font-family:var(--mono);font-size:11px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <nav class="side">
+    <div class="label">En esta pagina</div>
+    <a href="#tldr">TL;DR</a>
+    <a href="#see">01 · SEE</a>
+    <a href="#see-modalidades">&nbsp;&nbsp;Modalidades</a>
+    <a href="#see-xml">&nbsp;&nbsp;XML y firma</a>
+    <a href="#see-cdr">&nbsp;&nbsp;CDR</a>
+    <a href="#sire">02 · SIRE</a>
+    <a href="#rvie">&nbsp;&nbsp;RVIE</a>
+    <a href="#rce">&nbsp;&nbsp;RCE</a>
+    <a href="#propuesta">&nbsp;&nbsp;Propuesta</a>
+    <a href="#api">03 · API SUNAT</a>
+    <a href="#api-auth">&nbsp;&nbsp;Autenticacion</a>
+    <a href="#api-soap">&nbsp;&nbsp;SOAP (emision)</a>
+    <a href="#api-rest">&nbsp;&nbsp;REST (consultas)</a>
+    <a href="#api-sire">&nbsp;&nbsp;API SIRE</a>
+    <a href="#api-urls">&nbsp;&nbsp;Dominios</a>
+    <div class="sep"></div>
+    <a href="#mapa-conceptual">04 · Mapa conceptual</a>
+    <a href="#flujo-venta">05 · Flujo venta</a>
+    <a href="#flujo-compra">06 · Flujo compra</a>
+    <a href="#caso-completo">07 · Caso completo</a>
+    <a href="#faq">08 · FAQ</a>
+    <div class="sep"></div>
+    <div class="label">Referencias</div>
+    <a href="https://cpe.sunat.gob.pe" target="_blank">cpe.sunat.gob.pe</a>
+    <a href="https://e-menu.sunat.gob.pe" target="_blank">Portal SOL</a>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+    <header>
+      <div class="eyebrow">Informe de aprendizaje · SUNAT · Facturacion electronica</div>
+      <h1>SEE, SIRE y <em>API SUNAT</em></h1>
+      <p style="font-size:16px;color:var(--g500);margin-bottom:4px">Guia completa de los sistemas tributarios electronicos del Peru</p>
+
+      <div class="tldr" id="tldr">
+        <b>TL;DR</b> — SUNAT tiene tres capas: <strong>SEE</strong> para <em>emitir</em> comprobantes (facturas, boletas, notas), <strong>SIRE</strong> para <em>registrar</em> compras y ventas en libros electronicos, y las <strong>APIs</strong> (SOAP + REST) para <em>conectar</em> sistemas externos. En ventas controlas todo el flujo porque tu emites; en compras dependes de que el proveedor emita bien y de la "propuesta" que SUNAT arma como borrador. Este informe explica cada sistema, lista endpoints reales con sus datos de retorno, y diagrama el flujo extremo a extremo de una empresa.
+      </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- SECCION 1: SEE -->
+    <!-- ============================================ -->
+    <h2 id="see"><span class="sec-idx">01</span> SEE — Sistema de Emision Electronica</h2>
+    <p>El SEE es el marco oficial de SUNAT para emitir <strong>comprobantes de pago electronicos (CPE)</strong>: facturas, boletas de venta, notas de credito, notas de debito, guias de remision, retenciones y percepciones. Fue unificado por la Resolucion de Superintendencia N.° 300-2014/SUNAT.</p>
+
+    <div class="callout neutral">
+      <span class="ico">📋</span>
+      <div><strong>Principio clave:</strong> quien vende controla la emision. Tu empresa define serie, monto, fecha, datos del cliente, genera el XML en formato UBL 2.1, lo firma digitalmente y lo envia a SUNAT. SUNAT valida y responde con un CDR (Constancia de Recepcion).</div>
+    </div>
+
+    <h3 id="see-modalidades">Modalidades del SEE</h3>
+
+    <details open>
+      <summary>SEE-SOL (SUNAT Operaciones en Linea)</summary>
+      <div class="body">
+        <p>Portal web gratuito en <code>e-menu.sunat.gob.pe</code>. El contribuyente ingresa con su Clave SOL y emite comprobantes desde el navegador. SUNAT genera el XML y aplica la firma digital por el contribuyente.</p>
+        <ul>
+          <li><strong>Ideal para:</strong> micro y pequenas empresas con bajo volumen</li>
+          <li><strong>Ventaja:</strong> no requiere certificado digital propio ni software</li>
+          <li><strong>Documentos:</strong> factura, boleta, NC, ND, recibo por honorarios, liquidacion de compra</li>
+          <li><strong>Limitacion:</strong> proceso manual, no automatizable, depende de disponibilidad del portal</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>SEE-Del Contribuyente (SEE-DC) <span class="where">mas usado por ERPs</span></summary>
+      <div class="body">
+        <p>El contribuyente desarrolla o adquiere su propio sistema. Genera el XML UBL 2.1, lo firma con su certificado digital y lo envia a SUNAT via <strong>web services SOAP</strong>.</p>
+        <ul>
+          <li><strong>Ideal para:</strong> empresas medianas y grandes con ERP propio</li>
+          <li><strong>Requiere:</strong> certificado digital X.509 v3, homologacion previa con SUNAT</li>
+          <li><strong>Documentos:</strong> rango completo — facturas, boletas, NC, ND, guias, retenciones, percepciones</li>
+          <li><strong>Flujo:</strong> generar XML → firmar (RSA-SHA256) → empaquetar en ZIP → enviar sendBill → recibir CDR</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>SEE-SFS (Facturador SUNAT)</summary>
+      <div class="body">
+        <p>Aplicacion Java de escritorio gratuita de SUNAT. Convierte archivos de texto plano (.txt delimitado por pipes) en XML firmados que se envian automaticamente.</p>
+        <ul>
+          <li><strong>Ideal para:</strong> pequenas empresas que quieren automatizacion sin costo de desarrollo</li>
+          <li><strong>Requiere:</strong> certificado digital, Java 8+, 2GB+ RAM</li>
+          <li><strong>Descarga:</strong> <code>cpe.sunat.gob.pe/informacion_general/see_sfs</code></li>
+          <li><strong>Limitacion:</strong> instalacion local, interfaz basica, NO soporta guias de remision</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>SEE-OSE (Operador de Servicios Electronicos)</summary>
+      <div class="body">
+        <p>Un tercero autorizado por SUNAT (RS 117-2017/SUNAT) recibe, valida y emite el CDR en nombre de SUNAT. El OSE luego reenvia a SUNAT dentro de 72 horas.</p>
+        <ul>
+          <li><strong>Ideal para:</strong> empresas que prefieren delegar la gestion tecnica</li>
+          <li><strong>Ventaja:</strong> respuesta mas rapida (&lt;2s vs variable de SUNAT), SLA 99.5%+, CDR con validez legal</li>
+          <li><strong>OSEs conocidos:</strong> Nubefact, Efact, Bizlinks, Digiflow, Llama.pe, Gosocket, Acepta Peru</li>
+          <li><strong>Padron oficial:</strong> <code>cpe.sunat.gob.pe/padron-de-ose</code></li>
+          <li><strong>Costo:</strong> pago mensual o por documento al OSE</li>
+        </ul>
+        <div class="callout neutral">
+          <span class="ico">💡</span>
+          <div><strong>PSE vs OSE:</strong> Un PSE (Proveedor de Servicios Electronicos) genera y envia documentos pero NO valida — SUNAT valida. Un OSE esta autorizado para validar el mismo. Muchos proveedores son ambos.</div>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>SEE-CF y SEE-ME</summary>
+      <div class="body">
+        <p><strong>SEE-CF</strong> (Consumidor Final, RS 141-2017): recibos simplificados para POS/punto de venta a consumidor final.</p>
+        <p><strong>SEE-ME</strong> (Monedero Electronico, RS 113-2018): emision via app movil SUNAT para microempresas. SUNAT maneja XML, firma y validacion.</p>
+      </div>
+    </details>
+
+    <!-- Diagrama SEE -->
+    <h3>Mapa: Modalidades del SEE</h3>
+    <div class="diagram">
+      <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" style="max-width:700px">
+        <text x="350" y="24" text-anchor="middle" font-family="var(--serif)" font-size="14" fill="var(--slate)" font-weight="500">Sistema de Emision Electronica — Modalidades</text>
+        <rect x="270" y="45" width="160" height="50" rx="10" fill="var(--paper)" stroke="var(--clay)" stroke-width="2"/>
+        <text x="350" y="67" text-anchor="middle" font-family="var(--serif)" font-size="13" fill="var(--slate)" font-weight="500">SEE</text>
+        <text x="350" y="83" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--g500)">EMITIR COMPROBANTES</text>
+        <rect x="20" y="140" width="120" height="55" rx="8" fill="var(--paper)" stroke="var(--g300)" stroke-width="1.5"/>
+        <text x="80" y="162" text-anchor="middle" font-family="var(--sans)" font-size="11" fill="var(--slate)" font-weight="500">SEE-SOL</text>
+        <text x="80" y="178" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--g500)">Portal web</text>
+        <line x1="270" y1="82" x2="140" y2="155" stroke="var(--g300)" stroke-width="1.5"/>
+        <rect x="160" y="140" width="120" height="55" rx="8" fill="var(--paper)" stroke="var(--clay)" stroke-width="1.5"/>
+        <text x="220" y="162" text-anchor="middle" font-family="var(--sans)" font-size="11" fill="var(--slate)" font-weight="500">SEE-DC</text>
+        <text x="220" y="178" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--clay)">Sistema propio</text>
+        <line x1="320" y1="95" x2="240" y2="140" stroke="var(--g300)" stroke-width="1.5"/>
+        <rect x="300" y="140" width="120" height="55" rx="8" fill="var(--paper)" stroke="var(--g300)" stroke-width="1.5"/>
+        <text x="360" y="162" text-anchor="middle" font-family="var(--sans)" font-size="11" fill="var(--slate)" font-weight="500">SEE-SFS</text>
+        <text x="360" y="178" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--g500)">Facturador</text>
+        <line x1="360" y1="95" x2="360" y2="140" stroke="var(--g300)" stroke-width="1.5"/>
+        <rect x="440" y="140" width="120" height="55" rx="8" fill="var(--paper)" stroke="var(--olive)" stroke-width="1.5"/>
+        <text x="500" y="162" text-anchor="middle" font-family="var(--sans)" font-size="11" fill="var(--slate)" font-weight="500">SEE-OSE</text>
+        <text x="500" y="178" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--olive)">Operador tercero</text>
+        <line x1="400" y1="95" x2="480" y2="140" stroke="var(--g300)" stroke-width="1.5"/>
+        <rect x="580" y="140" width="110" height="55" rx="8" fill="var(--paper)" stroke="var(--g300)" stroke-width="1.5"/>
+        <text x="635" y="162" text-anchor="middle" font-family="var(--sans)" font-size="11" fill="var(--slate)" font-weight="500">SEE-CF/ME</text>
+        <text x="635" y="178" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--g500)">POS / App</text>
+        <line x1="430" y1="82" x2="580" y2="155" stroke="var(--g300)" stroke-width="1.5"/>
+        <rect x="230" y="240" width="240" height="55" rx="10" fill="var(--g100)" stroke="var(--olive)" stroke-width="1.5"/>
+        <text x="350" y="262" text-anchor="middle" font-family="var(--sans)" font-size="11" fill="var(--slate)" font-weight="500">CPE validado por SUNAT / OSE</text>
+        <text x="350" y="278" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--olive)">XML UBL 2.1 + CDR + firma digital</text>
+        <line x1="80" y1="195" x2="260" y2="250" stroke="var(--g300)" stroke-width="1" stroke-dasharray="4"/>
+        <line x1="220" y1="195" x2="300" y2="240" stroke="var(--g300)" stroke-width="1" stroke-dasharray="4"/>
+        <line x1="360" y1="195" x2="350" y2="240" stroke="var(--g300)" stroke-width="1" stroke-dasharray="4"/>
+        <line x1="500" y1="195" x2="400" y2="240" stroke="var(--g300)" stroke-width="1" stroke-dasharray="4"/>
+        <line x1="635" y1="195" x2="440" y2="250" stroke="var(--g300)" stroke-width="1" stroke-dasharray="4"/>
+      </svg>
+    </div>
+
+    <h3 id="see-xml">Estandar XML: UBL 2.1</h3>
+    <p>Todos los comprobantes usan el estandar UBL 2.1 con extensiones SUNAT. Los identificadores obligatorios son:</p>
+    <pre>cbc:UBLVersionID = "2.1"
+cbc:CustomizationID = "2.0"</pre>
+
+    <h4>Tipos de documento (Catalogo 01)</h4>
+    <div class="db-table">
+      <div class="db-header">Codigos de tipo de documento — Serie y metodo SOAP</div>
+      <table>
+        <thead><tr><th>Cod</th><th>Documento</th><th>Serie</th><th>XML Root</th><th>Metodo</th></tr></thead>
+        <tbody>
+          <tr><td>01</td><td>Factura</td><td>F001–F999</td><td><code>Invoice</code></td><td><span class="badge soap">sendBill</span></td></tr>
+          <tr><td>03</td><td>Boleta de venta</td><td>B001–B999</td><td><code>Invoice</code></td><td><span class="badge info">sendSummary</span></td></tr>
+          <tr><td>07</td><td>Nota de credito</td><td>FC01/BC01</td><td><code>CreditNote</code></td><td><span class="badge soap">sendBill</span></td></tr>
+          <tr><td>08</td><td>Nota de debito</td><td>FD01/BD01</td><td><code>DebitNote</code></td><td><span class="badge soap">sendBill</span></td></tr>
+          <tr><td>09</td><td>Guia remision remitente</td><td>T001–T999</td><td><code>DespatchAdvice</code></td><td><span class="badge soap">sendBill</span></td></tr>
+          <tr><td>20</td><td>Comprobante retencion</td><td>R001–R999</td><td><code>Retention</code></td><td><span class="badge soap">sendBill</span></td></tr>
+          <tr><td>40</td><td>Comprobante percepcion</td><td>P001–P999</td><td><code>Perception</code></td><td><span class="badge soap">sendBill</span></td></tr>
+          <tr><td>RC</td><td>Resumen diario</td><td>por fecha</td><td><code>SummaryDocuments</code></td><td><span class="badge info">sendSummary</span></td></tr>
+          <tr><td>RA</td><td>Comunicacion de baja</td><td>por fecha</td><td><code>VoidedDocuments</code></td><td><span class="badge info">sendSummary</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Codigos de impuesto (Catalogo 05)</h4>
+    <table>
+      <thead><tr><th>ID</th><th>Nombre</th><th>Codigo</th><th>Descripcion</th></tr></thead>
+      <tbody>
+        <tr><td>1000</td><td>IGV</td><td>VAT</td><td>18% tasa estandar</td></tr>
+        <tr><td>2000</td><td>ISC</td><td>EXC</td><td>Impuesto selectivo al consumo (tasa variable)</td></tr>
+        <tr><td>7152</td><td>ICBPER</td><td>OTH</td><td>Impuesto a bolsas plasticas</td></tr>
+        <tr><td>9995</td><td>Exportacion</td><td>FRE</td><td>Operaciones de exportacion</td></tr>
+        <tr><td>9997</td><td>Exonerado</td><td>VAT</td><td>Operaciones exoneradas</td></tr>
+        <tr><td>9998</td><td>Inafecto</td><td>FRE</td><td>No sujeto a impuesto</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Firma digital</h3>
+    <table>
+      <thead><tr><th>Parametro</th><th>Valor</th></tr></thead>
+      <tbody>
+        <tr><td>Estandar certificado</td><td>X.509 v3, formato PKCS#12 (.p12/.pfx)</td></tr>
+        <tr><td>Tamano de clave</td><td>RSA 2048-bit minimo</td></tr>
+        <tr><td>Algoritmo de firma</td><td>RSA-SHA256</td></tr>
+        <tr><td>Algoritmo de digest</td><td>SHA-256</td></tr>
+        <tr><td>Canonicalizacion</td><td>C14N 1.0</td></tr>
+        <tr><td>CAs autorizadas</td><td>RENIEC, Llama.pe, WISeKey, Acepta, Bit4id, Camerfirma Peru</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="see-cdr">CDR — Constancia de Recepcion</h3>
+    <p>El CDR es la respuesta XML de SUNAT (firmada con RUC <code>20131312955</code>) que confirma si el comprobante fue aceptado o rechazado. Usa el elemento raiz <code>ApplicationResponse</code>.</p>
+
+    <div class="db-table">
+      <div class="db-header">Estados del CDR (ResponseCode)</div>
+      <table>
+        <thead><tr><th>Codigo</th><th>Estado</th><th>Significado</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge ok">0</span></td><td>Aceptado</td><td>Documento aceptado y registrado en SUNAT</td></tr>
+          <tr><td><span class="badge info">0 + 4xxx</span></td><td>Aceptado con observaciones</td><td>Aceptado pero con advertencias (sigue siendo valido legalmente)</td></tr>
+          <tr><td><span class="badge bug">2xxx–3xxx</span></td><td>Rechazado</td><td>Fallo de validacion, NO registrado. Corregir y reenviar con nuevo correlativo</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Rangos de codigos de error:</strong> 0100–0199 estructura, 0200–0299 firma, 0300–0399 emisor/receptor, 1000–1999 calculo tributario, 2000–2999 reglas de negocio, 3000–3999 validaciones adicionales, 4000–4999 advertencias.</p>
+
+    <!-- ============================================ -->
+    <!-- SECCION 2: SIRE -->
+    <!-- ============================================ -->
+    <h2 id="sire"><span class="sec-idx">02</span> SIRE — Sistema Integrado de Registros Electronicos</h2>
+    <p>El SIRE es la plataforma de SUNAT para llevar los <strong>registros contables electronicos</strong> de compras y ventas. No emite comprobantes — los <em>registra</em>, consolida y presenta. Reemplaza al antiguo PLE (Programa de Libros Electronicos).</p>
+
+    <div class="callout neutral">
+      <span class="ico">📚</span>
+      <div><strong>SEE → SIRE:</strong> Primero emites comprobantes (SEE). Luego, esa informacion alimenta tus registros (SIRE). Son complementarios: uno genera documentos, el otro lleva la contabilidad electronica.</div>
+    </div>
+
+    <h4>SIRE vs PLE (sistema anterior)</h4>
+    <table>
+      <thead><tr><th>Caracteristica</th><th>PLE (antiguo)</th><th>SIRE (nuevo)</th></tr></thead>
+      <tbody>
+        <tr><td>Plataforma</td><td>App de escritorio offline</td><td>Web via portal SOL + API REST</td></tr>
+        <tr><td>Carga de datos</td><td>Contribuyente arma todo manualmente</td><td>SUNAT pre-genera propuestas desde CPEs</td></tr>
+        <tr><td>Formato</td><td>TXT/XML validados local, luego subidos</td><td>Revision online, ajustes, generacion</td></tr>
+        <tr><td>Integracion</td><td>Subida de archivos</td><td>APIs REST disponibles para ERPs</td></tr>
+      </tbody>
+    </table>
+
+    <p>El SIRE tiene dos componentes principales:</p>
+
+    <div class="compare-grid">
+      <div class="compare-card active">
+        <div class="icon">📤</div>
+        <h4>RVIE</h4>
+        <div class="verb">Registro de Ventas</div>
+        <p>Registra todos los CPEs emitidos por tu empresa</p>
+      </div>
+      <div class="compare-card active">
+        <div class="icon">📥</div>
+        <h4>RCE</h4>
+        <div class="verb">Registro de Compras</div>
+        <p>Registra los CPEs recibidos de tus proveedores</p>
+      </div>
+      <div class="compare-card">
+        <div class="icon">📊</div>
+        <h4>Propuesta</h4>
+        <div class="verb">Pre-llenado SUNAT</div>
+        <p>Borrador automatico que SUNAT arma con datos de CPEs</p>
+      </div>
+    </div>
+
+    <h3 id="rvie">RVIE — Registro de Ventas e Ingresos Electronico</h3>
+    <details open>
+      <summary>Como funciona el RVIE</summary>
+      <div class="body">
+        <p>SUNAT lee todos los CPEs <strong>emitidos por</strong> tu empresa en un periodo y genera una propuesta automatica del registro de ventas.</p>
+        <p><strong>Datos que captura:</strong> fecha de emision, tipo de documento, serie y numero, identificacion del comprador, base imponible, IGV, ISC, ICBPER, valores de exportacion, montos inafectos/exonerados, tipo de cambio, totales.</p>
+        <ol>
+          <li>Emites facturas/boletas durante el mes</li>
+          <li>SUNAT consolida y genera la propuesta RVIE</li>
+          <li>Revisas: verificas que coincida con tus registros</li>
+          <li>Aceptas, ajustas o reemplazas</li>
+          <li>Generas el registro definitivo → Constancia de Cierre</li>
+        </ol>
+        <div class="callout success">
+          <span class="ico">✓</span>
+          <div><strong>Mayor control:</strong> como tu emitiste los comprobantes, la propuesta de ventas suele coincidir al 100%. Raramente requiere ajustes.</div>
+        </div>
+      </div>
+    </details>
+
+    <h3 id="rce">RCE — Registro de Compras Electronico</h3>
+    <details open>
+      <summary>Como funciona el RCE</summary>
+      <div class="body">
+        <p>SUNAT lee todos los CPEs <strong>emitidos a</strong> tu RUC por proveedores y genera una propuesta del RCE.</p>
+        <ol>
+          <li>Tu proveedor emite un comprobante a tu RUC via su SEE</li>
+          <li>SUNAT valida y almacena ese comprobante</li>
+          <li>Lo incluye en la propuesta de tu RCE</li>
+          <li><strong>Tu debes revisar, completar y depurar</strong> esa propuesta</li>
+          <li>Verificas contra ordenes de compra, guias de recepcion, conformidad</li>
+          <li><strong>Clasificas el destino del IGV</strong> (credito fiscal, proporcion, etc.) — esto NO es automatico</li>
+          <li>Aceptas, anotas observaciones o rechazas registros</li>
+        </ol>
+        <div class="callout danger">
+          <span class="ico">⚠</span>
+          <div><strong>Menor control:</strong> dependes de que el proveedor emita correctamente y a tiempo. Si un OSE demora el reenvio a SUNAT, la propuesta puede estar incompleta. Lo que NO aparece en la propuesta (facturas fisicas, importaciones, DUAs) debes agregarlo manualmente.</div>
+        </div>
+      </div>
+    </details>
+
+    <h3 id="propuesta">El sistema de Propuesta</h3>
+    <details>
+      <summary>Acciones del contribuyente sobre la propuesta</summary>
+      <div class="body">
+        <div class="db-table">
+          <div class="db-header">Acciones disponibles sobre una propuesta SIRE</div>
+          <table>
+            <thead><tr><th>Accion</th><th>Descripcion</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge ok">Aceptar</span></td><td>Si todos los datos son correctos, generar el registro tal cual</td></tr>
+              <tr><td><span class="badge info">Agregar</span></td><td>Anadir registros no capturados por CPEs (fisicos, importaciones, DUAs)</td></tr>
+              <tr><td><span class="badge info">Modificar</span></td><td>Corregir clasificacion, tasas, elegibilidad de credito fiscal</td></tr>
+              <tr><td><span class="badge bug">Eliminar</span></td><td>Remover registros erroneos</td></tr>
+              <tr><td><span class="badge info">Importar TXT</span></td><td>Carga masiva de ajustes via archivo delimitado por pipes</td></tr>
+              <tr><td><span class="badge bug">Reemplazar</span></td><td>Subir un archivo completo que reemplace toda la propuesta</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Proceso de generacion:</strong> revision → ajustes → clic "Generar" → validacion asincrona (ticket) → <strong>Constancia de Cierre</strong> (PDF con RUC, periodo, resumen, hash, numero unico). Si hay errores post-cierre, se inicia una rectificacion numerada.</p>
+      </div>
+    </details>
+
+    <!-- Diagrama SIRE -->
+    <h3>Mapa: SIRE</h3>
+    <div class="diagram">
+      <svg viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg" style="max-width:700px">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--g500)"/>
+          </marker>
+        </defs>
+        <text x="350" y="24" text-anchor="middle" font-family="var(--serif)" font-size="14" fill="var(--slate)" font-weight="500">SIRE — Flujo de propuesta a registro definitivo</text>
+        <!-- CPE DB -->
+        <rect x="230" y="45" width="240" height="45" rx="10" fill="var(--slate)" stroke="none"/>
+        <text x="350" y="65" text-anchor="middle" font-family="var(--sans)" font-size="11" fill="var(--paper)" font-weight="500">Base de datos central SUNAT</text>
+        <text x="350" y="80" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--clay)">Todos los CPEs emitidos via SEE</text>
+        <!-- Split -->
+        <line x1="350" y1="90" x2="350" y2="105" stroke="var(--g300)" stroke-width="1.5"/>
+        <line x1="180" y1="105" x2="520" y2="105" stroke="var(--g300)" stroke-width="1.5"/>
+        <line x1="180" y1="105" x2="180" y2="120" stroke="var(--g300)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="520" y1="105" x2="520" y2="120" stroke="var(--g300)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <!-- RVIE -->
+        <rect x="80" y="120" width="200" height="55" rx="10" fill="var(--paper)" stroke="var(--olive)" stroke-width="1.5"/>
+        <text x="180" y="143" text-anchor="middle" font-family="var(--serif)" font-size="12" fill="var(--slate)" font-weight="500">Propuesta RVIE</text>
+        <text x="180" y="159" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--g700)">CPEs que TU emitiste</text>
+        <text x="180" y="170" text-anchor="middle" font-family="var(--mono)" font-size="8" fill="var(--olive)">Alto control ✓</text>
+        <!-- RCE -->
+        <rect x="420" y="120" width="200" height="55" rx="10" fill="var(--paper)" stroke="var(--clay)" stroke-width="1.5"/>
+        <text x="520" y="143" text-anchor="middle" font-family="var(--serif)" font-size="12" fill="var(--slate)" font-weight="500">Propuesta RCE</text>
+        <text x="520" y="159" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--g700)">CPEs que OTROS emitieron a ti</text>
+        <text x="520" y="170" text-anchor="middle" font-family="var(--mono)" font-size="8" fill="var(--clay)">Depende del proveedor ⚠</text>
+        <!-- Review -->
+        <line x1="180" y1="175" x2="180" y2="200" stroke="var(--olive)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="520" y1="175" x2="520" y2="200" stroke="var(--clay)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <rect x="80" y="200" width="200" height="40" rx="8" fill="var(--green-bg)" stroke="var(--olive)" stroke-width="1"/>
+        <text x="180" y="225" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--olive)">Revision rapida → Aceptar</text>
+        <rect x="420" y="200" width="200" height="40" rx="8" fill="rgba(217,119,87,.08)" stroke="var(--clay)" stroke-width="1"/>
+        <text x="520" y="218" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--clay)">Revision detallada + clasificar</text>
+        <text x="520" y="232" text-anchor="middle" font-family="var(--mono)" font-size="8" fill="var(--g500)">IGV + ajustes manuales</text>
+        <!-- Merge -->
+        <line x1="180" y1="240" x2="180" y2="270" stroke="var(--g300)" stroke-width="1"/>
+        <line x1="520" y1="240" x2="520" y2="270" stroke="var(--g300)" stroke-width="1"/>
+        <line x1="180" y1="270" x2="520" y2="270" stroke="var(--g300)" stroke-width="1"/>
+        <line x1="350" y1="270" x2="350" y2="290" stroke="var(--g300)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <!-- Generacion -->
+        <rect x="200" y="290" width="300" height="45" rx="10" fill="var(--olive)" stroke="none"/>
+        <text x="350" y="310" text-anchor="middle" font-family="var(--sans)" font-size="11" fill="var(--paper)" font-weight="500">Generar → Constancia de Cierre</text>
+        <text x="350" y="326" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="rgba(255,255,255,.7)">Registro definitivo enviado a SUNAT</text>
+      </svg>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SECCION 3: API SUNAT -->
+    <!-- ============================================ -->
+    <h2 id="api"><span class="sec-idx">03</span> API SUNAT — Servicios de integracion</h2>
+    <p>SUNAT expone web services SOAP (para emision de CPEs) y APIs REST (para consultas y SIRE). Juntos forman el "puente" para que un ERP o plataforma SaaS se integre programaticamente.</p>
+
+    <div class="compare-grid">
+      <div class="compare-card active">
+        <div class="icon">📡</div>
+        <h4>SOAP</h4>
+        <div class="verb">Emision de CPEs</div>
+        <p>sendBill, sendSummary, getStatus — envio y validacion de comprobantes</p>
+      </div>
+      <div class="compare-card active">
+        <div class="icon">🔗</div>
+        <h4>REST</h4>
+        <div class="verb">Consultas y SIRE</div>
+        <p>RUC, validez de CPEs, propuestas SIRE, guias de remision</p>
+      </div>
+      <div class="compare-card">
+        <div class="icon">🔐</div>
+        <h4>OAuth 2.0</h4>
+        <div class="verb">Autenticacion</div>
+        <p>Token Bearer para APIs REST; WS-Security para SOAP</p>
+      </div>
+    </div>
+
+    <!-- Auth -->
+    <h3 id="api-auth">Autenticacion</h3>
+
+    <details open>
+      <summary>SOAP — WS-Security UsernameToken</summary>
+      <div class="body">
+        <p>Las llamadas SOAP usan WS-Security sobre HTTPS. El username es la concatenacion <code>{RUC}{USUARIO_SOL}</code>.</p>
+        <pre>&lt;wsse:Security&gt;
+  &lt;wsse:UsernameToken&gt;
+    &lt;wsse:Username&gt;20512345678MODDATOS&lt;/wsse:Username&gt;
+    &lt;wsse:Password&gt;clavesol123&lt;/wsse:Password&gt;
+  &lt;/wsse:UsernameToken&gt;
+&lt;/wsse:Security&gt;</pre>
+        <p><strong>Importante:</strong> las credenciales SOL autentican el transporte SOAP. El certificado digital firma el contenido XML. Son preocupaciones separadas.</p>
+      </div>
+    </details>
+
+    <details open>
+      <summary>REST — OAuth 2.0 Bearer Token</summary>
+      <div class="body">
+        <p>Para APIs REST se obtiene un token OAuth2 via el endpoint de seguridad:</p>
+        <pre>POST https://api-seguridad.sunat.gob.pe/v1/clientessol/{client_id}/oauth2/token/
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password
+scope=https://api-sire.sunat.gob.pe
+client_id={client_id}
+client_secret={client_secret}
+username={RUC}{UsuarioSOL}
+password={ClaveSOL}</pre>
+        <p><strong>Registro de client_id:</strong> se hace desde el portal SOL (<code>e-menu.sunat.gob.pe</code>), seccion de registro de APIs. SUNAT entrega <code>client_id</code> y <code>client_secret</code>.</p>
+        <p>El token se usa como <code>Authorization: Bearer {access_token}</code> en las llamadas REST subsiguientes.</p>
+      </div>
+    </details>
+
+    <!-- SOAP Endpoints -->
+    <h3 id="api-soap">Endpoints SOAP — Emision de comprobantes</h3>
+
+    <div class="db-table">
+      <div class="db-header">🏭 Produccion — Endpoints SOAP</div>
+      <table>
+        <thead><tr><th>Servicio</th><th>URL</th></tr></thead>
+        <tbody>
+          <tr><td>Facturas, boletas, NC, ND</td><td><code>https://e-factura.sunat.gob.pe/ol-ti-itcpfegem/billService</code></td></tr>
+          <tr><td>Guia de remision</td><td><code>https://e-guiaremision.sunat.gob.pe/ol-ti-itemision-guia-gem/billService</code></td></tr>
+          <tr><td>Retenciones y percepciones</td><td><code>https://e-factura.sunat.gob.pe/ol-ti-itemision-otroscpe-gem/billService</code></td></tr>
+          <tr><td>Consulta CDR</td><td><code>https://e-factura.sunat.gob.pe/ol-it-wsconscpegem/billConsultService</code></td></tr>
+          <tr><td>Validacion de comprobante</td><td><code>https://e-factura.sunat.gob.pe/ol-it-wsconsvalidcpe/billValidService</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="db-table">
+      <div class="db-header">🧪 Beta/Pruebas — Endpoints SOAP</div>
+      <table>
+        <thead><tr><th>Servicio</th><th>URL</th></tr></thead>
+        <tbody>
+          <tr><td>Facturas, boletas, NC, ND</td><td><code>https://e-beta.sunat.gob.pe/ol-ti-itcpfegem-beta/billService</code></td></tr>
+          <tr><td>Guia de remision</td><td><code>https://e-beta.sunat.gob.pe/ol-ti-itemision-guia-gem-beta/billService</code></td></tr>
+          <tr><td>Retenciones/percepciones</td><td><code>https://e-beta.sunat.gob.pe/ol-ti-itemision-otroscpe-gem-beta/billService</code></td></tr>
+          <tr><td>Consulta CDR</td><td><code>https://e-beta.sunat.gob.pe/ol-it-wsconscpegem-beta/billConsultService</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout neutral">
+      <span class="ico">🧪</span>
+      <div><strong>Credenciales de prueba:</strong> RUC <code>20000000001</code>, usuario SOL <code>MODDATOS</code>, password <code>moddatos</code>. Agrega <code>?wsdl</code> a cualquier endpoint para obtener la definicion WSDL.</div>
+    </div>
+
+    <h4>Operaciones SOAP disponibles</h4>
+    <div class="db-table">
+      <div class="db-header">Operaciones del web service de facturacion</div>
+      <table>
+        <thead><tr><th>Operacion</th><th>Tipo</th><th>Uso</th><th>Retorna</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>sendBill</code></td>
+            <td><span class="badge soap">Sincrono</span></td>
+            <td>Envio individual de facturas (01), NC (07), ND (08). Recibe ZIP con XML firmado en Base64</td>
+            <td>CDR inmediato en ZIP Base64 con estado de aceptacion/rechazo</td>
+          </tr>
+          <tr>
+            <td><code>sendSummary</code></td>
+            <td><span class="badge info">Asincrono</span></td>
+            <td>Resumen diario de boletas (RC), comunicacion de baja (RA). Hasta 500 boletas por resumen</td>
+            <td>Numero de ticket para consulta posterior</td>
+          </tr>
+          <tr>
+            <td><code>sendPack</code></td>
+            <td><span class="badge soap">Sincrono</span></td>
+            <td>Envio masivo de hasta 100 documentos en un solo ZIP</td>
+            <td>CDR por cada documento</td>
+          </tr>
+          <tr>
+            <td><code>getStatus</code></td>
+            <td><span class="badge api">Consulta</span></td>
+            <td>Consulta estado de ticket asincrono</td>
+            <td>Codigo: 0=procesado, 98=procesando, 99=error. CDR si disponible</td>
+          </tr>
+          <tr>
+            <td><code>getStatusCdr</code></td>
+            <td><span class="badge api">Consulta</span></td>
+            <td>Recuperar CDR de un documento ya enviado por RUC + tipo + serie + numero</td>
+            <td>CDR del comprobante si existe</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- REST Endpoints -->
+    <h3 id="api-rest">Endpoints REST — Consultas</h3>
+
+    <div class="db-table">
+      <div class="db-header">🏢 Consulta de contribuyentes (RUC)</div>
+      <table>
+        <thead><tr><th>Endpoint</th><th>Metodo</th><th>Datos que retorna</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>GET https://api.sunat.gob.pe/v1/contribuyente/contribuyentes/{numero_ruc}</code></td>
+            <td><span class="badge api">GET</span></td>
+            <td><code>numeroRuc</code>, <code>nombreORazonSocial</code>, <code>estadoContribuyente</code> (ACTIVO/BAJA/SUSPENSION TEMPORAL), <code>condicionDomicilio</code> (HABIDO/NO HABIDO/NO HALLADO), <code>direccion</code>, departamento, provincia, distrito, <code>fechaInscripcion</code>, <code>actividadesEconomicas</code>, <code>sistemaEmision</code>, <code>comprobantePago</code>, <code>padrones</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="db-table">
+      <div class="db-header">✅ Validacion de comprobantes</div>
+      <table>
+        <thead><tr><th>Endpoint</th><th>Metodo</th><th>Datos que retorna</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>GET https://api-cpe.sunat.gob.pe/v1/contribuyente/cpe/consulta</code><br>Params: <code>numRuc, codComp, numSerie, numCpe, fechaEmision, monto</code></td>
+            <td><span class="badge api">GET</span></td>
+            <td><code>estadoCp</code>: 0=no encontrado, 1=aceptado, 2=anulado, 3=autorizado (contingencia). Valida autenticidad del comprobante ante SUNAT</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="db-table">
+      <div class="db-header">💱 Tipo de cambio</div>
+      <table>
+        <thead><tr><th>Fuente</th><th>Metodo</th><th>Datos que retorna</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>POST https://e-consulta.sunat.gob.pe/cl-at-ittipcam/tcS01Alias</code><br>SUNAT oficial (formulario HTML, no API REST pura)</td>
+            <td><span class="badge info">POST</span></td>
+            <td>Tabla HTML con tipo de cambio de compra y venta del periodo solicitado (mes/ano)</td>
+          </tr>
+          <tr>
+            <td><code>GET https://api.apis.net.pe/v1/tipo-cambio-sunat</code><br>API de terceros (wrapper)</td>
+            <td><span class="badge api">GET</span></td>
+            <td><code>{"compra": 3.732, "venta": 3.738, "origen": "SUNAT", "moneda": "USD", "fecha": "..."}</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="db-table">
+      <div class="db-header">🚛 Guia de Remision Electronica (GRE) — REST</div>
+      <table>
+        <thead><tr><th>Endpoint</th><th>Metodo</th><th>Datos</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>POST https://api-cpe.sunat.gob.pe/v1/contribuyente/gem/comprobantes/{filename}</code></td>
+            <td><span class="badge info">POST</span></td>
+            <td>Envio de guia de remision electronica. Retorna ticket de procesamiento</td>
+          </tr>
+          <tr>
+            <td><code>GET https://api-cpe.sunat.gob.pe/v1/contribuyente/gem/comprobantes/envios/{ticket}</code></td>
+            <td><span class="badge api">GET</span></td>
+            <td>Consulta estado del ticket. Retorna CDR cuando disponible</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SIRE API -->
+    <h3 id="api-sire">API SIRE — Registros electronicos</h3>
+    <p>SUNAT expone APIs REST para interactuar programaticamente con el SIRE. Autenticacion via OAuth 2.0 con scope <code>https://api-sire.sunat.gob.pe</code>.</p>
+
+    <div class="db-table">
+      <div class="db-header">📊 Endpoints API SIRE</div>
+      <table>
+        <thead><tr><th>Metodo</th><th>Endpoint</th><th>Funcion</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="badge api">GET</span></td>
+            <td><code>/v1/contribuyente/migecon/sire/rvie/{periodo}/propuesta</code></td>
+            <td>Obtener propuesta de ventas (RVIE) del periodo. Retorna lista de CPEs con RUC, tipo, serie, numero, fecha, base imponible, IGV, total, estado</td>
+          </tr>
+          <tr>
+            <td><span class="badge info">POST</span></td>
+            <td><code>/v1/contribuyente/migecon/sire/rvie/{periodo}/registro</code></td>
+            <td>Agregar registros al RVIE (comprobantes no capturados automaticamente)</td>
+          </tr>
+          <tr>
+            <td><span class="badge info">PUT</span></td>
+            <td><code>/v1/contribuyente/migecon/sire/rvie/{periodo}/registro/{CUO}</code></td>
+            <td>Actualizar un registro especifico del RVIE por su Codigo Unico de Operacion</td>
+          </tr>
+          <tr>
+            <td><span class="badge bug">DELETE</span></td>
+            <td><code>/v1/contribuyente/migecon/sire/rvie/{periodo}/registro/{CUO}</code></td>
+            <td>Eliminar un registro erroneo del RVIE</td>
+          </tr>
+          <tr>
+            <td><span class="badge info">POST</span></td>
+            <td><code>/v1/contribuyente/migecon/sire/rvie/{periodo}/generacion</code></td>
+            <td>Disparar la generacion del registro definitivo de ventas</td>
+          </tr>
+          <tr>
+            <td><span class="badge api">GET</span></td>
+            <td><code>/v1/contribuyente/migecon/sire/rvie/{periodo}/constancia</code></td>
+            <td>Descargar la Constancia de Cierre del RVIE</td>
+          </tr>
+          <tr>
+            <td><span class="badge api">GET</span></td>
+            <td><code>/v1/contribuyente/migecon/sire/rce/{periodo}/propuesta</code></td>
+            <td>Obtener propuesta de compras (RCE) del periodo. Cada registro incluye datos del proveedor, tipo de operacion, montos, IGV</td>
+          </tr>
+          <tr>
+            <td><span class="badge info">POST</span></td>
+            <td><code>/v1/contribuyente/migecon/sire/rce/{periodo}/generacion</code></td>
+            <td>Disparar la generacion del registro definitivo de compras</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Dominios -->
+    <h3 id="api-urls">Dominios principales de SUNAT</h3>
+    <div class="db-table">
+      <div class="db-header">🌐 Mapa de dominios y su proposito</div>
+      <table class="url-table">
+        <thead><tr><th>Dominio</th><th>Proposito</th><th>Protocolo</th></tr></thead>
+        <tbody>
+          <tr><td>api-seguridad.sunat.gob.pe</td><td>Autenticacion — tokens OAuth 2.0</td><td>REST</td></tr>
+          <tr><td>e-factura.sunat.gob.pe</td><td>Emision CPEs (produccion) y consulta CDR</td><td>SOAP</td></tr>
+          <tr><td>e-beta.sunat.gob.pe</td><td>Emision CPEs (ambiente de pruebas)</td><td>SOAP</td></tr>
+          <tr><td>e-guiaremision.sunat.gob.pe</td><td>Guias de remision (produccion SOAP)</td><td>SOAP</td></tr>
+          <tr><td>api-cpe.sunat.gob.pe</td><td>Validacion CPEs, guias REST</td><td>REST</td></tr>
+          <tr><td>api-sire.sunat.gob.pe</td><td>SIRE — propuestas y registros</td><td>REST</td></tr>
+          <tr><td>api.sunat.gob.pe</td><td>Consulta RUC, contribuyentes</td><td>REST</td></tr>
+          <tr><td>e-menu.sunat.gob.pe</td><td>Portal SOL (login, SEE-SOL, registro APIs)</td><td>Web</td></tr>
+          <tr><td>cpe.sunat.gob.pe</td><td>Portal tecnico CPE, documentacion, padrones</td><td>Web</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <!-- ============================================ -->
+    <!-- MAPA CONCEPTUAL GENERAL -->
+    <!-- ============================================ -->
+    <h2 id="mapa-conceptual"><span class="sec-idx">04</span> Mapa conceptual: SEE + SIRE + API</h2>
+
+    <div class="diagram">
+      <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg" style="max-width:700px">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--g500)"/>
+          </marker>
+          <marker id="arrClay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--clay)"/>
+          </marker>
+          <marker id="arrOlive" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--olive)"/>
+          </marker>
+        </defs>
+
+        <text x="350" y="22" text-anchor="middle" font-family="var(--serif)" font-size="14" fill="var(--slate)" font-weight="500">Ecosistema tributario electronico de SUNAT</text>
+
+        <!-- Empresa -->
+        <rect x="250" y="40" width="200" height="50" rx="10" fill="var(--olive)" stroke="none"/>
+        <text x="350" y="62" text-anchor="middle" font-family="var(--sans)" font-size="12" fill="var(--paper)" font-weight="500">TU EMPRESA</text>
+        <text x="350" y="78" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="rgba(255,255,255,.7)">ERP / Sistema contable / SaaS</text>
+
+        <!-- API Layer -->
+        <rect x="140" y="120" width="420" height="40" rx="8" fill="rgba(217,119,87,.08)" stroke="var(--clay)" stroke-width="1.5" stroke-dasharray="5"/>
+        <text x="350" y="145" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--clay)" font-weight="500">API SUNAT — SOAP + REST + OAuth 2.0</text>
+        <line x1="350" y1="90" x2="350" y2="120" stroke="var(--clay)" stroke-width="1.5" marker-end="url(#arrClay)"/>
+
+        <!-- SEE -->
+        <rect x="60" y="200" width="230" height="70" rx="10" fill="var(--paper)" stroke="var(--clay)" stroke-width="2"/>
+        <text x="175" y="227" text-anchor="middle" font-family="var(--serif)" font-size="14" fill="var(--slate)" font-weight="500">SEE</text>
+        <text x="175" y="245" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--g700)">Emitir comprobantes</text>
+        <text x="175" y="259" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--clay)">Facturas · Boletas · NC · ND · GRE</text>
+        <line x1="270" y1="160" x2="190" y2="200" stroke="var(--g300)" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+        <!-- SIRE -->
+        <rect x="410" y="200" width="230" height="70" rx="10" fill="var(--paper)" stroke="var(--olive)" stroke-width="2"/>
+        <text x="525" y="227" text-anchor="middle" font-family="var(--serif)" font-size="14" fill="var(--slate)" font-weight="500">SIRE</text>
+        <text x="525" y="245" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--g700)">Registrar compras/ventas</text>
+        <text x="525" y="259" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--olive)">RVIE · RCE · Propuesta</text>
+        <line x1="430" y1="160" x2="510" y2="200" stroke="var(--g300)" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+        <!-- Flow SEE → SIRE -->
+        <path d="M290 235 Q350 235 410 235" fill="none" stroke="var(--g300)" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <text x="350" y="227" text-anchor="middle" font-family="var(--mono)" font-size="8" fill="var(--g500)">alimenta</text>
+
+        <!-- SUNAT -->
+        <rect x="200" y="320" width="300" height="55" rx="10" fill="var(--slate)" stroke="none"/>
+        <text x="350" y="345" text-anchor="middle" font-family="var(--serif)" font-size="13" fill="var(--paper)" font-weight="500">SUNAT</text>
+        <text x="350" y="362" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--clay)">Valida · Almacena · Fiscaliza</text>
+
+        <line x1="175" y1="270" x2="260" y2="320" stroke="var(--clay)" stroke-width="1.5" marker-end="url(#arrClay)"/>
+        <line x1="525" y1="270" x2="440" y2="320" stroke="var(--olive)" stroke-width="1.5" marker-end="url(#arrOlive)"/>
+
+        <!-- Proveedor -->
+        <rect x="540" y="320" width="150" height="55" rx="10" fill="var(--g100)" stroke="var(--g300)" stroke-width="1.5"/>
+        <text x="615" y="343" text-anchor="middle" font-family="var(--sans)" font-size="11" fill="var(--slate)" font-weight="500">Proveedor</text>
+        <text x="615" y="359" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--g500)">Emite con su SEE</text>
+        <line x1="580" y1="320" x2="525" y2="270" stroke="var(--g300)" stroke-width="1" stroke-dasharray="4"/>
+
+        <!-- Cliente -->
+        <rect x="10" y="320" width="150" height="55" rx="10" fill="var(--g100)" stroke="var(--g300)" stroke-width="1.5"/>
+        <text x="85" y="343" text-anchor="middle" font-family="var(--sans)" font-size="11" fill="var(--slate)" font-weight="500">Cliente</text>
+        <text x="85" y="359" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--g500)">Recibe tu CPE</text>
+        <line x1="130" y1="335" x2="200" y2="335" stroke="var(--g300)" stroke-width="1" stroke-dasharray="4"/>
+
+        <!-- Legend -->
+        <rect x="10" y="405" width="12" height="12" rx="2" fill="var(--clay)"/>
+        <text x="28" y="416" font-family="var(--sans)" font-size="10" fill="var(--g700)">Emision (SEE)</text>
+        <rect x="130" y="405" width="12" height="12" rx="2" fill="var(--olive)"/>
+        <text x="148" y="416" font-family="var(--sans)" font-size="10" fill="var(--g700)">Registro (SIRE)</text>
+        <rect x="250" y="405" width="12" height="12" rx="2" fill="none" stroke="var(--clay)" stroke-width="1" stroke-dasharray="3"/>
+        <text x="268" y="416" font-family="var(--sans)" font-size="10" fill="var(--g700)">API (Integracion)</text>
+        <rect x="380" y="405" width="12" height="12" rx="2" fill="var(--g100)" stroke="var(--g300)" stroke-width="1"/>
+        <text x="398" y="416" font-family="var(--sans)" font-size="10" fill="var(--g700)">Terceros</text>
+      </svg>
+    </div>
+
+
+    <!-- ============================================ -->
+    <!-- FLUJO VENTA -->
+    <!-- ============================================ -->
+    <h2 id="flujo-venta"><span class="sec-idx">05</span> Flujo completo: Emision de factura de venta</h2>
+
+    <blockquote>
+      <strong>Caso:</strong> Distribuidora El Sol S.A.C. (RUC 20512345678) vende S/ 5,000 + IGV en materiales a Constructora Andina S.A.C. (RUC 20501234567) el 21 de junio de 2026.
+    </blockquote>
+
+    <div class="diagram">
+      <svg viewBox="0 0 700 720" xmlns="http://www.w3.org/2000/svg" style="max-width:700px">
+        <defs>
+          <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--clay)"/>
+          </marker>
+          <marker id="a3g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--olive)"/>
+          </marker>
+        </defs>
+
+        <text x="350" y="20" text-anchor="middle" font-family="var(--serif)" font-size="14" fill="var(--slate)" font-weight="500">Flujo de emision de factura de venta</text>
+        <text x="350" y="36" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--g500)">Distribuidora El Sol S.A.C. · RUC 20512345678</text>
+
+        <!-- Step 1 -->
+        <rect x="200" y="52" width="300" height="50" rx="10" fill="var(--olive)" stroke="none"/>
+        <text x="220" y="72" font-family="var(--mono)" font-size="9" fill="rgba(255,255,255,.7)">PASO 1</text>
+        <text x="350" y="88" text-anchor="middle" font-family="var(--sans)" font-size="11" fill="var(--paper)" font-weight="500">Operacion comercial: Venta S/ 5,000 + IGV S/ 900</text>
+        <line x1="350" y1="102" x2="350" y2="118" stroke="var(--clay)" stroke-width="1.5" marker-end="url(#a3)"/>
+
+        <!-- Step 2 -->
+        <rect x="140" y="118" width="420" height="60" rx="10" fill="var(--paper)" stroke="var(--clay)" stroke-width="1.5"/>
+        <text x="160" y="138" font-family="var(--mono)" font-size="9" fill="var(--clay)">PASO 2 — GENERAR XML UBL 2.1</text>
+        <text x="160" y="155" font-family="var(--sans)" font-size="10" fill="var(--g700)">ERP genera Invoice con datos: emisor, receptor, items, impuestos</text>
+        <text x="160" y="170" font-family="var(--mono)" font-size="9" fill="var(--g500)">F001-00012345 | Base: S/ 5,000 | IGV: S/ 900 | Total: S/ 5,900</text>
+        <line x1="350" y1="178" x2="350" y2="194" stroke="var(--clay)" stroke-width="1.5" marker-end="url(#a3)"/>
+
+        <!-- Step 3 -->
+        <rect x="140" y="194" width="420" height="50" rx="10" fill="var(--paper)" stroke="var(--clay)" stroke-width="1.5"/>
+        <text x="160" y="214" font-family="var(--mono)" font-size="9" fill="var(--clay)">PASO 3 — FIRMA DIGITAL</text>
+        <text x="160" y="232" font-family="var(--sans)" font-size="10" fill="var(--g700)">RSA-SHA256 con certificado X.509 → XML firmado → empaqueta en ZIP → Base64</text>
+        <line x1="350" y1="244" x2="350" y2="260" stroke="var(--clay)" stroke-width="1.5" marker-end="url(#a3)"/>
+
+        <!-- Step 4 -->
+        <rect x="110" y="260" width="480" height="60" rx="10" fill="rgba(217,119,87,.08)" stroke="var(--clay)" stroke-width="2"/>
+        <text x="130" y="280" font-family="var(--mono)" font-size="9" fill="var(--clay)">PASO 4 — ENVIO A SUNAT VIA SEE</text>
+        <text x="130" y="297" font-family="var(--sans)" font-size="10" fill="var(--g700)">SOAP sendBill → e-factura.sunat.gob.pe/ol-ti-itcpfegem/billService</text>
+        <text x="130" y="312" font-family="var(--mono)" font-size="9" fill="var(--g500)">Filename: 20512345678-01-F001-00012345.zip</text>
+        <line x1="350" y1="320" x2="350" y2="336" stroke="var(--clay)" stroke-width="1.5" marker-end="url(#a3)"/>
+
+        <!-- Step 5 -->
+        <rect x="180" y="336" width="340" height="50" rx="10" fill="var(--slate)" stroke="none"/>
+        <text x="200" y="356" font-family="var(--mono)" font-size="9" fill="var(--clay)">PASO 5 — SUNAT VALIDA</text>
+        <text x="200" y="373" font-family="var(--sans)" font-size="10" fill="var(--paper)">Estructura XML, firma, datos emisor/receptor, impuestos, serie</text>
+        <line x1="350" y1="386" x2="350" y2="402" stroke="var(--olive)" stroke-width="1.5" marker-end="url(#a3g)"/>
+
+        <!-- Step 6 -->
+        <rect x="140" y="402" width="420" height="50" rx="10" fill="var(--paper)" stroke="var(--olive)" stroke-width="1.5"/>
+        <text x="160" y="422" font-family="var(--mono)" font-size="9" fill="var(--olive)">PASO 6 — CDR (CONSTANCIA DE RECEPCION)</text>
+        <text x="160" y="439" font-family="var(--sans)" font-size="10" fill="var(--g700)">ResponseCode 0 = Aceptada ✓ → factura registrada en SUNAT</text>
+        <line x1="350" y1="452" x2="350" y2="468" stroke="var(--olive)" stroke-width="1.5" marker-end="url(#a3g)"/>
+
+        <!-- Step 7 -->
+        <rect x="110" y="468" width="480" height="60" rx="10" fill="var(--paper)" stroke="var(--g300)" stroke-width="1.5"/>
+        <text x="130" y="488" font-family="var(--mono)" font-size="9" fill="var(--olive)">PASO 7 — ENTREGA AL CLIENTE</text>
+        <text x="130" y="505" font-family="var(--sans)" font-size="10" fill="var(--g700)">Email con XML + PDF | Portal web | Impresion</text>
+        <text x="130" y="520" font-family="var(--mono)" font-size="9" fill="var(--g500)">PDF incluye QR: RUC|01|F001|12345|900|5900|20260621|6|20501234567</text>
+        <line x1="350" y1="528" x2="350" y2="544" stroke="var(--olive)" stroke-width="1.5" marker-end="url(#a3g)"/>
+
+        <!-- Step 8 -->
+        <rect x="140" y="544" width="420" height="50" rx="10" fill="var(--paper)" stroke="var(--g300)" stroke-width="1.5"/>
+        <text x="160" y="564" font-family="var(--mono)" font-size="9" fill="var(--g500)">PASO 8 — ARCHIVADO</text>
+        <text x="160" y="581" font-family="var(--sans)" font-size="10" fill="var(--g700)">Guardar XML firmado + CDR por minimo 5 anos (obligacion legal)</text>
+        <line x1="350" y1="594" x2="350" y2="610" stroke="var(--olive)" stroke-width="1.5" marker-end="url(#a3g)"/>
+
+        <!-- Step 9 -->
+        <rect x="140" y="610" width="420" height="60" rx="10" fill="var(--green-bg)" stroke="var(--olive)" stroke-width="2"/>
+        <text x="160" y="630" font-family="var(--mono)" font-size="9" fill="var(--olive)">PASO 9 — ALIMENTA EL SIRE</text>
+        <text x="160" y="647" font-family="var(--sans)" font-size="10" fill="var(--g700)">La factura se incluye automaticamente en la propuesta del</text>
+        <text x="160" y="662" font-family="var(--sans)" font-size="11" fill="var(--slate)" font-weight="500">RVIE del periodo junio 2026 ✓</text>
+
+        <!-- Plazo -->
+        <rect x="10" y="260" width="85" height="26" rx="6" fill="var(--g100)" stroke="var(--g300)" stroke-width="1"/>
+        <text x="52" y="278" text-anchor="middle" font-family="var(--mono)" font-size="8" fill="var(--g500)">Plazo: 7 dias</text>
+      </svg>
+    </div>
+
+
+    <!-- ============================================ -->
+    <!-- FLUJO COMPRA -->
+    <!-- ============================================ -->
+    <h2 id="flujo-compra"><span class="sec-idx">06</span> Flujo completo: Registro de factura de compra</h2>
+
+    <blockquote>
+      <strong>Caso:</strong> Distribuidora El Sol S.A.C. compra S/ 5,000 + IGV en materiales al proveedor Insumos Peru S.A.C. (RUC 20456789012) el 21 de junio de 2026.
+    </blockquote>
+
+    <div class="diagram">
+      <svg viewBox="0 0 700 800" xmlns="http://www.w3.org/2000/svg" style="max-width:700px">
+        <defs>
+          <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--clay)"/>
+          </marker>
+          <marker id="a4g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--olive)"/>
+          </marker>
+          <marker id="a4r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--red)"/>
+          </marker>
+        </defs>
+
+        <text x="350" y="20" text-anchor="middle" font-family="var(--serif)" font-size="14" fill="var(--slate)" font-weight="500">Flujo de registro de factura de compra</text>
+        <text x="350" y="36" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--g500)">Comprador: El Sol S.A.C. · Proveedor: Insumos Peru S.A.C.</text>
+
+        <!-- Step 1 -->
+        <rect x="150" y="52" width="400" height="50" rx="10" fill="var(--g100)" stroke="var(--g300)" stroke-width="1.5"/>
+        <text x="170" y="72" font-family="var(--mono)" font-size="9" fill="var(--g500)">PASO 1 — EN EL LADO DEL PROVEEDOR</text>
+        <text x="170" y="89" font-family="var(--sans)" font-size="10" fill="var(--g700)">Insumos Peru emite factura a tu RUC (20512345678) via su SEE</text>
+        <line x1="350" y1="102" x2="350" y2="118" stroke="var(--g300)" stroke-width="1.5" marker-end="url(#a4)"/>
+
+        <!-- Step 2 -->
+        <rect x="150" y="118" width="400" height="50" rx="10" fill="var(--slate)" stroke="none"/>
+        <text x="170" y="138" font-family="var(--mono)" font-size="9" fill="var(--clay)">PASO 2 — SUNAT RECIBE Y VALIDA</text>
+        <text x="170" y="155" font-family="var(--sans)" font-size="10" fill="var(--paper)">SUNAT valida el XML del proveedor, emite CDR, almacena el CPE</text>
+        <line x1="350" y1="168" x2="350" y2="184" stroke="var(--clay)" stroke-width="1.5" marker-end="url(#a4)"/>
+
+        <!-- Step 3 -->
+        <rect x="110" y="184" width="480" height="60" rx="10" fill="rgba(217,119,87,.08)" stroke="var(--clay)" stroke-width="1.5"/>
+        <text x="130" y="204" font-family="var(--mono)" font-size="9" fill="var(--clay)">PASO 3 — PROPUESTA DEL RCE</text>
+        <text x="130" y="221" font-family="var(--sans)" font-size="10" fill="var(--g700)">SUNAT incluye ese comprobante en tu propuesta del RCE (junio 2026)</text>
+        <text x="130" y="236" font-family="var(--mono)" font-size="9" fill="var(--g500)">Es un BORRADOR — requiere tu revision y validacion manual</text>
+        <line x1="350" y1="244" x2="350" y2="260" stroke="var(--clay)" stroke-width="1.5" marker-end="url(#a4)"/>
+
+        <!-- Step 4 -->
+        <rect x="110" y="260" width="480" height="65" rx="10" fill="var(--paper)" stroke="var(--olive)" stroke-width="2"/>
+        <text x="130" y="280" font-family="var(--mono)" font-size="9" fill="var(--olive)">PASO 4 — TU EMPRESA REVISA LA PROPUESTA</text>
+        <text x="130" y="297" font-family="var(--sans)" font-size="10" fill="var(--g700)">Cruzar contra: orden de compra, guia de recepcion, conformidad del area</text>
+        <text x="130" y="314" font-family="var(--sans)" font-size="10" fill="var(--g700)">Validar: RUC proveedor activo/habido, montos, fecha, tipo documento</text>
+        <line x1="350" y1="325" x2="350" y2="345" stroke="var(--olive)" stroke-width="1.5" marker-end="url(#a4g)"/>
+
+        <!-- Decision -->
+        <polygon points="350,345 430,385 350,425 270,385" fill="var(--paper)" stroke="var(--clay)" stroke-width="1.5"/>
+        <text x="350" y="382" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--slate)" font-weight="500">¿Datos OK?</text>
+        <text x="350" y="398" text-anchor="middle" font-family="var(--mono)" font-size="8" fill="var(--g500)">¿Coincide con</text>
+        <text x="350" y="410" text-anchor="middle" font-family="var(--mono)" font-size="8" fill="var(--g500)">operacion real?</text>
+
+        <!-- Yes -->
+        <line x1="270" y1="385" x2="170" y2="385" stroke="var(--olive)" stroke-width="1.5" marker-end="url(#a4g)"/>
+        <text x="220" y="378" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--olive)">SI ✓</text>
+        <rect x="30" y="365" width="140" height="42" rx="8" fill="var(--green-bg)" stroke="var(--olive)" stroke-width="1.5"/>
+        <text x="100" y="384" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--olive)" font-weight="500">Acepta registro</text>
+        <text x="100" y="398" text-anchor="middle" font-family="var(--mono)" font-size="8" fill="var(--g500)">Sin cambios</text>
+
+        <!-- No -->
+        <line x1="430" y1="385" x2="530" y2="385" stroke="var(--red)" stroke-width="1.5" marker-end="url(#a4r)"/>
+        <text x="480" y="378" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--red)">NO ✗</text>
+        <rect x="530" y="365" width="155" height="42" rx="8" fill="var(--red-bg)" stroke="var(--red)" stroke-width="1.5"/>
+        <text x="607" y="384" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--red)" font-weight="500">Ajusta / Observa</text>
+        <text x="607" y="398" text-anchor="middle" font-family="var(--mono)" font-size="8" fill="var(--g500)">Corrige datos</text>
+
+        <!-- Merge -->
+        <line x1="100" y1="407" x2="100" y2="460" stroke="var(--g300)" stroke-width="1"/>
+        <line x1="607" y1="407" x2="607" y2="460" stroke="var(--g300)" stroke-width="1"/>
+        <line x1="100" y1="460" x2="607" y2="460" stroke="var(--g300)" stroke-width="1"/>
+        <line x1="350" y1="460" x2="350" y2="478" stroke="var(--olive)" stroke-width="1.5" marker-end="url(#a4g)"/>
+
+        <!-- Step 5 -->
+        <rect x="140" y="478" width="420" height="55" rx="10" fill="var(--paper)" stroke="var(--olive)" stroke-width="1.5"/>
+        <text x="160" y="498" font-family="var(--mono)" font-size="9" fill="var(--olive)">PASO 5 — CLASIFICAR DESTINO DEL IGV</text>
+        <text x="160" y="515" font-family="var(--sans)" font-size="10" fill="var(--g700)">¿Da derecho a credito fiscal? ¿Proporcion gravada/no gravada?</text>
+        <text x="160" y="528" font-family="var(--mono)" font-size="9" fill="var(--red)">⚠ Esta clasificacion NO es automatica — requiere criterio contable</text>
+        <line x1="350" y1="533" x2="350" y2="551" stroke="var(--olive)" stroke-width="1.5" marker-end="url(#a4g)"/>
+
+        <!-- Step 6 -->
+        <rect x="140" y="551" width="420" height="50" rx="10" fill="var(--paper)" stroke="var(--g300)" stroke-width="1.5"/>
+        <text x="160" y="571" font-family="var(--mono)" font-size="9" fill="var(--g500)">PASO 6 — COMPLETAR INFORMACION</text>
+        <text x="160" y="588" font-family="var(--sans)" font-size="10" fill="var(--g700)">Agregar DUAs, detracciones, tipo de operacion, cuenta contable, etc.</text>
+        <line x1="350" y1="601" x2="350" y2="619" stroke="var(--clay)" stroke-width="1.5" marker-end="url(#a4)"/>
+
+        <!-- Step 7 -->
+        <rect x="140" y="619" width="420" height="50" rx="10" fill="var(--paper)" stroke="var(--clay)" stroke-width="1.5"/>
+        <text x="160" y="639" font-family="var(--mono)" font-size="9" fill="var(--clay)">PASO 7 — GENERAR REGISTRO DEFINITIVO</text>
+        <text x="160" y="656" font-family="var(--sans)" font-size="10" fill="var(--g700)">Confirma RCE y envia a SUNAT via API SIRE → Constancia de Cierre</text>
+        <line x1="350" y1="669" x2="350" y2="687" stroke="var(--olive)" stroke-width="1.5" marker-end="url(#a4g)"/>
+
+        <!-- Step 8 -->
+        <rect x="140" y="687" width="420" height="50" rx="10" fill="var(--olive)" stroke="none"/>
+        <text x="160" y="707" font-family="var(--mono)" font-size="9" fill="rgba(255,255,255,.7)">PASO 8 — CREDITO FISCAL</text>
+        <text x="160" y="724" font-family="var(--sans)" font-size="10" fill="var(--paper)">IGV de la compra (S/ 900) se usa como credito fiscal en declaracion mensual</text>
+
+        <!-- Risk -->
+        <rect x="30" y="755" width="640" height="35" rx="8" fill="var(--red-bg)" stroke="var(--red)" stroke-width="1"/>
+        <text x="350" y="778" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--red)">⚠ Si el proveedor emitio mal, se demoro o no envio a SUNAT → la propuesta viene incompleta o con errores</text>
+      </svg>
+    </div>
+
+
+    <!-- ============================================ -->
+    <!-- CASO COMPLETO -->
+    <!-- ============================================ -->
+    <h2 id="caso-completo"><span class="sec-idx">07</span> Caso completo: Venta + Compra en un dia</h2>
+
+    <blockquote>
+      <strong>Escenario:</strong> Distribuidora El Sol S.A.C. — 21 de junio de 2026. Realiza una venta y una compra, ambas por S/ 5,000 + IGV. Veamos como fluyen por SEE, SUNAT y SIRE.
+    </blockquote>
+
+    <div class="diagram">
+      <svg viewBox="0 0 700 900" xmlns="http://www.w3.org/2000/svg" style="max-width:700px">
+        <defs>
+          <marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--g500)"/>
+          </marker>
+        </defs>
+
+        <text x="350" y="22" text-anchor="middle" font-family="var(--serif)" font-size="14" fill="var(--slate)" font-weight="500">Flujo completo: Venta y Compra — Distribuidora El Sol S.A.C.</text>
+        <text x="350" y="40" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--g500)">21 de junio de 2026 · RUC 20512345678</text>
+
+        <!-- ===== LEFT: VENTA ===== -->
+        <rect x="30" y="60" width="300" height="28" rx="6" fill="var(--olive)"/>
+        <text x="180" y="79" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--paper)" font-weight="500">VENTA — S/ 5,000 + IGV S/ 900</text>
+
+        <rect x="30" y="98" width="300" height="38" rx="8" fill="var(--paper)" stroke="var(--olive)" stroke-width="1.5"/>
+        <text x="40" y="114" font-family="var(--mono)" font-size="8" fill="var(--olive)">V1</text>
+        <text x="70" y="122" font-family="var(--sans)" font-size="10" fill="var(--g700)">Genera XML UBL 2.1 · F001-00012345</text>
+        <line x1="180" y1="136" x2="180" y2="148" stroke="var(--g300)" stroke-width="1" marker-end="url(#a5)"/>
+
+        <rect x="30" y="148" width="300" height="38" rx="8" fill="var(--paper)" stroke="var(--olive)" stroke-width="1.5"/>
+        <text x="40" y="164" font-family="var(--mono)" font-size="8" fill="var(--olive)">V2</text>
+        <text x="70" y="172" font-family="var(--sans)" font-size="10" fill="var(--g700)">Firma RSA-SHA256 → ZIP → Base64</text>
+        <line x1="180" y1="186" x2="180" y2="198" stroke="var(--g300)" stroke-width="1" marker-end="url(#a5)"/>
+
+        <rect x="30" y="198" width="300" height="38" rx="8" fill="rgba(217,119,87,.08)" stroke="var(--clay)" stroke-width="1.5"/>
+        <text x="40" y="214" font-family="var(--mono)" font-size="8" fill="var(--clay)">V3</text>
+        <text x="70" y="222" font-family="var(--sans)" font-size="10" fill="var(--g700)">SOAP sendBill → SUNAT produccion</text>
+        <line x1="180" y1="236" x2="180" y2="248" stroke="var(--g300)" stroke-width="1" marker-end="url(#a5)"/>
+
+        <rect x="30" y="248" width="300" height="38" rx="8" fill="var(--slate)" stroke="none"/>
+        <text x="40" y="264" font-family="var(--mono)" font-size="8" fill="var(--clay)">V4</text>
+        <text x="70" y="272" font-family="var(--sans)" font-size="10" fill="var(--paper)">SUNAT valida → CDR aceptada (code 0)</text>
+        <line x1="180" y1="286" x2="180" y2="298" stroke="var(--g300)" stroke-width="1" marker-end="url(#a5)"/>
+
+        <rect x="30" y="298" width="300" height="38" rx="8" fill="var(--paper)" stroke="var(--g300)" stroke-width="1.5"/>
+        <text x="40" y="314" font-family="var(--mono)" font-size="8" fill="var(--olive)">V5</text>
+        <text x="70" y="322" font-family="var(--sans)" font-size="10" fill="var(--g700)">Envia XML + PDF al cliente por email</text>
+        <line x1="180" y1="336" x2="180" y2="348" stroke="var(--g300)" stroke-width="1" marker-end="url(#a5)"/>
+
+        <rect x="30" y="348" width="300" height="48" rx="8" fill="var(--green-bg)" stroke="var(--olive)" stroke-width="1.5"/>
+        <text x="40" y="366" font-family="var(--mono)" font-size="8" fill="var(--olive)">V6</text>
+        <text x="70" y="371" font-family="var(--sans)" font-size="10" fill="var(--g700)" font-weight="500">→ Aparece en propuesta RVIE</text>
+        <text x="70" y="387" font-family="var(--mono)" font-size="9" fill="var(--olive)">Control total ✓ — tu emitiste</text>
+
+        <!-- ===== RIGHT: COMPRA ===== -->
+        <rect x="370" y="60" width="300" height="28" rx="6" fill="var(--clay)"/>
+        <text x="520" y="79" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--paper)" font-weight="500">COMPRA — S/ 5,000 + IGV S/ 900</text>
+
+        <rect x="370" y="98" width="300" height="38" rx="8" fill="var(--g100)" stroke="var(--g300)" stroke-width="1.5"/>
+        <text x="380" y="114" font-family="var(--mono)" font-size="8" fill="var(--g500)">C1</text>
+        <text x="410" y="122" font-family="var(--sans)" font-size="10" fill="var(--g700)">Proveedor emite factura a tu RUC</text>
+        <line x1="520" y1="136" x2="520" y2="148" stroke="var(--g300)" stroke-width="1" marker-end="url(#a5)"/>
+
+        <rect x="370" y="148" width="300" height="38" rx="8" fill="var(--g100)" stroke="var(--g300)" stroke-width="1.5"/>
+        <text x="380" y="164" font-family="var(--mono)" font-size="8" fill="var(--g500)">C2</text>
+        <text x="410" y="172" font-family="var(--sans)" font-size="10" fill="var(--g700)">Proveedor envia su XML a SUNAT</text>
+        <line x1="520" y1="186" x2="520" y2="198" stroke="var(--g300)" stroke-width="1" marker-end="url(#a5)"/>
+
+        <rect x="370" y="198" width="300" height="38" rx="8" fill="var(--slate)" stroke="none"/>
+        <text x="380" y="214" font-family="var(--mono)" font-size="8" fill="var(--clay)">C3</text>
+        <text x="410" y="222" font-family="var(--sans)" font-size="10" fill="var(--paper)">SUNAT valida CPE del proveedor</text>
+        <line x1="520" y1="236" x2="520" y2="248" stroke="var(--g300)" stroke-width="1" marker-end="url(#a5)"/>
+
+        <rect x="370" y="248" width="300" height="48" rx="8" fill="rgba(217,119,87,.08)" stroke="var(--clay)" stroke-width="1.5"/>
+        <text x="380" y="266" font-family="var(--mono)" font-size="8" fill="var(--clay)">C4</text>
+        <text x="410" y="271" font-family="var(--sans)" font-size="10" fill="var(--g700)">Aparece en tu propuesta RCE</text>
+        <text x="410" y="287" font-family="var(--mono)" font-size="9" fill="var(--clay)">Borrador — requiere revision tuya</text>
+        <line x1="520" y1="296" x2="520" y2="308" stroke="var(--g300)" stroke-width="1" marker-end="url(#a5)"/>
+
+        <rect x="370" y="308" width="300" height="48" rx="8" fill="var(--paper)" stroke="var(--clay)" stroke-width="2"/>
+        <text x="380" y="326" font-family="var(--mono)" font-size="8" fill="var(--clay)">C5</text>
+        <text x="410" y="331" font-family="var(--sans)" font-size="10" fill="var(--g700)" font-weight="500">Revisar vs OC, guia, conformidad</text>
+        <text x="410" y="347" font-family="var(--mono)" font-size="9" fill="var(--red)">⚠ Posibles errores del proveedor</text>
+        <line x1="520" y1="356" x2="520" y2="368" stroke="var(--g300)" stroke-width="1" marker-end="url(#a5)"/>
+
+        <rect x="370" y="368" width="300" height="38" rx="8" fill="var(--paper)" stroke="var(--olive)" stroke-width="1.5"/>
+        <text x="380" y="384" font-family="var(--mono)" font-size="8" fill="var(--olive)">C6</text>
+        <text x="410" y="392" font-family="var(--sans)" font-size="10" fill="var(--g700)" font-weight="500">Clasificar IGV + aceptar/ajustar</text>
+        <line x1="520" y1="406" x2="520" y2="418" stroke="var(--g300)" stroke-width="1" marker-end="url(#a5)"/>
+
+        <rect x="370" y="418" width="300" height="38" rx="8" fill="var(--green-bg)" stroke="var(--olive)" stroke-width="1.5"/>
+        <text x="380" y="434" font-family="var(--mono)" font-size="8" fill="var(--olive)">C7</text>
+        <text x="410" y="442" font-family="var(--sans)" font-size="10" fill="var(--g700)" font-weight="500">Generar RCE definitivo</text>
+
+        <!-- ===== CONVERGENCE ===== -->
+        <line x1="180" y1="396" x2="180" y2="490" stroke="var(--olive)" stroke-width="1.5"/>
+        <line x1="520" y1="456" x2="520" y2="490" stroke="var(--clay)" stroke-width="1.5"/>
+        <line x1="180" y1="490" x2="520" y2="490" stroke="var(--g300)" stroke-width="1.5"/>
+        <line x1="350" y1="490" x2="350" y2="510" stroke="var(--g300)" stroke-width="1.5" marker-end="url(#a5)"/>
+
+        <rect x="150" y="510" width="400" height="50" rx="10" fill="var(--paper)" stroke="var(--clay)" stroke-width="2"/>
+        <text x="170" y="530" font-family="var(--mono)" font-size="9" fill="var(--clay)">SIRE — CIERRE DEL PERIODO JUNIO 2026</text>
+        <text x="170" y="548" font-family="var(--sans)" font-size="10" fill="var(--g700)">RVIE (ventas) + RCE (compras) → ambas Constancias de Cierre generadas</text>
+        <line x1="350" y1="560" x2="350" y2="578" stroke="var(--g300)" stroke-width="1.5" marker-end="url(#a5)"/>
+
+        <!-- IGV Calc -->
+        <rect x="120" y="578" width="460" height="100" rx="10" fill="var(--g100)" stroke="var(--g300)" stroke-width="1.5"/>
+        <text x="350" y="600" text-anchor="middle" font-family="var(--serif)" font-size="13" fill="var(--slate)" font-weight="500">Calculo del IGV a pagar — Junio 2026</text>
+
+        <text x="140" y="625" font-family="var(--sans)" font-size="11" fill="var(--g700)">IGV Ventas (debito fiscal):</text>
+        <text x="480" y="625" font-family="var(--mono)" font-size="12" fill="var(--red)" text-anchor="end">S/ 900.00</text>
+
+        <text x="140" y="645" font-family="var(--sans)" font-size="11" fill="var(--g700)">IGV Compras (credito fiscal):</text>
+        <text x="480" y="645" font-family="var(--mono)" font-size="12" fill="var(--olive)" text-anchor="end">- S/ 900.00</text>
+
+        <line x1="400" y1="651" x2="560" y2="651" stroke="var(--g300)" stroke-width="1"/>
+        <text x="140" y="670" font-family="var(--sans)" font-size="11" fill="var(--slate)" font-weight="500">IGV neto a pagar:</text>
+        <text x="480" y="670" font-family="var(--mono)" font-size="13" fill="var(--slate)" font-weight="600" text-anchor="end">S/ 0.00</text>
+
+        <line x1="350" y1="678" x2="350" y2="698" stroke="var(--g300)" stroke-width="1.5" marker-end="url(#a5)"/>
+
+        <!-- Declaracion -->
+        <rect x="170" y="698" width="360" height="45" rx="10" fill="var(--slate)" stroke="none"/>
+        <text x="350" y="718" text-anchor="middle" font-family="var(--sans)" font-size="11" fill="var(--paper)" font-weight="500">Declaracion mensual PDT 621 / Declara Facil</text>
+        <text x="350" y="735" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--clay)">Vencimiento segun ultimo digito del RUC</text>
+
+        <!-- Key difference -->
+        <rect x="30" y="765" width="640" height="115" rx="10" fill="var(--paper)" stroke="var(--oat)" stroke-width="1.5"/>
+        <text x="350" y="790" text-anchor="middle" font-family="var(--serif)" font-size="13" fill="var(--slate)" font-weight="500">La diferencia clave</text>
+
+        <rect x="50" y="802" width="280" height="30" rx="6" fill="var(--green-bg)" stroke="var(--olive)" stroke-width="1"/>
+        <text x="190" y="822" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--olive)" font-weight="500">VENTA = controlas la emision ✓</text>
+
+        <rect x="370" y="802" width="280" height="30" rx="6" fill="var(--red-bg)" stroke="var(--red)" stroke-width="1"/>
+        <text x="510" y="822" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--red)" font-weight="500">COMPRA = dependes del proveedor ⚠</text>
+
+        <text x="350" y="860" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--g500)">Por eso automatizar primero compras y cuentas por pagar tiene mas valor:</text>
+        <text x="350" y="875" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--slate)" font-weight="500">reduces el riesgo que esta fuera de tu control.</text>
+      </svg>
+    </div>
+
+
+    <!-- ============================================ -->
+    <!-- FAQ -->
+    <!-- ============================================ -->
+    <h2 id="faq"><span class="sec-idx">08</span> Preguntas frecuentes</h2>
+
+    <dl class="faq">
+      <dt>¿Puedo usar la API SUNAT sin tener un ERP?</dt>
+      <dd>Si. Cualquier sistema (app web, app movil, script) puede conectarse a las APIs siempre que tenga las credenciales SOL del contribuyente. Para REST necesitas registrar un <code>client_id</code>/<code>client_secret</code> desde el portal SOL.</dd>
+
+      <dt>¿Que pasa si el proveedor emite mal la factura?</dt>
+      <dd>Aparecera con errores en tu propuesta del RCE. Debes anotarlo como observacion y coordinar con el proveedor para que emita una nota de credito y la factura correcta. Mientras tanto, ese IGV no se puede usar como credito fiscal.</dd>
+
+      <dt>¿El SIRE reemplaza los libros contables fisicos?</dt>
+      <dd>Si. El SIRE reemplaza el registro fisico de compras y ventas y al PLE anterior. Desde 2022 SUNAT viene incorporando gradualmente a todos los contribuyentes. Una vez incorporado, no se llevan libros fisicos ni PLE.</dd>
+
+      <dt>¿La propuesta de SUNAT es obligatoria aceptarla tal cual?</dt>
+      <dd>No. Es un borrador. Puedes aceptarla, modificarla o reemplazarla completamente. Pero si no presentas registro, SUNAT puede presumir que la propuesta es correcta y usarla para efectos de fiscalizacion.</dd>
+
+      <dt>¿SEE-SOL, SEE-DC o SEE-OSE? ¿Cual elegir?</dt>
+      <dd><strong>SEE-SOL:</strong> gratuito pero manual, para bajo volumen. <strong>SEE-DC:</strong> si tienes ERP propio y equipo tecnico. <strong>SEE-OSE:</strong> si quieres delegar la parte tecnica a un tercero con mejor SLA. La mayoria de SaaS de facturacion operan como PSE/OSE.</dd>
+
+      <dt>¿Las APIs de SUNAT tienen costo?</dt>
+      <dd>Las APIs oficiales son gratuitas para contribuyentes. Tienen rate limits y ventanas de disponibilidad. Los OSE/PSE que ofrecen APIs mas robustas y con mayor SLA si cobran por sus servicios.</dd>
+
+      <dt>¿Cual es el plazo para enviar una factura a SUNAT?</dt>
+      <dd>7 dias calendario desde la fecha de emision. Las boletas se reportan via resumen diario, tambien con plazo de 7 dias. Las guias de remision deben enviarse antes de que inicie el transporte de mercancias.</dd>
+
+      <dt>¿Que hago si SUNAT esta caido y no puedo enviar?</dt>
+      <dd>Generas y firmas los XMLs localmente, los almacenas, y envias dentro del plazo de 7 dias cuando el servicio se restablezca. Por eso es importante tener un sistema que genere y firme offline.</dd>
+
+      <dt>¿Como recupero un CDR perdido?</dt>
+      <dd>Usando la operacion <code>getStatusCdr</code> del web service de consulta, proporcionando RUC + tipo de documento + serie + numero. SUNAT retorna el CDR si existe.</dd>
+    </dl>
+
+
+    <footer>
+      <span style="color:var(--g500)">Informe de aprendizaje · Galo</span>
+      <span>Junio 2026</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+document.querySelectorAll("[data-tabs]").forEach(box => {
+  const btns = box.querySelectorAll("button");
+  const panes = box.querySelectorAll("pre");
+  btns.forEach(b => b.addEventListener("click", () => {
+    btns.forEach(x => x.classList.remove("on"));
+    panes.forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    panes[+b.dataset.t].classList.add("on");
+  }));
+});
+</script>
+</body>
+</html>
