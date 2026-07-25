@@ -1,7 +1,5 @@
 """Tests for the /me endpoint and auth middleware."""
 
-import os
-
 from fastapi.testclient import TestClient
 import jwt
 
@@ -34,7 +32,7 @@ class TestAuthRejectsUnauthenticated:
     def test_no_token_returns_401(self):
         from app.core.config import settings
         settings.dev_mode = False
-        os.environ["SUPABASE_JWT_SECRET"] = TEST_JWT_SECRET
+        settings.supabase_jwt_secret = TEST_JWT_SECRET
         response = client.get("/me")
         assert response.status_code == 401
         assert "Missing" in response.json()["detail"] or "invalid" in response.json()["detail"]
@@ -42,14 +40,14 @@ class TestAuthRejectsUnauthenticated:
     def test_invalid_token_returns_401(self):
         from app.core.config import settings
         settings.dev_mode = False
-        os.environ["SUPABASE_JWT_SECRET"] = TEST_JWT_SECRET
+        settings.supabase_jwt_secret = TEST_JWT_SECRET
         response = client.get("/me", headers={"Authorization": "Bearer not-a-real-jwt"})
         assert response.status_code == 401
 
     def test_expired_token_returns_401(self):
         from app.core.config import settings
         settings.dev_mode = False
-        os.environ["SUPABASE_JWT_SECRET"] = TEST_JWT_SECRET
+        settings.supabase_jwt_secret = TEST_JWT_SECRET
         token = _make_token({"sub": "user-123", "exp": 1})  # expired in 1970
         response = client.get("/me", headers={"Authorization": f"Bearer {token}"})
         assert response.status_code == 401
@@ -57,7 +55,7 @@ class TestAuthRejectsUnauthenticated:
     def test_token_missing_sub_returns_401(self):
         from app.core.config import settings
         settings.dev_mode = False
-        os.environ["SUPABASE_JWT_SECRET"] = TEST_JWT_SECRET
+        settings.supabase_jwt_secret = TEST_JWT_SECRET
         token = _make_token({"aud": "authenticated"})  # no "sub"
         response = client.get("/me", headers={"Authorization": f"Bearer {token}"})
         assert response.status_code == 401

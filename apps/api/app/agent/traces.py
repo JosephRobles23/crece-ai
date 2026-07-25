@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
-from supabase import create_client
+from supabase import Client, create_client
 
 from app.core.config import settings
 
 
-def _sb():
+def _sb() -> Client | None:
+    """Return a Supabase client, or None if credentials aren't configured."""
+    if not settings.supabase_url or not settings.supabase_service_role_key:
+        return None
     return create_client(settings.supabase_url, settings.supabase_service_role_key)
 
 
@@ -15,6 +18,8 @@ async def ensure_conversation(
     tenant_id: str, conversation_id: str, title: str = "",
 ) -> dict:
     sb = _sb()
+    if sb is None:
+        return {"id": conversation_id, "title": title[:60] if title else ""}
     existing = (
         sb.table("conversations")
         .select("id, title")
@@ -34,7 +39,10 @@ async def ensure_conversation(
 
 
 async def update_conversation_timestamp(tenant_id: str, conversation_id: str) -> None:
-    _sb().table("conversations").update({
+    sb = _sb()
+    if sb is None:
+        return
+    sb.table("conversations").update({
         "updated_at": "now()",
     }).eq("id", conversation_id).eq("tenant_id", tenant_id).execute()
 
@@ -42,14 +50,20 @@ async def update_conversation_timestamp(tenant_id: str, conversation_id: str) ->
 async def set_conversation_title(
     tenant_id: str, conversation_id: str, title: str,
 ) -> None:
-    _sb().table("conversations").update({
+    sb = _sb()
+    if sb is None:
+        return
+    sb.table("conversations").update({
         "title": title[:60],
     }).eq("id", conversation_id).eq("tenant_id", tenant_id).execute()
 
 
 async def list_conversations(tenant_id: str, limit: int = 30) -> list[dict]:
+    sb = _sb()
+    if sb is None:
+        return []
     result = (
-        _sb()
+        sb
         .table("conversations")
         .select("id, title, created_at, updated_at")
         .eq("tenant_id", tenant_id)
@@ -63,7 +77,10 @@ async def list_conversations(tenant_id: str, limit: int = 30) -> list[dict]:
 async def save_chat_message(
     tenant_id: str, conversation_id: str, role: str, content: str,
 ) -> str:
-    result = _sb().table("chat_messages").insert({
+    sb = _sb()
+    if sb is None:
+        return ""
+    result = sb.table("chat_messages").insert({
         "tenant_id": tenant_id,
         "conversation_id": conversation_id,
         "role": role,
@@ -84,7 +101,10 @@ async def save_agent_trace(
     total_duration_ms: int,
     error: str | None = None,
 ) -> str:
-    result = _sb().table("agent_traces").insert({
+    sb = _sb()
+    if sb is None:
+        return ""
+    result = sb.table("agent_traces").insert({
         "tenant_id": tenant_id,
         "conversation_id": conversation_id,
         "message_id": message_id,
@@ -102,8 +122,11 @@ async def save_agent_trace(
 async def get_conversation_history(
     tenant_id: str, conversation_id: str, limit: int = 20,
 ) -> list[dict]:
+    sb = _sb()
+    if sb is None:
+        return []
     result = (
-        _sb()
+        sb
         .table("chat_messages")
         .select("role, content")
         .eq("tenant_id", tenant_id)
@@ -118,8 +141,11 @@ async def get_conversation_history(
 async def get_conversation_messages_for_ui(
     tenant_id: str, conversation_id: str, limit: int = 50,
 ) -> list[dict]:
+    sb = _sb()
+    if sb is None:
+        return []
     result = (
-        _sb()
+        sb
         .table("chat_messages")
         .select("id, role, content, created_at")
         .eq("tenant_id", tenant_id)

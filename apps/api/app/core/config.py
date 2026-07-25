@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     # These are the models used whenever a component runs server-side: either
     # because its feature flag is "grande", or as the fallback when on-device
     # inference is unavailable (no WebGPU / offline with no cache).
-    supervisor_model: str = "google/gemma-4-12b-it"
+    supervisor_model: str = "google/gemma-4-26b-a4b-it"
     subagent_model: str = "google/gemma-4-31b-it"
 
     # OCR is vision + server-only (browser on-device tiers are text-only).

@@ -17,8 +17,8 @@ def clear_registry():
 
 def test_discover_finds_builtin_tools():
     tools = discover_tools()
-    assert "health_check" in tools
-    assert "tenant_info" in tools
+    assert "health_check" in tools["agent"]
+    assert "tenant_info" in tools["agent"]
 
 
 def test_list_tools_returns_names_and_descriptions():
@@ -58,22 +58,62 @@ async def test_tenant_info_tool():
     assert result.data["tenant_id"] == "test-tenant"
 
 
+async def _collect_text(message: str, conversation_id: str) -> str:
+    chunks = []
+    async for event in handle_message(message, TENANT, conversation_id):
+        if event.get("type") == "text":
+            chunks.append(event["content"])
+    return "".join(chunks)
+
+
 @pytest.mark.asyncio
 async def test_supervisor_routes_health():
-    result = await handle_message("health check please", TENANT)
-    assert "operativo" in result.content.lower() or "health" in result.content.lower()
+    from unittest.mock import AsyncMock, patch
+
+    discover_tools()
+    with patch(
+        "app.agent.supervisor.function_call", new_callable=AsyncMock
+    ) as mock_fc:
+        mock_fc.side_effect = [
+            (None, [{"name": "route_to_finance", "arguments": {"user_intent": "health check"}}]),
+            (None, [{"name": "health_check", "arguments": {}}]),
+            ("Sistema operativo. Todo funcionando correctamente.", []),
+        ]
+        text = await _collect_text("health check please", "conv-health")
+    assert "operativo" in text.lower() or "health" in text.lower()
 
 
 @pytest.mark.asyncio
 async def test_supervisor_routes_tenant():
-    result = await handle_message("tenant info", TENANT)
-    assert "test-tenant" in result.content
+    from unittest.mock import AsyncMock, patch
+
+    discover_tools()
+    with patch(
+        "app.agent.supervisor.function_call", new_callable=AsyncMock
+    ) as mock_fc:
+        mock_fc.side_effect = [
+            (None, [{"name": "route_to_finance", "arguments": {"user_intent": "tenant info"}}]),
+            (None, [{"name": "tenant_info", "arguments": {}}]),
+            ("Tenant: test-tenant, Rol: ADMIN", []),
+        ]
+        text = await _collect_text("tenant info", "conv-tenant")
+    assert "test-tenant" in text
 
 
 @pytest.mark.asyncio
 async def test_supervisor_default_response():
-    result = await handle_message("something random xyz", TENANT)
-    assert "herramientas" in result.content.lower() or "disponibles" in result.content.lower()
+    from unittest.mock import AsyncMock, patch
+
+    discover_tools()
+    with patch(
+        "app.agent.supervisor.function_call", new_callable=AsyncMock
+    ) as mock_fc:
+        mock_fc.return_value = (
+            "Estas son las herramientas disponibles para ayudarte.",
+            [],
+        )
+        text = await _collect_text("something random xyz", "conv-default")
+    assert "herramientas" in text.lower() or "disponibles" in text.lower()
 
 
 @pytest.mark.asyncio
